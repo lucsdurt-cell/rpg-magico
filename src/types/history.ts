@@ -1,0 +1,10 @@
+export type HistoricalState='scheduled'|'conditioned'|'awaiting-resolution'|'completed'|'altered'|'prevented'|'expired'|'unverified-past';
+export interface HistoricalEventDefinition {readonly id:string;readonly reference:string|null;readonly name:string;readonly summary:string;readonly earliest:number;readonly latest:number;readonly from:string;readonly to:string;readonly category:string;readonly location:string|null;readonly requires:readonly string[];readonly blocks:readonly string[];readonly dependencies:readonly string[];readonly alternatives:readonly (readonly string[])[];readonly effects:readonly string[];readonly delay:number;readonly automatic:boolean;readonly visibility:'public'|'restricted'|'secret';readonly version:1}
+export interface CampaignEventInstance {status:HistoricalState;next:number|null;at:number|null;reason:string|null}
+export interface HistoricalRecord {id:string;eventId:string;status:HistoricalState;at:number;reason:string}
+export interface HistoricalResolutionReceipt {id:string;campaignId:string;at:number;confirmed:true;origin:'engine'|'institution'|'npc-resolver';facts:Record<string,boolean>;eventId?:string|null;outcome?:'completed'|'altered'}
+export interface TimelineDivergence {eventId:string;status:'prevented'|'altered';at:number;reason:string}
+export interface Chronicle {version:1;campaignId:string;start:number;cursor:number;facts:Record<string,boolean>;events:Record<string,CampaignEventInstance>;records:HistoricalRecord[];receipts:string[];receiptLog?:Omit<HistoricalResolutionReceipt,'campaignId'|'confirmed'>[];divergences:TimelineDivergence[]}
+export interface HistoricalEvidence {id:string;campaignId:string;at:number;subjectId:string;sourceId:string;kind:'observation'|'testimony'|'document'|'artifact'|'memory';validity:'unverified'|'confirmed'|'contested';visibility:'public'|'restricted'|'secret'}
+// Future resolver contract only; no NPC autonomous action system yet.
+export interface HistoricalActionProposal {campaignId:string;actorId:string;at:number;intent:string;evidenceIds:string[]}
