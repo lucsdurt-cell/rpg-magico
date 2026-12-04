@@ -1,72 +1,147 @@
 import {validVisual,palettes,options,npcVisual,presetVisual} from '../../engine/portraits.js';
-const colors={'Neutra':['#535466','#bcbaa9'],'Grifinória':['#9c2529','#e3a331'],'Corvinal':['#2e5185','#c5a779'],'Lufa-Lufa':['#aa8129','#282326'],'Sonserina':['#2c674c','#b9c9ba']};
-function shade(hex,amount){const n=parseInt(hex.slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(x=>Math.round(Math.max(0,Math.min(255,x+amount))).toString(16).padStart(2,'0')).join('')}
-const cache=new Map();
+// Portrait art v2: 3/4 bust, hand-authored silhouettes and individual cel-shaded locks.
+// Coordinates are art-space pixels; raster output is intentionally sampled at 192 px.
+const houses={Neutra:['#676371','#b7b4a6'],Grifinória:['#a72b32','#edb34a'],Corvinal:['#36578c','#c7a77c'],'Lufa-Lufa':['#aa852e','#403640'],Sonserina:['#32694e','#b9c4be']};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>'#'+rgb(a).map((x,i)=>Math.round(x*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,'0')).join('');
+const cache=new Map(),SIZE=192;
 export function drawPortrait(canvas,recipe){
- const v=validVisual(recipe)?recipe:presetVisual();canvas.width=160;canvas.height=160;
- const c=canvas.getContext('2d');if(!c)return canvas;c.imageSmoothingEnabled=false;
+ const v=validVisual(recipe)?recipe:presetVisual();canvas.width=SIZE;canvas.height=SIZE;const c=canvas.getContext('2d');if(!c)return canvas;c.imageSmoothingEnabled=false;
  const key=JSON.stringify(v);if(cache.has(key)){c.drawImage(cache.get(key),0,0);return canvas}
- const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
- const path=(d,fill,stroke=null,width=2)=>{const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.lineJoin='round';c.lineCap='round';c.stroke(p)}};
- const oval=(x,y,rx,ry,fill,stroke=null,w=1)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}};
- const skin=palettes.skin[options.skin.indexOf(v.skin)],hair=palettes.hairColor[options.hairColor.indexOf(v.hairColor)],eye=palettes.eyes[options.eyes.indexOf(v.eyes)],ink='#1b1721',dark=shade(hair,-23),mid=shade(hair,18),light=shade(hair,45),shadow=shade(skin,-35),deep=shade(skin,-60),highlight=shade(skin,20),[house,gold]=colors[v.house];
- // Background: castle stone, blue diamond windows, warm torch; optional other scenery.
- rect(0,0,160,160,'#302631');
+ const p=(d,f,s=null,w=1.6)=>{const x=new Path2D(d);if(f){c.fillStyle=f;c.fill(x)}if(s){c.strokeStyle=s;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';c.stroke(x)}};
+ const rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+ const ell=(x,y,rx,ry,f,s=null,w=1.4)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}};
+ const ink='#211922',hair=palettes.hairColor[options.hairColor.indexOf(v.hairColor)],skin=palettes.skin[options.skin.indexOf(v.skin)],eye=palettes.eyes[options.eyes.indexOf(v.eyes)],[accent,trim]=houses[v.house];
+ const hs=mix(hair,'#19131f',.50),hm=mix(hair,'#8a5254',.24),hl=mix(hair,'#e6ab85',.40),hd=mix(hair,'#322334',.25),sh=mix(skin,'#a74e49',.32),ss=mix(skin,'#643542',.47),hi=mix(skin,'#fff0d1',.43);
+ const child=['Menino','Menina','Andrógino'].includes(v.model),elder=v.model==='Idoso',soft=['Menina','Jovem bruxa','Andrógino'].includes(v.model);
+ // Castle window panels, softened contrast behind the silhouette.
+ rect(0,0,SIZE,SIZE,'#3c3040');
  if(v.background==='Castelo'){
-  for(let x=-8;x<160;x+=38){path('M'+x+' 130V44 Q'+(x+19)+' -12 '+(x+38)+' 44 V130Z','#55404a','#251f2a',4);path('M'+(x+5)+' 122V44 Q'+(x+19)+' 0 '+(x+33)+' 44 V122Z','#54789e','#201f2d',3);for(let y=5;y<125;y+=16){path('M'+(x+5)+' '+y+' L'+(x+33)+' '+(y+26),null,'#292636',2);path('M'+(x+33)+' '+y+' L'+(x+5)+' '+(y+26),null,'#292636',2)}rect(x-2,0,5,160,'#6e4a4b')}
-  rect(0,123,160,7,'#735052');rect(0,130,160,4,'#30252d');path('M145 40L142 22 148 29 151 14 154 31 157 23 158 43Z','#f0a439');path('M147 41L151 25 155 42Z','#ffe8a1');rect(144,44,14,4,'#251d26');
- }else if(v.background==='Biblioteca'){for(let y=10;y<150;y+=32){for(let x=4;x<160;x+=11)rect(x,y,8,23,['#8d5144','#5d656e','#b38b4e','#3c6557'][((x+y)%4)]);rect(0,y+24,160,5,'#684333')}}else if(v.background==='Floresta'){rect(0,0,160,160,'#324b4e');for(let x=2;x<160;x+=27){path('M'+x+' 140L'+(x+10)+' 0 '+(x+18)+' 140Z','#23383b');oval(x+8,25,23,32,'#385451')}}else{rect(0,0,160,160,'#353745');rect(6,6,148,148,'#454756')}
- const youth=['Menino','Menina','Andrógino'].includes(v.model),old=v.model==='Idoso',face=v.face==='Redondo'?'M48 48 Q42 61 44 82 Q44 109 68 119 Q89 128 111 108 Q126 94 124 68 Q123 42 98 38 Q63 30 48 48Z':v.face==='Angular'?'M48 45L43 81 51 108 76 121 107 111 123 85 121 49 96 35 66 36Z':v.face==='Alongado'?'M50 41 Q38 72 48 101 Q61 126 83 127 Q110 120 122 94 Q129 54 110 40 Q79 25 50 41Z':'M49 43 Q39 66 46 94 Q59 119 81 121 Q111 117 123 91 Q132 61 116 42 Q82 24 49 43Z';
- const long=['Longo','Tranças','Ondulado','Cacheado'].includes(v.hair);
- if(long){path('M42 26Q67 2 103 16 Q138 22 139 55 L141 131 119 142 30 134 Q23 100 27 59Z',dark,ink,3);path('M34 53Q32 98 40 129L51 129 48 45Z',mid);path('M124 41Q138 91 131 128L119 132 117 53Z',mid)}
- // Silhouette, cloak shoulders, collar and neck.
- path('M0 160Q4 131 29 122L59 112 101 113 134 127Q153 136 160 160Z','#292630',ink,3);
- path('M57 101L58 120 80 140 103 118 101 96Z',skin,ink,2);path('M59 109L97 102 98 119 77 129 59 119Z',shadow);
- const robe=v.outfit==='Casual'?'#655044':v.outfit==='Vestes de professor'?'#39303e':'#2d2933';
- path('M1 160Q7 134 31 125L55 118 78 145 106 118 135 129Q151 138 159 160Z',robe,ink,3);
- path('M12 160L29 134 43 129 33 160Z',shade(robe,19));path('M126 160L117 132 134 137 149 160Z',shade(robe,16));
- if(v.outfit==='Uniforme'||v.outfit==='Capa'){path('M14 143Q24 116 55 114L78 143 57 150 40 133 22 145Z',house,ink,2);path('M103 113Q139 118 148 146L129 137 119 148 82 142Z',house,ink,2);path('M22 132Q35 119 51 119L60 128 41 125Z',shade(house,35));path('M108 120L133 132 136 138 112 129Z',shade(house,-32));path('M54 116L78 139 103 115 112 127 86 160 68 160 48 129Z','#69606a',ink,2);path('M52 119L78 137 104 118 99 130 78 148 59 132Z','#eee1d0',ink,2);path('M72 133L82 132 87 139 81 144 89 160 72 160 76 144 69 139Z',house,ink,1);path('M75 135L82 134 86 138 73 143Z',gold);path('M77 148L84 151 85 156 73 152Z',gold);path('M55 137L78 156 102 136',null,gold,3);path('M119 139L135 139 135 150Q128 158 119 150Z',house,gold,1.5);path('M127 141L129 145 133 146 129 148 127 152 125 148 122 146 125 145Z',gold)}
- // Ear, skin and cel shading.
- oval(124,81,10,13,skin,ink,2);path('M126 73Q135 77 126 87L123 84 129 78Z',deep);oval(44,80,7,11,shadow,ink,2);
- path(face,skin,ink,3);path('M48 52Q44 75 50 92 Q60 111 79 114Q102 118 118 96 Q108 121 81 123Q52 117 45 91L44 70Z',shadow);path('M51 51Q64 38 82 43L64 50 55 64Z',highlight);path('M109 52Q119 66 116 79L121 80 124 62Z',shadow);
- // Eyes, eyebrows, nose, mouth. Slight three-quarter asymmetry.
- const ey=v.eyeShape==='Estreitos'?5:v.eyeShape==='Amendoados'?7:9;
- path('M51 68 Q63 '+(57-ey/2)+' 75 68 Q64 '+(70+ey)+' 52 71Z','#fff1dd',ink,2);
- path('M84 65 Q100 '+(54-ey/2)+' 114 65 Q101 '+(68+ey)+' 85 70Z','#fff1dd',ink,2);
- oval(64,67,4.5,ey*.66,eye);oval(99,64,5.5,ey*.71,eye);oval(64,67,2.5,ey*.51,ink);oval(99,64,3,ey*.5,ink);rect(62,63,2,3,'#fff7e6');rect(97,59,2,3,'#fff7e6');
- path(v.brow==='Arqueadas'?'M51 57Q64 48 75 57 M84 55Q101 44 113 54':v.brow==='Grossas'?'M51 57Q65 52 75 58 M84 55Q100 49 113 54':'M52 57Q65 53 75 58 M85 55Q100 51 113 55',null,dark,v.brow==='Grossas'?4:2.5);
- const nx=v.nose==='Largo'?11:v.nose==='Reto'?6:8;path('M78 69Q72 82 '+(77-nx/2)+' 84 Q81 91 '+(77+nx)+' 84',null,deep,1.8);path('M74 80Q79 77 82 81',null,highlight,2);
- if(v.mouth==='Sorriso com dentes'){path('M66 98Q81 103 97 94 Q90 112 73 105Z',ink);path('M70 99Q83 102 94 97L90 103 74 104Z','#fff1db');rect(82,100,1,4,'#866a62')}else if(v.mouth==='Sorriso')path('M67 98Q83 107 98 95',null,'#64372f',2.5);else path(v.mouth==='Séria'?'M68 103Q82 97 97 100':'M68 100Q82 102 97 99',null,'#64372f',2);
- path('M78 110L88 109',null,shadow,2);
- if(v.marks.includes('Sardas'))for(const [x,y] of [[54,80],[58,84],[62,81],[67,85],[70,80],[55,87],[91,79],[95,84],[100,78],[104,83],[109,80],[97,87],[106,88]])rect(x,y,1.5,1.5,deep);
- if(v.marks.includes('Cicatriz'))path('M87 44L83 49 89 50 85 56',null,deep,2);
- if(old){path('M55 75L61 78 M108 74L114 71 M66 105L63 109 M100 99L104 104 M73 49L84 48',null,shadow,1.4)}
- // Layered hairstyle. Each silhouette is drawn at the same anchors.
+  for(const x of [-12,47,106,165]){
+   p('M'+x+' 146V42Q'+(x+23)+' -14 '+(x+46)+' 42V146Z','#604753','#292532',4);
+   p('M'+(x+6)+' 139V43Q'+(x+23)+' 0 '+(x+40)+' 43V139Z','#567698','#2e3042',2);
+   c.save();c.clip(new Path2D('M'+(x+6)+' 139V43Q'+(x+23)+' 0 '+(x+40)+' 43V139Z'));
+   for(let y=-20;y<150;y+=19){p('M'+(x+2)+' '+y+'L'+(x+47)+' '+(y+45),null,'#343446',2);p('M'+(x+47)+' '+y+'L'+(x+2)+' '+(y+45),null,'#343446',2)}
+   rect(x+6,42,3,94,'#7695b0');c.restore();
+   rect(x+48,0,8,192,'#76535b');rect(x+48,0,2,192,'#94706d');rect(x+55,0,3,192,'#312735');
+  }
+  rect(0,145,192,5,'#8a6463');rect(0,150,192,5,'#3c303d');rect(0,156,192,36,'#58434b');
+  p('M180 63L176 55 178 44 184 49 185 33 191 50 190 63Z','#bb6c42');p('M180 59L181 49 185 54 187 43 189 58Z','#f6c06e');rect(177,64,15,4,'#33232e');
+ }else if(v.background==='Biblioteca'){
+  rect(0,0,192,192,'#493844');for(let y=8;y<180;y+=43){for(let x=2;x<192;x+=13){const col=['#765047','#5f6973','#977651','#46665e'][Math.floor((x+y)/13)%4];rect(x,y+(x%5),10,33-x%5,col);rect(x+1,y+12,8,2,mix(col,'#d7ad7b',.4))}rect(0,y+34,192,5,'#8a6151');rect(0,y+39,192,3,'#2c2530')}
+ }else if(v.background==='Floresta'){rect(0,0,192,192,'#344d51');for(let x=-20;x<192;x+=34){p('M'+x+' 192L'+(x+8)+' 0 '+(x+18)+' 0 '+(x+27)+' 192Z','#293c42');ell(x+8,24,26,44,'#405c56')}rect(0,154,192,38,'#314744')}else{rect(0,0,192,192,'#3c3a49');ell(96,94,76,85,'#494758')}
+ // Hair at rear is behind the neck and costume.
+ const long=['Longo','Tranças','Cacheado','Ondulado'].includes(v.hair);
+ if(long){
+  p('M56 26Q91 3 127 17Q158 22 159 64L165 149Q151 158 139 151L119 158 86 142 47 150Q29 139 33 115L34 63Z',hs,ink,2.7);
+  p('M143 44Q158 76 151 125L156 143 144 147 130 124 136 77Z',hair);
+  p('M44 49Q29 84 42 125L53 139 58 129 49 98Z',hm);
+  p('M144 67Q150 105 143 132M39 86Q38 110 46 120',null,hl,1.6);
+ }
+ // Pose and collar: tilted torso, large flowing shoulder shapes.
+ const robe=v.outfit==='Casual'?'#62504f':v.outfit==='Vestes de professor'?'#39313f':'#33303b',rs=mix(robe,'#15131e',.55),rh=mix(robe,'#b3a0a4',.22);
+ p('M0 192Q6 159 32 143Q44 137 68 130L95 126 139 134Q168 143 183 166L192 192Z',robe,ink,3);
+ p('M0 192Q15 160 43 150L32 173 28 192Z',rs);p('M35 192L42 165 57 149 49 176 48 192Z',rh);p('M153 148Q179 163 187 192H166L159 174Z',rs);
+ p('M85 113L84 137 102 151 127 134 123 105Z',skin,ink,2.5);p('M86 116L121 108 119 126 100 140 85 132Z',sh);p('M115 119L125 114 124 134 111 143Z',ss);
+ if(['Uniforme','Capa'].includes(v.outfit)){
+  p('M5 176Q17 146 43 135Q61 124 83 129L102 153 83 163 61 146Q28 149 12 179Z',accent,ink,2.8);
+  p('M12 170Q26 142 60 134L73 142Q43 141 22 162Z',mix(accent,'#f5b588',.35));
+  p('M26 154Q49 136 72 145L85 157 77 162 60 150Q43 148 26 154Z',mix(accent,'#301e29',.50));
+  p('M121 128Q155 130 177 151L188 174 170 161 151 151 138 160 105 151Z',accent,ink,2.8);
+  p('M130 133Q160 141 175 159L153 148 139 146Z',mix(accent,'#301e29',.45));
+  p('M72 132L100 154 126 132 143 147 120 192H86L62 147Z','#706773',ink,2);
+  p('M70 147L102 176 134 145',null,trim,4);p('M73 153L102 181 131 151',null,accent,4);
+  p('M78 129L102 148 120 129 134 142 118 160 102 151 88 163 68 142Z','#eee3d3',ink,2);
+  p('M78 133L100 150 88 155 80 146Z','#beb4bb');p('M121 133L129 141 118 151 107 148Z','#beb4bb');
+  p('M96 148L108 147 114 155 106 164 115 189 102 192 92 181 100 164 91 155Z',accent,ink,1.7);
+  p('M95 152L106 149 112 155 99 160Z',trim);p('M99 169L109 173 112 181 95 175Z',trim);p('M94 182L114 188 103 192Z',trim);
+  p('M146 160L165 158 168 174Q161 185 152 180L144 172Z',accent,trim,1.8);p('M155 162L158 167 163 167 159 171 160 176 155 173 151 176 152 170 149 167 153 167Z',trim);
+ }else{
+  p('M73 131L101 151 125 130 137 141 109 167 95 167 64 141Z',mix(robe,'#ba9b94',.32),ink,2);p('M101 151L100 192',null,rs,3);for(let y=167;y<192;y+=12)ell(106,y,2,2,'#ad9270');
+ }
+ // Three-quarter facial contour, nose on the left and visible ear on the right.
+ const jaw=v.face==='Redondo'?'Q39 101 51 115Q67 132 88 129Q114 126 130 103':v.face==='Angular'?'L43 104 60 118 83 130 111 119 130 101':v.face==='Alongado'?'Q39 108 57 124Q77 138 95 129Q119 116 130 101':'Q38 103 54 118Q70 133 91 128Q117 121 130 102';
+ const face='M48 39Q70 23 104 28Q137 36 139 68L135 94 '+jaw+'L132 74Q134 46 110 34Q76 20 48 39Z';
+ // Main continuous shape, traced from temple, through cheek, chin and jaw.
+ const silhouette='M46 44Q62 26 97 30Q131 32 139 63L136 85Q139 96 130 103 '+(v.face==='Angular'?'L108 119 85 130 62 119 43 104':'Q110 127 88 '+(v.face==='Alongado'?135:129)+'Q64 '+(v.face==='Alongado'?133:130)+' 48 116Q35 104 37 92')+'L39 75Q37 57 46 44Z';
+ p(silhouette,skin,ink,2.8);c.save();c.clip(new Path2D(silhouette));
+ p('M131 52Q146 85 130 107Q107 134 85 134Q56 131 46 115Q73 126 94 119Q117 111 126 91L123 62Z',sh);
+ p('M137 73Q143 101 117 119L98 129 113 114 127 94Z',ss);
+ p('M46 52Q59 34 82 36L68 48Q51 61 49 79L41 82Q38 66 46 52Z',hi);
+ p('M42 96Q43 108 55 116L65 120 52 120 39 110Z',hi);
+ // Warm cheek planes, not circles floating on the face.
+ p('M47 87Q57 81 69 87L76 95Q57 100 45 94Z',mix(skin,'#c45f53',.21));p('M91 83Q106 77 119 84L117 93 99 96Z',mix(skin,'#c45f53',.25));
+ c.restore();
+ ell(137,84,12,15,skin,ink,2.6);p('M135 75Q146 71 146 82Q145 90 137 94L134 88Q140 87 141 82Q139 78 135 81Z',sh);p('M135 79Q142 74 143 81Q142 85 137 87',null,ss,2);
+ // Eyes follow a single tilted axis; smaller far eye, visible lower lid and shared gaze.
+ const open=v.eyeShape==='Estreitos'?5:v.eyeShape==='Amendoados'?8:child?11:9;
+ const eyeShape=(x,y,w,h)=>'M'+x+' '+y+'Q'+(x+w*.38)+' '+(y-h)+' '+(x+w*.78)+' '+(y-h*.40)+'L'+(x+w)+' '+(y+1)+'Q'+(x+w*.55)+' '+(y+h*.63)+' '+x+' '+y+'Z';
+ function drawEye(x,y,w,h){
+  const shape=eyeShape(x,y,w,h);p(shape,'#f8e9db');c.save();c.clip(new Path2D(shape));
+  ell(x+w*.40,y-1,w*.23,h*.80,eye);ell(x+w*.39,y-1,w*.13,h*.60,'#241a24');p('M'+(x+w*.23)+' '+(y+2)+'Q'+(x+w*.42)+' '+(y+7)+' '+(x+w*.59)+' '+(y+1),null,mix(eye,'#f0bd7a',.5),1.3);rect(x+w*.29,y-4,2.5,3.3,'#fff7e5');rect(x+w*.49,y+1,1.3,1.5,'#fff0d3');c.restore();
+  p('M'+x+' '+y+'Q'+(x+w*.38)+' '+(y-h)+' '+(x+w*.78)+' '+(y-h*.40)+'L'+(x+w)+' '+(y+1),null,ink,soft?2.6:2.1);
+  p('M'+(x+1)+' '+(y+1)+'Q'+(x+w*.55)+' '+(y+h*.63)+' '+(x+w-1)+' '+(y+1),null,ss,1.15);
+  if(soft)p('M'+(x+w-2)+' '+(y-1)+'L'+(x+w+2)+' '+(y-4),null,ink,1.8);
+ }
+ drawEye(45,71,24,open*.84);drawEye(84,65,32,open);
+ const thick=v.brow==='Grossas'?3.6:2.0,arch=v.brow==='Arqueadas'?6:2;
+ p('M45 60Q55 '+(53-arch)+' 68 59 M84 54Q99 '+(44-arch)+' 115 52',null,hs,thick);
+ // Nose bridge, nostril and expressive smile.
+ const nx=v.nose==='Largo'?9:v.nose==='Reto'?4:6;
+ p('M74 65Q71 75 '+(70-nx)+' 81 Q'+(65-nx)+' 85 72 88Q79 90 83 85',sh);
+ p('M74 72Q70 78 '+(70-nx)+' 81Q'+(66-nx)+' 85 72 87',null,ss,1.6);p('M69 81Q74 77 79 81',null,hi,2);p('M74 86Q77 85 79 87',null,ss,1.7);
+ if(v.mouth==='Sorriso com dentes'){
+  p('M57 99Q72 104 91 96Q96 94 99 92Q93 105 80 109Q67 110 60 104Z','#41252c');
+  p('M61 101Q76 104 91 98L86 104Q72 108 65 105Z','#f7e6d2');p('M75 103L76 107',null,'#9e807a',.8);
+  p('M57 99L54 97 M99 92L101 90',null,ss,1.6);
+ }else if(v.mouth==='Sorriso')p('M57 99Q74 107 97 94',null,'#633738',2);
+ else p(v.mouth==='Séria'?'M60 104Q76 98 95 101':'M60 102Q77 104 94 99',null,'#684042',1.8);
+ p('M71 114Q80 116 88 112',null,sh,1.5);
+ if(v.marks.includes('Sardas'))for(const [x,y] of [[47,82],[51,85],[55,81],[58,87],[62,83],[66,86],[70,81],[84,80],[89,82],[93,78],[96,84],[100,80],[105,82],[109,78],[112,85],[115,82],[98,89],[57,90]])rect(x,y,1+(x%3===0?.5:0),1.3,mix(sh,ss,.3));
+ if(v.marks.includes('Cicatriz'))p('M90 38L85 44 91 45 86 51',null,ss,1.6);
+ if(elder){p('M43 76L49 79 M112 73L120 70 M52 94L49 98 M96 94L103 97 M71 46L80 44',null,sh,1.4)}
+ // Hair fronts: custom silhouette and overlapping locks with interior highlight ribbons.
  if(v.hair!=='Calvo'){
- const vol=(v.volume-50)/12;c.save();c.translate(0,-vol);
- const styles={
- 'Desgrenhado':'M30 62Q20 44 31 29L23 22 42 25Q44 8 60 12L57 2 76 11Q87 0 102 13L111 6 116 19Q137 15 140 36L151 35 140 48 148 62 133 62 135 76 122 67 115 46Q105 40 97 32L96 49 85 41 79 55 69 39 60 54 52 46 42 71 34 68Z',
- 'Curto':'M33 60Q22 31 46 17Q78 3 111 17Q136 23 139 44L129 63 123 64 117 43Q94 37 82 29L58 44 49 41 40 63Z',
- 'Repartido':'M33 62Q24 31 49 16Q77 4 94 14Q116 10 132 30Q140 44 130 65L122 65 116 38Q93 39 86 22Q75 42 51 45L41 68Z',
- 'Longo':'M29 80Q18 41 40 19Q66 3 93 15Q127 9 141 45L139 99 124 98 119 49Q98 39 88 25Q80 44 55 49L45 92 31 97Z',
- 'Ondulado':'M30 79Q13 56 29 38Q24 18 47 17Q53 3 80 12Q101 1 120 17Q146 23 139 46Q154 65 137 83L124 97 119 51Q99 44 90 27Q78 46 56 48L44 94Z',
- 'Cacheado':'M28 74Q13 62 23 47Q13 29 33 25Q31 8 52 12Q63 -1 81 12Q100 0 114 15Q139 8 141 30Q156 37 145 53Q155 71 135 85L124 93 115 51 99 40 88 30Q75 50 56 45L44 80 39 98Z',
- 'Coque':'M31 68Q18 41 37 22Q49 8 70 12Q66 -3 87 0Q108 1 109 15Q136 15 141 37L129 66 121 66 116 43Q102 38 91 25Q73 45 53 45L42 73Z',
- 'Tranças':'M30 70Q18 42 36 23Q67 3 94 14Q126 11 140 35L130 66 119 71 117 44Q96 39 88 25Q78 43 54 48L43 78Z'};
- path(styles[v.hair],hair,ink,3);
- path('M35 38Q48 16 71 18Q57 21 47 37L40 47Z',mid);path('M55 19Q72 9 83 19Q67 18 58 32Z',light);
- path('M91 17Q119 17 130 39L118 32 102 28Z',mid);path('M100 25Q122 29 128 43',null,light,2);
- path('M47 31Q60 24 70 21 M55 37Q72 28 78 19 M104 37Q119 42 122 51',null,dark,2);
- if(v.hair==='Cacheado'||v.hair==='Ondulado'){for(const [x,y,r] of [[31,39,8],[42,23,9],[57,17,10],[111,22,10],[130,37,9],[135,57,8]]){oval(x,y,r,r-1,mid,dark,1.7);path('M'+(x-3)+' '+(y-3)+'Q'+(x+5)+' '+(y-6)+' '+(x+4)+' '+(y+2),null,light,1.4)}}
- if(v.hair==='Tranças'){for(const x of [34,126])for(let y=73;y<127;y+=8){oval(x+(y%2?1:-1),y,6,5,mid,ink,1.3);path('M'+(x-3)+' '+(y-2)+'L'+(x+2)+' '+(y+1),null,light,1)}}
- if(v.hair==='Coque'){oval(89,11,17,11,hair,ink,2);path('M76 12Q89 1 101 10',null,light,2)}
- if(v.ribbon!=='Nenhum'){const color={Dourado:'#d4a03c',Azul:'#5b83b9',Vermelho:'#bd343b'}[v.ribbon];path('M108 20L118 12 120 24 135 19 132 33 121 28 125 43 117 39 114 27Z',color,ink,1.6)}
+ const volume=(v.volume-50)/18;c.save();c.translate(0,-volume);
+ const shape={
+ Desgrenhado:'M38 77Q24 66 31 49Q18 48 18 36Q28 45 40 29Q30 26 33 16Q43 23 55 15Q69 7 83 12Q74 3 87 5Q106 4 113 19Q125 9 134 20Q151 22 153 36L163 35Q163 48 151 53Q164 62 152 72Q162 79 149 86L139 79 134 63Q118 57 113 42Q110 52 102 56L97 41Q92 55 81 59L81 46Q70 57 63 57L66 44Q57 58 46 62L43 82Z',
+ Curto:'M38 77Q24 62 32 37Q43 15 78 13Q112 8 139 29Q155 45 147 68L138 78 133 61Q119 52 113 38Q93 42 81 34Q63 48 48 56L42 79Z',
+ Repartido:'M37 78Q23 62 32 35Q44 13 79 13Q104 3 128 20Q155 36 149 65L138 78 132 57Q104 49 96 27Q79 48 52 55L43 79Z',
+ Longo:'M38 93Q21 69 29 36Q43 11 80 13Q119 5 143 28Q160 52 152 89L139 101 133 64Q109 50 97 27Q76 51 53 57L45 91Z',
+ Ondulado:'M37 92Q21 80 26 63Q15 51 28 39Q25 21 46 18Q64 5 83 15Q103 5 124 17Q144 15 149 35Q164 44 155 61Q166 77 147 94L137 100 133 65Q107 52 97 30Q76 52 52 57L44 90Z',
+ Cacheado:'M38 89Q20 87 24 70Q10 59 24 44Q16 29 36 25Q35 9 56 13Q67 0 85 12Q106 1 118 15Q139 8 149 28Q166 34 157 52Q170 67 151 83L139 99 131 65Q111 56 97 33Q77 56 53 56L45 89Z',
+ Coque:'M37 77Q24 63 32 39Q41 16 75 15Q71 1 92 1Q117 1 119 18Q150 26 150 59L139 76 132 61Q110 53 96 27Q78 49 50 56L43 80Z',
+ Tranças:'M36 79Q23 63 31 37Q43 12 80 13Q114 7 139 28Q155 43 147 68L136 82 132 62Q111 53 97 27Q77 50 51 57L43 82Z'
+ }[v.hair];
+ p(shape,hair,ink,3);c.save();c.clip(new Path2D(shape));
+ // Large masses of shadow, followed by tapered strands and reflected light.
+ p('M20 63Q40 56 53 36Q47 59 37 82L25 86Z',hs);p('M110 20Q146 31 156 56L161 86 140 91Q146 63 125 49Z',hs);
+ p('M40 32Q54 14 81 17Q62 22 52 43Q46 48 36 52Q42 42 40 32Z',hm);
+ p('M58 40Q72 15 90 17Q85 30 72 43L62 54Q68 41 58 40Z',hd);
+ p('M83 18Q99 8 110 25Q112 34 105 43Q107 26 92 24Z',hm);
+ p('M112 25Q133 20 145 42Q134 35 120 34L127 49Q113 40 112 25Z',hm);
+ p('M43 32Q59 17 73 21Q55 26 47 40L37 45Z',hl);
+ p('M81 16Q95 11 102 21L90 18 82 23Z',hl);
+ p('M117 23Q134 24 143 35L135 32 122 29Z',mix(hl,hm,.35));
+ p('M53 38Q67 26 73 21M69 46Q80 32 82 25M99 27Q104 35 100 43M120 39Q132 46 137 58',null,hs,1.7);
+ if(v.hair==='Desgrenhado'){p('M27 39Q42 39 48 27Q45 41 33 47Z',hm);p('M52 19Q69 10 82 15Q66 15 57 22Z',hl);p('M139 53Q155 57 151 67L143 63Z',hm)}
+ if(v.hair==='Cacheado'||v.hair==='Ondulado'){
+  for(const [x,y,r] of [[35,38,10],[49,23,10],[72,17,10],[118,23,10],[140,41,10],[143,63,8]]){p('M'+(x-r)+' '+y+'Q'+x+' '+(y-r*1.5)+' '+(x+r)+' '+y+'Q'+(x+3)+' '+(y+r)+' '+(x-r)+' '+y,hm,hs,1.4);p('M'+(x-r+3)+' '+(y-2)+'Q'+x+' '+(y-r)+' '+(x+r-3)+' '+(y-2),null,hl,1.5)}
+ }
+ if(v.hair==='Coque')p('M76 15Q91 -1 111 11L106 16Q93 9 83 19Z',hl);
+ c.restore();
+ if(v.hair==='Tranças')for(const x of [41,143]){for(let y=76;y<143;y+=10){p('M'+(x-5)+' '+(y-4)+'Q'+(x+7)+' '+(y-8)+' '+(x+7)+' '+(y+3)+'L'+x+' '+(y+8)+'Q'+(x-9)+' '+(y+3)+' '+(x-5)+' '+(y-4)+'Z',hair,hs,1.7);p('M'+(x-3)+' '+y+'L'+(x+3)+' '+(y-3),null,hl,1.5)}rect(x-4,139,10,3,trim)}
+ if(v.ribbon!=='Nenhum'){const color={Dourado:'#d7a447',Azul:'#5a7ea9',Vermelho:'#b83f47'}[v.ribbon];p('M125 28L137 17 139 28 151 22 149 37 139 32 142 45 134 41 135 32 122 39Z',color,ink,1.6);p('M135 28L141 29 140 34 135 33Z',mix(color,'#f7d7a3',.5),ink,1)}
  c.restore();
  }
- if(v.beard!=='Nenhuma'){path(v.beard==='Longa'?'M47 97Q65 107 78 106 Q103 104 119 96 L117 131 97 159 67 149 48 121Z':'M51 99Q75 114 101 104L116 96 110 118 86 132 61 120Z',hair,ink,2);path('M65 116L79 135 87 143 M100 114L96 137',null,mid,2);path('M68 98Q81 101 94 97',null,deep,2)}
- if(v.glasses!=='Sem óculos'){if(v.glasses==='Redondos'){oval(64,67,14,12,'#ffffff00',ink,2.5);oval(99,65,15,13,'#ffffff00',ink,2.5);path('M78 66Q82 62 84 65 M114 63L125 69',null,ink,2)}else{path('M50 57H77V77H50Z M84 55H114V75H84Z M77 65H84 M114 61L125 67',null,ink,2.5)}}
- // Keep native pixel canvas, cache only a bounded number of distinct portraits.
- if(cache.size>=96)cache.delete(cache.keys().next().value);const saved=document.createElement('canvas');saved.width=160;saved.height=160;saved.getContext('2d').drawImage(canvas,0,0);cache.set(key,saved);return canvas
+ if(v.beard!=='Nenhuma'){
+  p(v.beard==='Longa'?'M43 98Q56 114 79 111Q102 109 130 94L128 121Q120 154 101 187Q70 178 58 150Z':'M44 100Q57 116 79 112Q105 109 129 95L121 116Q102 137 83 139Q59 129 48 117Z',hair,ink,2.4);
+  p('M51 112Q65 136 79 146L72 130 59 115Z',hm);p('M105 118Q111 134 98 161L92 149 97 124Z',hm);p('M64 113Q82 119 99 107',null,hs,2.3);
+ }
+ if(v.glasses==='Redondos'){ell(57,70,15,12,'#ffffff00',ink,2.1);ell(99,64,19,15,'#ffffff00',ink,2.3);p('M72 68Q76 62 80 65 M118 62L136 75',null,ink,2);p('M45 65L51 60 M85 57L92 51',null,'#b7bdc5',1.2)}
+ if(v.glasses==='Retangulares'){p('M42 59L73 57 72 80 43 82Z M81 53L118 49 117 75 83 78Z M73 66L81 64 M118 57L137 73',null,ink,2.2);p('M45 63L52 60 M85 57L94 55',null,'#b7bdc5',1.2)}
+ // Pixel sampling: reduce subtle antialiasing at artwork boundaries; no blur on display.
+ if(cache.size>=64)cache.delete(cache.keys().next().value);const saved=document.createElement('canvas');saved.width=SIZE;saved.height=SIZE;saved.getContext('2d').drawImage(canvas,0,0);cache.set(key,saved);return canvas
 }
 export function pixelPortrait(recipe,name='',className='portrait pixel-portrait'){const cv=document.createElement('canvas');cv.className=className+' pixel-portrait';cv.setAttribute('role','img');cv.setAttribute('aria-label',name?'Retrato de '+name:'Retrato personalizado');return drawPortrait(cv,recipe)}
 export function npcPortrait(name){return pixelPortrait(npcVisual(name),name)}
