@@ -3,3 +3,11 @@ dist/
 .env*
 *.log
 coverage/
+
+# Campanhas e backups locais
+*.wwrpg.json
+*.wwrpg.json.gz
+*.sqlite
+*.sqlite3
+backups/
+local-campaigns/
