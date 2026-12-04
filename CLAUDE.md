@@ -8,3 +8,5 @@ Etapa 3: engine/development.js e data/development.js são regras v1; ver docs/ET
 Etapa 4: src/engine/time.js coordena calendário e desenvolvimento; services/time.js grava ambos atomicamente. Não utilize commitDevelopment para ganhos fora do tempo central. Rotinas só executam em avanço autorizado, narrativa futura solicita comando estruturado. Ver docs/ETAPA_04.md. Não avance etapa 5 sem autorização.
 
 Etapa 5: services/persistence.js coordena transações nas cinco stores IndexedDB v2. Engine/persistence.js valida snapshots, memória e envelopes locais; time.js (serviço) delega gravação. Não escrever estado crítico fora do serviço autorizado. Memória pessoal é não verificada, não concede efeitos. Use getNarrativeContext para futura integração; não iniciar etapa 6. Leia docs/ETAPA_05.md.
+
+Etapa 6: engine/narrative.js e data/narrative.js são narrador procedural provisório; services/persistence.js coordena playStory/processStory e grava capítulos no journal com revisão e IDs. Não criar segundo relógio, não permitir que prosa conceda efeitos, não tratar cenas originais como cânone. Provedores só contratos. Ver docs/ETAPA_06.md. Não iniciar etapa 7 sem autorização.
