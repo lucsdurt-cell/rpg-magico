@@ -6,3 +6,5 @@ Etapa 2: novos personagens usam src/engine/creation.js, dados em src/data/creati
 Etapa 3: engine/development.js e data/development.js são regras v1; ver docs/ETAPA_03.md. Não alterar snapshot inicial; sidecar IndexedDB separado. Laboratório não grava treino nem avança tempo. Não conceder efeitos por narrativa. Simulações e testes não equivalem a validação browser.
 
 Etapa 4: src/engine/time.js coordena calendário e desenvolvimento; services/time.js grava ambos atomicamente. Não utilize commitDevelopment para ganhos fora do tempo central. Rotinas só executam em avanço autorizado, narrativa futura solicita comando estruturado. Ver docs/ETAPA_04.md. Não avance etapa 5 sem autorização.
+
+Etapa 5: services/persistence.js coordena transações nas cinco stores IndexedDB v2. Engine/persistence.js valida snapshots, memória e envelopes locais; time.js (serviço) delega gravação. Não escrever estado crítico fora do serviço autorizado. Memória pessoal é não verificada, não concede efeitos. Use getNarrativeContext para futura integração; não iniciar etapa 6. Leia docs/ETAPA_05.md.
