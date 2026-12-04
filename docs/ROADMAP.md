@@ -26,3 +26,5 @@
 20. Integração geral, balanceamento, otimização e testes
 ## Produção artística
 21. Retratos, ambientes, criaturas, objetos, efeitos e refinamento visual
+
+Etapa intermediária 10.5 — Ateliê visual: núcleo implementado antes da etapa 11; produção artística completa permanece na etapa 21.

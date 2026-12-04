@@ -1,3 +1,6 @@
+# 0.10.5 Alpha — Ateliê visual
+Editor procedural, 7 modelos de base, 6 variantes, paletas, seed, salvar/carregar modelo, integração com aparência, retratos locais e compatibilidade com imagens importadas. Validação Chrome real aprovada. Arte de referência não reproduzida pixel a pixel. Interface 075 mantida.
+
 # 0.10.0 Alpha — educação parcial
 13 disciplinas, 85 unidades e cadernos, admissão e viagem assistida original, matrícula, seleção de casas, grade, frequência opt-in, teoria/prática, biblioteca e permissões, avaliações anuais/NOM/NIEM, pontuação/Taça, autonomia acadêmica, sete telas, migração e snapshots. 30 novos testes; CI 240/240, legado/lint/build, Chrome real ingresso e persistência/UI aprovados. Agenda/autoridade docente, clubes, disciplina, exames completos, especializações e escala pendentes.
 

@@ -6,3 +6,5 @@ Implementação intermediária autorizada pelo usuário, sem iniciar a etapa 11.
 - Retratos no cabeçalho, ficha, resumo e componentes de NPCs/contatos; 20+ entradas de nomes/perfis interpretativos e fallback por hash para nomes originais. Não são descrições oficiais, não representam envelhecimento contínuo.
 - Persistência: opcional em appearance.visual; validVisual e recover; snapshots mantêm regras de criação originais, sem migração destrutiva ou alteração do schema IndexedDB. Campanhas sem receita recebem prévia aproximada sem reescrever dados.
 - 12 testes lógicos e roteiro de validação Chrome preparados, resultados dependem do CI. Pendentes: produção de sprites/camadas profissionais em qualidade idêntica ao conceito, retratos canônicos completos por ID, evolução etária, expressões observáveis, herança, edição em campanha, variantes de pose e fundos de alta qualidade.
+
+Teste real no Chrome aprovado na execução 47450405268: 7 modelos, 6 variantes, alterações de Canvas, rascunho após recarga, campanha IndexedDB, ficha, cabeçalho, largura 390px, nenhum erro JavaScript. Logs: https://github.com/lucsdurt-cell/rpg-magico/actions/runs/47450405268
