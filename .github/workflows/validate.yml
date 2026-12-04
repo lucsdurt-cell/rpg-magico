@@ -2,7 +2,15 @@ name: Validação do RPG
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'PROJECT_STATUS.md'
   workflow_dispatch:
+concurrency:
+  group: rpg-validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -17,3 +25,4 @@ jobs:
       - run: npm test
       - run: npm run lint
       - run: npm run build
+      - run: node scripts/benchmark-npcs.mjs
