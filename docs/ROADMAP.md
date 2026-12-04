@@ -1,0 +1,28 @@
+# Roadmap oficial
+## Fundação
+1. Arquitetura, interface e identidade visual (em andamento)
+2. Criação de personagens e campanhas
+3. Atributos, ranks e progressão
+4. Tempo, calendário e rotinas permanentes
+5. Salvamentos, memória e histórico
+## Mundo narrativo
+6. Mestre narrativo, capítulos e escolhas
+7. Biblioteca canônica, personagens e personalidades
+8. Linha temporal dinâmica e efeito borboleta
+9. Autonomia dos NPCs e relações sociais
+10. Hogwarts, disciplinas e educação
+## Desenvolvimento mágico
+11. Especializações, conhecimentos, treinamento e grimório
+12. Combate, duelos, equipamentos e varinhas
+13. Patronos, animagia, metamorfomagia e magia mental
+14. Quadribol, vassouras e competições
+15. Criação de feitiços, pesquisas, alquimia e invenções
+## Simulação de vida
+16. Economia, Gringotes, comércio e empresas
+17. Exploração, profissões, instituições e reputação
+18. Casamento, filhos, genealogia e herança
+19. Envelhecimento, longevidade, morte e legado
+## Consolidação
+20. Integração geral, balanceamento, otimização e testes
+## Produção artística
+21. Retratos, ambientes, criaturas, objetos, efeitos e refinamento visual

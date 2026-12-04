@@ -1,25 +1,2 @@
 # RPG Mágico
-
-RPG narrativo de fã, não oficial, em português, para navegador. Projeto educacional, sem associação com os titulares da franquia.
-
-## Direção
-- Narrações longas, diálogos e decisões livres, sem cronômetros por ação.
-- Cronologia a partir de 1991, acontecimentos canônicos como referência, com consequências alternativas.
-- Treinamento e rotina em segundo plano; evolução em marcos.
-- Mestre local sem API obrigatória, memória de campanha, NPCs persistentes e progressão coerente.
-- Jogabilidade gratuita, sem cotas internas; computadores modestos e celulares são prioridade.
-
-## Arquitetura inicial
-HTML, CSS e JavaScript nativos sem dependências externas. A primeira fatia jogável é projetada para hospedagem estática; React/TypeScript permanecem opções, não requisitos. Salvamento inicial em localStorage com exportação JSON, evolução futura para IndexedDB e PWA.
-
-## Roteiro
-1. Fundação: ficha, interface, primeiro capítulo, estado e salvamento.
-2. Mestre narrativo: resolução semântica, planejamento de cenas, consequências, arcos e memória.
-3. Mundo: calendário, mapa, NPCs, relações, inventário e economia.
-4. Magia: feitiços, atributos, talentos, duelos, criação e aprendizado.
-5. Hogwarts: seleção, disciplinas, rotina, quadribol, eventos e exames.
-6. Campanha completa: anos escolares, férias, ramificações e pós-escola.
-7. Testes, acessibilidade, PWA, migrações e desempenho.
-
-## Execução
-Abra index.html após o primeiro lançamento ou publique a raiz da branch main no GitHub Pages. Consulte DEVELOPMENT.md para o estado real da implementação. Nenhum livro ou texto integral da franquia será incluído no repositório público.
+Simulador narrativo de vida bruxa, projeto de fã. Nova fundação 0.1.0 Alpha, etapa 1/21 em andamento. Abra a raiz pelo GitHub Pages; para desenvolvimento local sirva a pasta com um servidor estático (por exemplo python -m http.server 8000). O jogador não precisa instalar programas. Menu e demonstração são locais; protótipo 0.3.0 em legacy.html mantém o armazenamento anterior. Stack atual: HTML, CSS, módulos JS, contratos TS estritos iniciais; stack React/Vite planejada conforme especificação. npm bloqueado no ambiente de trabalho atual. Não há build Vite validado. Leia PROJECT_STATUS.md, CLAUDE.md e docs/ROADMAP.md, ARCHITECTURE.md, TESTS.md, ETAPA_01.md. GitHub Pages não confirmado. Sem APIs pagas obrigatórias.

@@ -1,0 +1,2 @@
+# Princípios
+Liberdade dentro de regras coerentes. Consequências persistentes; progressão equilibrada, potencial sem limite artificial e sem crescimento exponencial obrigatório. Conhecimento por experiências. NPCs independentes. Mundo persistente e história dinâmica. Narrador não concede recursos: motor valida ações e aplica consequências. Sem missão obrigatória nem duração estimada em escolhas. Treinos em segundo plano. Nenhuma fórmula definitiva na etapa 1.
