@@ -1,3 +1,23 @@
+# Relatório de desenvolvimento — Alpha 0.3.0
+
+## Sessão 003
+- Campanha ampliada de 8 para 16 cenas, até 2 de setembro de 1991.
+- Expresso de Hogwarts, encontros com Harry, Rony, Hermione, Neville e Draco, travessia do lago, seleção de casas e banquete.
+- Relações persistentes, de -10 a +10; escolhas alteram a impressão dos NPCs. Encontros únicos impedem acumulação repetitiva.
+- Chapéu considera atributos, traços e preferências expressas; desempate pela ordem fixa dos critérios.
+- Narrativa após seleção reflete casa, amizades e tensão com Draco.
+- Interface mostra relações e casa. Migração de saves v1/v2 para v3.
+- Teste reproduzível engine.test.cjs; executar com Node.js: node engine.test.cjs. O jogo em si não requer Node.
+- Testes de lógica passaram no ambiente JavaScript da sessão, incluindo fluxo completo, compras, rotina, relações, bloqueio de repetição, seleção e migrações. O arquivo de testes foi executado com adaptadores para os módulos Node; execução nativa e teste no navegador ainda pendentes.
+
+## Limites
+Narrador ainda baseado em regras, não IA generativa. NPCs ainda não têm rotinas autônomas; a seleção usa um modelo inicial de pontuação. Aulas ainda não implementadas. Publicação Pages não confirmada.
+
+## Próxima etapa
+Aulas, feitiços, progressão acadêmica, professores, rotina e eventos do primeiro mês; ampliar consequências e refinar a interpretação livre.
+
+---
+
 # Relatório de desenvolvimento — 0.2.0 Alpha
 
 ## Sessão 002 — Motor narrativo inicial
