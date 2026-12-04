@@ -1,11 +1,12 @@
+import {canonActors,canonScenes,canonExtras} from './canon-scenes.js';
 // Original, provisional scenes. No canonical NPC library or future facts.
-export const actors=Object.freeze({
+export const actors=Object.freeze({...canonActors,
  iris:{id:'iris',name:'Íris Vale',role:'estudante',voice:'curiosa, espontânea e pouco cerimoniosa'},
  tomas:{id:'tomas',name:'Tomás Reed',role:'estudante',voice:'metódico, reservado e cuidadoso'},
  clara:{id:'clara',name:'Clara Finch',role:'responsável por uma mesa de informações',voice:'prática, cordial e direta'},
  elias:{id:'elias',name:'Elias Ward',role:'visitante adulto',voice:'calmo, irônico e independente'}
 });
-export const scenes=Object.freeze({
+export const scenes=Object.freeze({...canonScenes,
  letter:{title:'Uma carta fora do comum',arc:'Primeiras possibilidades',kind:'introduction',actor:null,paragraphs:[
  'A manhã começa sem grandes anúncios. Há coisas que ainda precisam ser feitas, planos que podem esperar e o ruído cotidiano do mundo ao redor. Nada obriga um dia aparentemente comum a tornar-se memorável.',
  'Uma carta está disponível para leitura. O envelope é firme e a apresentação cuidadosa; o conteúdo menciona a possibilidade de uma formação mágica. Não há explicação completa de tudo o que isso significará, nem garantia de que aceitar seja a única escolha possível.',
@@ -72,7 +73,7 @@ export const scenes=Object.freeze({
 });
 export const commonChoices=[['study','Estudar por conta própria.'],['rest','Reservar um período para descansar.'],['observe','Observar antes de agir.'],['reflect','Refletir sobre o que aconteceu.'],['next','Deixar o tempo seguir até a próxima situação.']];
 
-export const sceneExtras=Object.freeze({
+export const sceneExtras=Object.freeze({...canonExtras,
  letter:[
  'O que chama atenção não é uma demonstração de poder, mas a simplicidade com que a correspondência trata uma possibilidade incomum. O papel não se move, o texto não muda diante dos olhos. Se há algo extraordinário por trás dele, o documento sozinho não permite concluir de que maneira funciona.',
  'Há uma diferença entre receber um convite e compreender o mundo que o produziu. Por exemplo, a existência de um lugar destinado à formação mágica não responde às perguntas sobre como alguém chega até lá, como vive durante os estudos ou quais conhecimentos são esperados no primeiro dia. O conteúdo que falta é tão importante quanto aquele que está diante de você.',
