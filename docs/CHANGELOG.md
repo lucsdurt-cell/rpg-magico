@@ -1,3 +1,6 @@
+# 0.9.0 Alpha — autonomia social parcial
+18 perfis prioritários, 24 traços, 11 dimensões, decisões semanais, progressão independente, relações e memória, convites de estudo, grupos, revisão institucional causal, UI social 075, snapshot e fork. 29 testes novos; CI nativa 210/210, legado, lint e build aprovados. Romance, promessas, rumores, agenda e browser pendentes.
+
 # 0.8.0 Alpha — motor histórico parcial
 28 definições, condições, dependências, divergências, recibos internos, relógio e snapshots integrados, Linha temporal e notícias públicas. 27 testes da etapa, 48 regressões temporais/narrativas aprovadas. Persistência 21/21 após dois ajustes de contagem. Interface 075 preservada. Sem combate/justiça fictícios; browser/build pendentes.
 

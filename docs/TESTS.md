@@ -31,3 +31,6 @@ Dois testes adicionais: sete modelos editáveis e rejeição atômica de lote in
 
 ## Etapa 8
 27/27 history.test.mjs, 24/24 time.test.mjs, 24/24 narrative.test.mjs passaram em JS com adaptadores de módulos/assert. Persistência 19/21 inicialmente; duas expectativas de total foram ajustadas para separar 2 notas e 3 notícias; reexecução 21/21 aprovada. 1000 avanços puros de 100 anos 364 ms; 10933 bytes serializados. DNS bloqueou checkout; browser, build, RAM e escala maior pendentes. Ver ETAPA_08.md.
+
+## Etapa 9
+29/29 novos tests/society.test.mjs e 24/24 regressões temporais via adaptador JS. CI Node 22 inicial 206/210 (duas fixtures de relógio e duas contagens de memórias antigas); corrigidas e reexecutadas: 210/210 totais, zero falhas/ignorados, legado OK, npm run lint e npm run build OK (run 47444828010, release 47445090465). Benchmark reproduzível scripts/benchmark-npcs.mjs. Browser, IndexedDB concorrente, tipagem integral e escalas maiores pendentes. Ver ETAPA_09.md.

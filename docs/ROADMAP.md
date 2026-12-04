@@ -9,7 +9,7 @@
 6. Mestre narrativo, capítulos e escolhas (entrega parcial; validação pendente)
 7. Biblioteca canônica, personagens e personalidades (entrega parcial; validação pendente)
 8. Linha temporal dinâmica e efeito borboleta (entrega parcial; resolvedores e validação pendentes)
-9. Autonomia dos NPCs e relações sociais
+9. Autonomia dos NPCs e relações sociais (entrega parcial; agenda, romance, rumores e validação browser pendentes)
 10. Hogwarts, disciplinas e educação
 ## Desenvolvimento mágico
 11. Especializações, conhecimentos, treinamento e grimório

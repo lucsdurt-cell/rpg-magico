@@ -14,3 +14,5 @@ Etapa 6: texto é apresentação, não autoridade mecânica. Ações livres limi
 Etapa 7: referência não concede domínio nem obriga história. Conhecimento comum filtra IDs confirmados, sem segredos ou biografias futuras; consulta externa não modifica estado. Disponibilidade de cenas exige local, época e idade compatíveis. Traços são interpretativos. Sem vantagens mecânicas de personagens famosos. Ver ETAPA_07.md.
 
 Etapa 8: datas não impõem resultados, fatos desconhecidos não equivalem a confirmados. Apenas resolvedores autorizados podem produzir recibos históricos. Não há combate/investigação completos. Morte confirmada e artefato destruído não são revertidos no futuro da mesma trajetória. Não criar consequências de acontecimentos não resolvidos. Ver ETAPA_08.md.
+
+Etapa 9: NPCs ganham progresso somente por atividades reais com motor de desenvolvimento, sem nivelamento automático. Cooperação confirmada gera confiança, diálogo repetitivo não. Relações direcionadas, nenhuma emoção do jogador presumida; convites aceitos/recusados explicitamente. Janela escolar não fixa mortes, romance ou carreira. Ver ETAPA_09.md.
