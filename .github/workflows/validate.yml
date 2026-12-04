@@ -26,3 +26,14 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: node scripts/benchmark-npcs.mjs
+      - run: node scripts/benchmark-academy.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright-core@1.51.1
+      - run: node scripts/check-academy-browser.mjs
