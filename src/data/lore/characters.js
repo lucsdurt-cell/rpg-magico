@@ -1,5 +1,9 @@
 // Referências literárias preliminares: indicação de obra, não verificação página a página.
 const names=[
+['sinistra','Aurora Sinistra','Professora Sinistra|Sinistra',null,null,null,null,'Professora de Astronomia.','observação,disciplina','1'],
+['vector','Septima Vector','Professora Vector|Vector',null,null,null,null,'Professora de Aritmancia.','precisão,disciplina','3'],
+['babbling','Bathsheda Babbling','Professora Babbling|Babbling',null,null,null,null,'Docente de Runas Antigas.','curiosidade,precisão','3'],
+['burbage','Charity Burbage','Professora Burbage|Burbage',null,null,null,null,'Docente de Estudo dos Trouxas.','curiosidade,empatia','7'],
 ['harry','Harry Potter','Harry James Potter',1980,null,1991,'Grifinória','Corajoso e leal; pode agir antes de avaliar consequências.','coragem,lealdade,impulsividade,justiça','1'],
 ['hermione','Hermione Granger','Mione',1979,null,1991,'Grifinória','Estudiosa, metódica e franca; exige fundamento para conclusões.','curiosidade,disciplina,justiça,cooperação','1'],
 ['ron','Rony Weasley','Ron Weasley|Ronald Weasley|Ronald Bilius Weasley',1980,null,1991,'Grifinória','Bem-humorado, leal e competitivo; conhece costumes bruxos.','humor,lealdade,competitividade,estratégia','1'],
