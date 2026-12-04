@@ -111,3 +111,5 @@
  .campaign-shell .top-meta span+span{padding-left:8px}
 }
 @media(max-width:400px){.campaign-shell .top{gap:6px}.campaign-shell .central{padding:10px 8px}}
+
+.pixel-portrait{image-rendering:pixelated;object-fit:cover;flex-shrink:0;background:var(--secondary);border-radius:8px;max-width:100%}.portrait.pixel-portrait{width:48px;height:48px;border:1px solid var(--line);padding:0}.module-portrait.pixel-portrait{width:112px;height:112px;border:1px solid var(--gold)}.campaign-avatar.pixel-portrait{object-fit:cover;border:1px solid var(--gold)}
