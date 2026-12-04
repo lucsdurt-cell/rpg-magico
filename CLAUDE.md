@@ -4,3 +4,5 @@ RPG Mágico: simulador narrativo de vida bruxa, local e leve. Siga as 21 etapas 
 Etapa 2: novos personagens usam src/engine/creation.js, dados em src/data/creation.js, rascunho separado, IndexedDB campaigns para confirmações idempotentes, creation.html e src/pages/creation.js. Preferências não alteram mecânica. Potencial ilimitado é ausência de teto artificial, não poder infinito. Não misture protótipo nem dados demo com campanhas novas. Leia docs/ETAPA_02.md e docs/CHARACTER_CREATION.md para retomada.
 
 Etapa 3: engine/development.js e data/development.js são regras v1; ver docs/ETAPA_03.md. Não alterar snapshot inicial; sidecar IndexedDB separado. Laboratório não grava treino nem avança tempo. Não conceder efeitos por narrativa. Simulações e testes não equivalem a validação browser.
+
+Etapa 4: src/engine/time.js coordena calendário e desenvolvimento; services/time.js grava ambos atomicamente. Não utilize commitDevelopment para ganhos fora do tempo central. Rotinas só executam em avanço autorizado, narrativa futura solicita comando estruturado. Ver docs/ETAPA_04.md. Não avance etapa 5 sem autorização.
