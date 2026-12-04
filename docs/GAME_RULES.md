@@ -4,3 +4,5 @@ Liberdade dentro de regras coerentes. Consequências persistentes; progressão e
 Criação: atributos fundamentais são inteiros positivos seguros, orçamento quando aplicável. Potencial ilimitado sem teto de crescimento artificial e sem crescimento exponencial. Linhagem, gênero, nacionalidade e aparência não concedem bônus. Talentos e afinidades latentes/descritivos não concedem domínio. Casa narrativa não atribuída. Preferência de Patrono, animagia e animal não concede habilidade ou propriedade. Regras avançadas são configurações futuras, não simulações.
 
 Etapa 3: ganhos fracionários consolidados por descanso/revisão, rendimentos decrescentes, treino contextual e recursos independentes. Sorte não treinável por repetição. Ranks não predizem vitória. Fórmulas versionadas em docs/ETAPA_03.md.
+
+Etapa 4: relógio único por campanha, sem passagem em tempo real; atividades exclusivas e autorizadas, nenhuma recuperação ociosa; eventos críticos interrompem antes de decisões; projetos exigem validação. Ver ETAPA_04.md.
