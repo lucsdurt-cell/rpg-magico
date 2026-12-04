@@ -14,3 +14,6 @@ Sessão atual: 14 verificações passaram, zero falhas observadas: normalizaçã
 
 ## Etapa 3
 19/19 casos de tests/development.test.mjs passaram em runtime JS com adaptadores. Simulações de 10 e 50 anos de semanas de referência, sem rejeições nos cenários. Não foi executado build, teste browser/IndexedDB real ou Node nativo. Ver docs/ETAPA_03.md e docs/PROGRESSION_BALANCING.md.
+
+## Etapa 4
+22/22 testes lógicos de tests/time.test.mjs passaram com adaptadores JS. Simulações de 1, 7, 20, 50 e 100 anos com rotina semanal; igualdade exata entre blocos 1 e 250 por 30 dias. Não equivale a Node nativo/browser/IndexedDB real. Ver TIME_BENCHMARKS.md e ETAPA_04.md.
