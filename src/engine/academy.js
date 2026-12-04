@@ -11,8 +11,8 @@ const date=(y,md,time='00:00')=>toMinute(String(y).padStart(4,'0')+'-'+md,time);
 const yearAt=t=>{const d=fromMinute(t);return d.year-(d.month<9?1:0)};
 const houseNames=houses.map(h=>h.name);
 const profile=id=>bySubject.get(id);
-const rosterYear=at=>fromMinute(at).year;
 const term=at=>schoolPeriod(at)==='Período letivo'&&fromMinute(at).month!==6;
+const theoretical=id=>['history','astronomy','arithmancy','runes','divination','muggles'].includes(id);
 const schoolOpen=h=>h?.facts?.['school.active']!==false;
 const emptyPoints=()=>Object.fromEntries(houses.map(h=>[h.name,0]));
 const freshLearner=()=>({knowledge:{},attendance:{},exams:[],assignments:{},sessions:0});
@@ -76,6 +76,7 @@ export function canStudy(a,unit,mode='theory',learner=a.player){
  if(!['theory','practice'].includes(mode))return 'Método inválido.';
  if(u.prerequisite&&(learner.knowledge[u.prerequisite]?.theory??0)<70)return 'Compreenda a unidade anterior antes de prosseguir.';
  if(learner===a.player&&u.restricted&&!a.permissions.includes(unit))return 'Material avançado exige autorização individual.';
+ if(mode==='practice'&&theoretical(u.subject))return 'Esta unidade é teórica; utilize leitura ou revisão.';
  if(mode==='practice'&&(learner.knowledge[unit]?.theory??0)<70)return 'Compreenda a teoria antes de praticar.';
  return null
 }
@@ -101,13 +102,13 @@ function evaluateYear(a,l,year,level,electives,at,student){
 }
 function eligiblePlayer(a,now){const e=a.enrollment;return e&&e.status==='active'&&now>=e.at&&yearAt(now)>=e.startYear&&yearAt(now)<e.startYear+7}
 export function currentSchoolYear(a,now){return eligiblePlayer(a,now)?yearAt(now)-a.enrollment.startYear+1:null}
-function subjectsFor(a,now){const y=currentSchoolYear(a,now);return y?timetable(y,a.enrollment.electives):[]}
+function subjectsFor(a,now){const y=currentSchoolYear(a,now);if(!y)return [];const nom=a.player.exams.find(e=>e.kind==='NOM');return timetable(y,a.enrollment.electives).filter(x=>y<6||nom?.results.some(r=>r.subject===x.subject&&r.passed))}
 export function nextLesson(a,now,{any=false}={}){
  if(!a||!eligiblePlayer(a,now)||!any&&!a.auto)return null;
  // Find first valid occurrence using shared calendar. No separate school clock.
  const end=Math.min(MAX_TIME,now+400*DAY);let day=Math.floor(now/DAY)*DAY;
- while(day<=end){const y=currentSchoolYear(a,day);if(y===null&&yearAt(day)>=a.enrollment.startYear+7)return null;
- if(y!==null&&term(day)){const weekday=fromMinute(day).weekday;for(const x of subjectsFor(a,day)){if(x.weekday!==weekday)continue;const at=day+x.minute;if(at>=now&&at>a.lastLesson&&isTime(at+x.minutes))return {...x,at,end:at+x.minutes,year:y}}}
+ while(day<=end){const y=currentSchoolYear(a,Math.max(day,now));if(y===null&&yearAt(day)>=a.enrollment.startYear+7)return null;
+ if(y!==null&&term(day)){const weekday=fromMinute(day).weekday;for(const x of subjectsFor(a,Math.max(day,now))){if(x.weekday!==weekday)continue;const at=day+x.minute;if(at>=now&&at>a.lastLesson&&isTime(at+x.minutes))return {...x,at,end:at+x.minutes,year:y}}}
  day+=DAY;
  }return null
 }
@@ -132,11 +133,12 @@ export function resolveLesson(a,h,d,lesson){
  const teacher=teacherFor(lesson.subject,lesson.at,h);
  if(!teacher){attend(a.player,lesson.subject,'cancelled');return {development:d,status:'cancelled'}}
  const u=currentUnit(a.player,lesson.subject,lesson.level);
- if(canStudy(a,u.id,'theory')){attend(a.player,lesson.subject,'missed');return {development:d,status:'missed'}}
- const mode=(a.player.knowledge[u.id]?.theory??0)>=70?'practice':'theory';
- const act=mode==='theory'?'reading':profile(lesson.subject).practice;
+ if(u.prerequisite&&(a.player.knowledge[u.prerequisite]?.theory??0)<70){attend(a.player,lesson.subject,'missed');return {development:d,status:'missed'}}
+ const mode=!theoretical(lesson.subject)&&(a.player.knowledge[u.id]?.theory??0)>=70?'practice':'theory';
+ const act=mode==='theory'?'reading':profile(lesson.subject).practice==='reading'?'focus':profile(lesson.subject).practice;
  const r=applyOperation(d,{id:'lesson-'+lesson.at+'-'+d.revision,campaignId:d.campaignId,revision:d.revision,type:'training',activity:act,method:'basic',intensity:'Leve',minutes:lesson.minutes,challenge:1});
  if(!r.ok){attend(a.player,lesson.subject,'missed');return {development:d,status:'missed'}}
+ r.state.operations=r.state.operations.filter(x=>!x.startsWith('lesson-'));
  const k=progress(a.player,lesson.subject,u.level,r.state,mode,lesson.minutes);attend(a.player,lesson.subject,'present');
  if(k.sessions%6===0&&k.theory>=70)award(a,lesson.at,a.house,'player',teacher.id,'Progresso acadêmico observado',2);
  return {development:r.state,status:'present'}
@@ -169,7 +171,7 @@ export function academyControl(a,h,cmd,now){
   if(cmd.club!=='study-circle'||a.clubs.includes(cmd.club)||!schoolOpen(h))throw Error('Clube indisponível.');a.clubs.push(cmd.club);return
  }
  if(cmd.type==='academySubmit'){
-  const u=units.get(cmd.unit);if(!u||(a.player.knowledge[u.id]?.theory??0)<70||a.player.assignments[u.id])throw Error('Trabalho exige compreensão demonstrada e não pode ser duplicado.');
+  const u=units.get(cmd.unit);if(!u||!teacherFor(u.subject,now,h)||(a.player.knowledge[u.id]?.theory??0)<70||a.player.assignments[u.id])throw Error('Trabalho exige compreensão demonstrada e não pode ser duplicado.');
   a.player.assignments[u.id]={at:now,grade:grade(Math.round(a.player.knowledge[u.id].theory))};record(a,now,'assignment','Trabalho registrado: '+u.title+'.');return
  }
  throw Error('Operação acadêmica não suportada.')
@@ -180,7 +182,7 @@ export function academicStudy(a,h,d,cmd,now){
  if(!int(cmd.minutes,15,120))throw Error('Sessão acadêmica inválida.');
  if(mode==='theory'&&(!a.loan||a.loan.book!=='manual-'+u.id||a.loan.due<now+cmd.minutes))throw Error('Retire o caderno correspondente na biblioteca antes de estudar.');
  if(mode==='practice'&&!teacherFor(u.subject,now,h))throw Error('Exercício requer orientação disponível.');
- const activity=mode==='theory'?'reading':profile(u.subject).practice;
+ const activity=mode==='theory'?'reading':profile(u.subject).practice==='reading'?'focus':profile(u.subject).practice;
  const r=applyOperation(d,{id:'academic-'+cmd.id,campaignId:d.campaignId,revision:d.revision,type:'training',activity,method:cmd.method??'basic',intensity:'Leve',minutes:cmd.minutes,challenge:1});
  if(!r.ok)throw Error(r.reason);learn(a.player,u,r.state,mode,cmd.minutes,mode==='theory'?1.05:1);return r.state
 }
@@ -197,8 +199,8 @@ export function academyWeek(a,society,h,at){
   if(!term(at))continue;
   const candidates=availableSubjects(level,electives).filter(s=>teacherFor(s.id,at,h));
   if(!candidates.length){week.cancelled++;continue}
-  const subject=candidates[hash(a.seed+n.id+at)%candidates.length],limit=subject.category==='Eletiva'?level-2:level,u=currentUnit(l,subject.id,limit),mode=(l.knowledge[u.id]?.theory??0)>=70?'practice':'theory';
-  const r=applyOperation(n.development,{id:'academy-'+at+'-'+n.development.revision,campaignId:a.campaignId,revision:n.development.revision,type:'training',activity:mode==='theory'?'reading':subject.practice,method:'basic',intensity:'Leve',minutes:50,challenge:1});
+  const subject=candidates[hash(a.seed+n.id+at)%candidates.length],limit=subject.category==='Eletiva'?level-2:level,u=currentUnit(l,subject.id,limit),mode=!theoretical(subject.id)&&(l.knowledge[u.id]?.theory??0)>=70?'practice':'theory';
+  const r=applyOperation(n.development,{id:'academy-'+at+'-'+n.development.revision,campaignId:a.campaignId,revision:n.development.revision,type:'training',activity:mode==='theory'?'reading':subject.practice==='reading'?'focus':subject.practice,method:'basic',intensity:'Leve',minutes:50,challenge:1});
   if(!r.ok){attend(l,subject.id,'missed');continue}
   n.development=r.state;n.development.operations=[];n.development.history=n.development.history.slice(-8);n.development.rankMilestones=n.development.rankMilestones.slice(-8);
   const k=learn(l,u,n.development,mode,50);attend(l,subject.id,'present');week.npcSessions++;week.lessons++;
@@ -213,7 +215,7 @@ export function validAcademy(a,cid,now){
  try{
  if(a.version!==1||a.campaignId!==cid||!isTime(a.created)||a.created>now||typeof a.seed!=='string'||a.seed.length>200||a.profile!=='hogwarts-v1'||typeof a.configured!=='boolean'||typeof a.location!=='string'||a.location.length>1000||!isTime(toMinute(a.birth))||!['offered','accepted','eligible','unavailable','declined','enrolled'].includes(a.admission)||a.house!==null&&!houseNames.includes(a.house)||a.preference!==null&&!houseNames.includes(a.preference)||typeof a.auto!=='boolean'||typeof a.personality!=='string'||a.personality.length>2000)return false;
  if(a.enrollment&&(!isTime(a.enrollment.at)||a.enrollment.at<a.created||a.enrollment.at>now||!int(a.enrollment.startYear,1,9992)||!['active','ended'].includes(a.enrollment.status)||!Array.isArray(a.enrollment.electives)||new Set(a.enrollment.electives).size!==a.enrollment.electives.length||a.enrollment.electives.some(id=>profile(id)?.category!=='Eletiva')||a.admission!=='enrolled'||!a.house))return false;
- if(a.auto&&!a.enrollment||a.lastLesson!==null&&(!isTime(a.lastLesson)||a.lastLesson>now))return false;
+ if(a.auto&&(!a.enrollment||a.enrollment.status!=='active')||a.lastLesson!==null&&(!isTime(a.lastLesson)||a.lastLesson>now))return false;
  const learner=l=>l&&int(l.sessions)&&Object.entries(l.knowledge).every(([id,k])=>units.has(id)&&Number.isFinite(k.theory)&&k.theory>=0&&k.theory<=100&&Number.isFinite(k.practice)&&k.practice>=0&&k.practice<=100&&int(k.minutes)&&int(k.sessions))&&Object.entries(l.attendance).every(([id,r])=>bySubject.has(id)&&['present','missed','cancelled'].every(k=>int(r[k])))&&Array.isArray(l.exams)&&l.exams.length<=14&&l.exams.every(e=>int(e.year,1,9999)&&int(e.level,1,7)&&isTime(e.at)&&e.at<=now&&Array.isArray(e.results)&&e.results.length<=13&&e.results.every(r=>bySubject.has(r.subject)&&int(r.score,0,100)&&r.grade===grade(r.score)&&r.passed===(r.score>=55)))&&Object.entries(l.assignments).every(([id,r])=>units.has(id)&&isTime(r.at)&&r.at<=now&&gradeBands.some(([g])=>g===r.grade));
  if(!learner(a.player)||Object.keys(a.students).length>150||!Object.entries(a.students).every(([id,l])=>id.startsWith('canon_')&&ref.has('character.'+id.slice(6))&&learner(l)))return false;
  if(!int(a.points.year,0,9999)||!houseNames.every(h=>int(a.points.totals[h]))||!int(a.points.count)||!Array.isArray(a.points.ledger)||a.points.ledger.length>100||a.points.ledger.some(r=>!isTime(r.at)||r.at>now||!houseNames.includes(r.house)||!int(r.amount,1,10)||!ref.has(r.teacher)))return false;
