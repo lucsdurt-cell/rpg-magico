@@ -25,3 +25,6 @@ Menu arcano, castelo SVG, rotas hash, demo separada, navegação categorizada, p
 
 ## 0.3.0 Alpha — etapa 3 parcial
 Atributos, treinamento, recursos, ranks, laboratório, sidecar, testes e simulações; calendário e narrativa não iniciados.
+
+## Ajuste visual da Alpha 0.7.0
+Painel de campanha reorganizado: identidade, contexto inicial, cinco atalhos distintos, ficha inicial com atributos em grade, cartões responsivos, tokens das cinco paletas e cache v=071. Sem alteração de estado ou schema. Validação estrutural com fixture JS; renderização real e Pages não confirmados.
