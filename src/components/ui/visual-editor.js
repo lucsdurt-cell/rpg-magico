@@ -45,7 +45,7 @@ export function visualEditor(draft,{save,rerender,age}){
   if(!validVisual(v))return;
   if(draft.locks.includes('group:appearance')){feedback.textContent='Desbloqueie o grupo Aparência antes de aplicar.';return}
   if(draft.appearance.portrait&&!confirm('Substituir a imagem importada pelo modelo procedural?'))return;
-  draft.appearance.visual={...v};draft.appearance.portrait=null;
+  const physical=appearanceFields(v);if(Object.entries(physical).some(([k,value])=>draft.locks.includes('appearance.'+k)&&draft.appearance[k]!==value)){feedback.textContent='Há campos físicos bloqueados incompatíveis com a prévia. Desbloqueie-os ou ajuste o modelo.';return}draft.appearance.visual={...v};draft.appearance.portrait=null;
   for(const [k,value] of Object.entries(appearanceFields(v)))if(!draft.locks.includes('appearance.'+k))draft.appearance[k]=value;
   save();rerender();
  }

@@ -1,0 +1,23 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+const base='http://127.0.0.1:8032',server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'8032'},stdio:'ignore'});
+let browser;
+try{
+ for(let i=0;i<50;i++){try{if((await fetch(base+'/index.html')).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
+ browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/index.html');
+ await page.evaluate(async()=>{const {fresh}=await import('/src/engine/creation.js');const {writeDraft}=await import('/src/services/campaigns.js');const d=fresh();d.id='browser-visual';d.identity.first='Nico';d.identity.last='Fieldcamp';d.step=2;writeDraft(localStorage,d)});
+ await page.goto(base+'/creation.html');await page.locator('.visual-preview').waitFor();
+ assert.equal(await page.locator('.visual-models button').count(),7);assert.equal(await page.locator('.visual-variations button').count(),6);
+ const before=await page.locator('.visual-preview').evaluate(n=>n.toDataURL());
+ await page.locator('#visual-hair').selectOption('Longo');await page.locator('#visual-hairColor').selectOption('Negro');await page.locator('#visual-eyes').selectOption('Vermelhos');const after=await page.locator('.visual-preview').evaluate(n=>n.toDataURL());assert.notEqual(before,after);
+ await page.getByRole('button',{name:'Aplicar ao personagem',exact:true}).click();await page.locator('.visual-preview').waitFor();
+ await page.reload();await page.locator('.visual-preview').waitFor();assert.equal(await page.locator('#visual-hair').inputValue(),'Longo');assert.equal(await page.locator('#visual-eyes').inputValue(),'Vermelhos');
+ const id=await page.evaluate(async()=>{const {readDraft}=await import('/src/services/campaigns.js');const {createPersistentCampaign}=await import('/src/services/persistence.js');const d=readDraft(localStorage);if(d.appearance.visual.hair!=='Longo')throw Error('receita não persistida');const r=await createPersistentCampaign(d);if(!r.ok)throw Error(JSON.stringify(r.errors));return r.value.id});
+ await page.setViewportSize({width:390,height:844});await page.reload();await page.locator('.visual-preview').waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),'overflow visual no celular');
+ await page.setViewportSize({width:1440,height:900});await page.goto(base+'/story.html#'+id);await page.locator('.campaign-photo.pixel-portrait').waitFor();await page.getByRole('button',{name:'Ficha',exact:true}).first().click();await page.locator('.module-portrait.pixel-portrait').waitFor();
+ assert.deepEqual(errors,[]);console.log('VISUAL_BROWSER OK: 7 modelos, 6 variantes, controles Canvas, rascunho recarregado, campanha IndexedDB, ficha, cabeçalho e 390px');
+}finally{await browser?.close();server.kill()}

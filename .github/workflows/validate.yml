@@ -37,3 +37,4 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright-core@1.51.1
       - run: node scripts/check-academy-browser.mjs
+      - run: node scripts/check-visual-browser.mjs

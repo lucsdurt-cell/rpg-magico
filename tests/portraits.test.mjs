@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {options,presetVisual,randomVisual,validVisual,visualFromAppearance,appearanceFields,npcVisual,campaignVisual} from '../src/engine/portraits.js';
+import {fresh,recover,createCampaign,validate} from '../src/engine/creation.js';
+import {validCampaign} from '../src/services/campaigns.js';
+function draft(){const d=fresh();d.id='visual-test';d.identity.first='Nico';d.identity.last='Fieldcamp';return d}
+test('sete modelos de base e receitas válidas',()=>{assert.equal(options.model.length,7);for(const name of options.model)assert.ok(validVisual(presetVisual(name)))});
+test('seed reproduzível e variantes distintas',()=>{const a=randomVisual('HP-123','Menina'),b=randomVisual('HP-123','Menina');assert.deepEqual(a,b);assert.notDeepEqual(a,randomVisual('HP-124','Menina'))});
+test('preservação dos traços individuais',()=>{const v=presetVisual('Menina'),next=randomVisual('new',v.model,v,['face','skin','eyes','nose']);for(const k of ['face','skin','eyes','nose'])assert.equal(next[k],v[k])});
+test('paletas e parâmetros validados, rejeita injeção e versão inválida',()=>{const v=presetVisual();assert.ok(!validVisual({...v,hairColor:'<script>'}));assert.ok(!validVisual({...v,version:2}));assert.ok(!validVisual({...v,volume:101}));assert.ok(!validVisual({...v,unknown:true}));assert.ok(!validVisual({...v,seed:''}))});
+test('receita persiste na recuperação do rascunho',()=>{const d=draft();d.appearance.visual=randomVisual('persist','Menina');assert.deepEqual(recover(JSON.parse(JSON.stringify(d))).appearance.visual,d.appearance.visual)});
+test('campanha anterior permanece válida sem campos novos',()=>{const d=draft(),r=createCampaign(d);assert.ok(r.ok,JSON.stringify(r.errors));assert.ok(!Object.hasOwn(r.value.character.appearance.current,'visual'));assert.ok(validCampaign(r.value))});
+test('nova campanha mantém receita no original e atual sem mutação da ficha',()=>{const d=draft();d.appearance.visual=presetVisual('Andrógino');const r=createCampaign(d);assert.ok(r.ok);assert.deepEqual(r.value.character.appearance.current.visual,d.appearance.visual);assert.ok(validCampaign(r.value));assert.equal(r.value.character.education.house,null)});
+test('visual inválido é rejeitado na confirmação',()=>{const d=draft();d.appearance.visual={version:99};assert.ok(validate(d).errors.some(e=>e.step===2));assert.equal(createCampaign(d).ok,false)});
+test('aparência antiga reconhece negro, vermelho e cabelo longo',()=>{const v=visualFromAppearance({hair:'Negros',eyes:'Vermelhos ardentes',hairLength:'Longo',skin:'Pálida'},'old',11);assert.equal(v.hairColor,'Negro');assert.equal(v.eyes,'Vermelhos');assert.equal(v.skin,'Muito clara');assert.equal(v.hair,'Longo')});
+test('NPCs possuem modelos estáveis e distinguíveis',()=>{assert.deepEqual(npcVisual('Harry Potter'),npcVisual('Harry Potter'));assert.equal(npcVisual('Harry Potter').glasses,'Redondos');assert.equal(npcVisual('Draco Malfoy').house,'Sonserina');assert.notDeepEqual(npcVisual('Hermione Granger'),npcVisual('Harry Potter'));assert.ok(validVisual(npcVisual('NPC original')))});
+test('uniforme efetivo não modifica receita ou seleção original',()=>{const d=draft();d.appearance.visual=presetVisual();const c=createCampaign(d).value,v=campaignVisual(c,'Corvinal');assert.equal(v.house,'Corvinal');assert.equal(c.character.appearance.current.visual.house,'Grifinória');assert.equal(c.character.education.house,null)});
+test('descrição física sincronizada sem conceder cicatriz mecânica ou casa',()=>{const v=presetVisual(),a=appearanceFields(v);assert.equal(a.eyes,v.eyes);assert.equal(a.hair,v.hairColor);assert.ok(!Object.hasOwn(a,'house'));assert.ok(!Object.hasOwn(a,'scars'))});
