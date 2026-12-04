@@ -40,14 +40,15 @@ export function evaluateConditions(h,d){
  const deps=d.dependencies.map(k=>h.events[k].status);
  if(deps.some(x=>['prevented','expired'].includes(x)))return 'blocked';
  if(deps.some(x=>!successes.has(x)))return 'unknown';
- if(d.requires.some(k=>h.facts[k]===false))return 'blocked';
+ if(d.requires.some(k=>h.facts[k]===false)||d.alternatives.length&&d.alternatives.every(g=>g.some(k=>h.facts[k]===false)))return 'blocked';
  if(d.requires.some(k=>h.facts[k]!==true))return 'unknown';
  if(d.alternatives.length&&!d.alternatives.some(group=>group.every(k=>h.facts[k]===true)))return 'unknown';
  return 'ready'
 }
 export function nextHistoricalAt(h){if(!h)return Infinity;let at=Infinity;for(const e of Object.values(h.events))if(e.next!==null)at=Math.min(at,e.next);return at}
 function setFacts(h,changes,affected){for(const [k,v] of Object.entries(changes)){if(!factKeys.has(k)||typeof v!=='boolean')fail('Fato histórico inválido: '+k);if(k.endsWith('.destroyed')&&h.facts[k]===true&&v===false)fail('Artefato destruído não pode ser recriado');if(h.facts[k]===v)continue;h.facts[k]=v;for(const id of factIndex.get(k)||[])affected.add(id)}}
-function enqueueAffected(h,ids,at){for(const id of ids){const e=h.events[id],d=defs.get(id);if(terminals.has(e.status)||at>d.latest)continue;e.next=Math.max(at,d.earliest)}}
+function eligibleAt(h,d,at){return Math.max(at,d.earliest,...d.dependencies.map(k=>h.events[k].at===null?0:h.events[k].at+d.delay))}
+function enqueueAffected(h,ids,at){for(const id of ids){const e=h.events[id],d=defs.get(id);if(terminals.has(e.status)||at>d.latest)continue;e.next=Math.min(d.latest+1,eligibleAt(h,d,at))}}
 function complete(h,d,at,status='completed'){transition(h,d,status,at,status==='altered'?'Resultado alternativo confirmado':'Condições satisfeitas e resolução confirmada');const affected=new Set(reverse.get(d.id)||[]);setFacts(h,Object.fromEntries(d.effects.map(k=>[k,true])),affected);enqueueAffected(h,affected,at)}
 // Mutates a private transaction copy only. Every scheduled item is evaluated in time order.
 export function advanceChronicle(h,target){
@@ -59,6 +60,7 @@ export function advanceChronicle(h,target){
   const due=historicalDefinitions.filter(d=>h.events[d.id].next===at).sort((a,b)=>a.id.localeCompare(b.id));
   for(const d of due){const e=h.events[d.id];if(e.next!==at)continue;
    if(at>d.latest){transition(h,d,'expired',at,'Janela encerrada sem resolução comprovada');enqueueAffected(h,reverse.get(d.id)||[],at);continue}
+   const readyAt=eligibleAt(h,d,at);if(readyAt>at){e.next=Math.min(d.latest+1,readyAt);continue}
    const cond=evaluateConditions(h,d);
    if(cond==='blocked'){transition(h,d,'prevented',at,'Uma condição impeditiva ou dependência inviável foi confirmada');enqueueAffected(h,reverse.get(d.id)||[],at)}
    else if(cond==='ready'&&d.automatic)complete(h,d,at);
@@ -75,7 +77,7 @@ export function applyHistoricalReceipt(original,receipt){
  if(h.receipts.includes(receipt.id))return h;
  if(h.receipts.length>=2000)fail('Limite de recibos históricos');
  const affected=new Set();setFacts(h,receipt.facts??{},affected);
- if(receipt.eventId){const d=defs.get(receipt.eventId);if(!d||terminals.has(h.events[d.id].status)||at<d.earliest||at>d.latest||evaluateConditions(h,d)!=='ready'||!['completed','altered'].includes(receipt.outcome))fail('Resolução incompatível');complete(h,d,at,receipt.outcome)}
+ if(receipt.eventId){const d=defs.get(receipt.eventId);if(!d||terminals.has(h.events[d.id].status)||at<eligibleAt(h,d,at)||at>d.latest||evaluateConditions(h,d)!=='ready'||!['completed','altered'].includes(receipt.outcome))fail('Resolução incompatível');complete(h,d,at,receipt.outcome)}
  h.receipts.push(receipt.id);enqueueAffected(h,affected,at);advanceChronicle(h,at);if(!validChronicle(h,h.campaignId,at))fail('Estado histórico inválido');return h
 }
 export function publicTimeline(h,{from=0,to=h?.cursor??0,category='',limit=100}={}){
