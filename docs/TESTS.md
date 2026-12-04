@@ -19,3 +19,6 @@ Sessão atual: 14 verificações passaram, zero falhas observadas: normalizaçã
 24/24 testes lógicos de tests/time.test.mjs passaram com adaptadores JS. Simulações de 1, 7, 20, 50 e 100 anos com rotina semanal; igualdade exata entre blocos 1 e 250 por 30 dias. Não equivale a Node nativo/browser/IndexedDB real. Ver TIME_BENCHMARKS.md e ETAPA_04.md.
 
 Dois testes adicionais: sete modelos editáveis e rejeição atômica de lote inválido.
+
+## Etapa 5
+21/21 testes lógicos de tests/persistence.test.mjs passaram no runtime JS com adaptadores, após corrigir ausência de TextEncoder. Benchmark sintético 100 anos/10.000 memórias: 3.226.196 bytes, 18 ms busca, 218 ms exportação, 399 ms importação. tests/persistence-browser.html preparado, não executado; DNS bloqueou clone e build. Ver ETAPA_05.md.
