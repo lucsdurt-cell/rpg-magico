@@ -1,1 +1,19 @@
-.story-page{max-width:1450px;margin:auto;padding:20px clamp(12px,2vw,28px)}.story-head,.story-nav,.story-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.story-layout{display:grid;grid-template-columns:minmax(170px,235px) minmax(0,1fr) minmax(170px,235px);gap:16px;align-items:start}.story-layout>*{min-width:0}.story-reader{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,40px);overflow-wrap:anywhere;max-width:950px;width:100%;margin:auto}.story-reader h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:12px 0}.story-text{font-size:var(--body,20px);line-height:1.85;margin:28px 0;white-space:pre-wrap}.story-text p{margin:0 0 1.15em}.story-text .speech{padding-left:18px;border-left:2px solid var(--gold);color:var(--accent)}.story-choices{display:grid;gap:9px}.story-choices button{text-align:left;white-space:normal;min-height:48px;line-height:1.45;width:100%}.story-page textarea{width:100%;min-height:120px;resize:vertical;box-sizing:border-box}.story-page .panel{overflow-wrap:anywhere;margin-bottom:12px}.story-reader .ornament{text-align:center;color:var(--gold);margin:20px 0}.story-layout.reading{grid-template-columns:minmax(0,1fr)}.story-layout.reading aside{display:none}.story-page progress{width:100%;accent-color:var(--gold)}.story-history button{width:100%;text-align:left;margin:4px 0}.story-panel-title{font-size:1rem;color:var(--accent)}.story-page button:focus-visible,.story-page a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:1023px){.story-layout{grid-template-columns:minmax(0,1fr)}.story-layout aside{display:none}.story-layout.show-context aside{display:block}.story-reader{max-width:850px}}@media(max-width:400px){.story-page{padding:10px}.story-reader{padding:16px}.story-head a{font-size:.9rem}}
+/* Only campaign-specific additions; the shared shell, reading layout, menus and panels are styled by theme.css. */
+.campaign-shell .campaign-photo{object-fit:cover}
+.campaign-content{min-width:0;overflow-wrap:anywhere}
+.campaign-status:empty{display:none}
+.campaign-content .reading .narrative{margin:0 0 1.15em}
+.campaign-content .reading .dialogue{white-space:pre-wrap}
+.campaign-content .reading .choices button{white-space:normal}
+.campaign-content .panel{margin-bottom:16px}
+.campaign-content .panel>button+button{margin-left:8px}
+.campaign-content .row{margin:12px 0}
+.campaign-content .row a{display:inline-block;padding:8px 0}
+.context-person{display:flex;gap:9px;align-items:center;margin:8px 0}
+.context-person p{margin:0}
+.campaign-shell .context .meter{margin:4px 0 8px}
+.story-history button{width:100%;margin:4px 0}
+.campaign-list{padding-left:20px}
+.campaign-list li{margin:8px 0}
+.campaign-settings .panel{margin-bottom:16px}
+@media(max-width:1023px){.campaign-content .panel>button+button{margin:8px 0 0}}
