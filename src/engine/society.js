@@ -46,7 +46,8 @@ function edge(s,a,b,at){
 function experience(s,a,b,kind,at,result='success'){
  const e=edge(s,a,b,at),n=s.npcs[a],v=e.dimensions;
  // One meaningful relational gain per day; repeated small talk cannot farm trust.
- if(e.lastGain!==null&&at-e.lastGain<DAY)return false;
+ if(kind!=='cooperation'&&e.lastGain!==null&&at-e.lastGain<DAY)return false;
+ if(kind==='cooperation'&&e.recent.some(r=>r.kind==='cooperation'&&at-r.at<DAY))return false;
  if(b===PLAYER&&kind!=='cooperation'&&e.recent.some(r=>r.kind===kind&&at-r.at<7*DAY))return false;
  if(kind==='apology'&&!e.recent.some(r=>r.kind==='provocation'))return false;
  e.last=at;e.lastGain=at;e.count++;if(kind==='cooperation')e.shared++;
@@ -65,7 +66,7 @@ function experience(s,a,b,kind,at,result='success'){
 export function relationshipLabel(e){if(!e)return 'Desconhecido';const v=e.dimensions;if(v.resentment>=35)return 'Relação conflituosa';if(v.trust>=45&&v.affection>=18&&e.shared>=8&&e.last-e.first>=28*DAY)return 'Amizade próxima';if(v.trust>=25&&v.affinity>=15&&e.shared>=5&&e.last-e.first>=21*DAY)return 'Amizade';if(v.rivalry>=15)return 'Rivalidade';if(v.trust>=15)return 'Conhecido confiável';return e.count?'Conhecido':'Reconhecido'}
 export function decisionCandidates(n,s,at){
  const t=n.traits,f=Math.max(...Object.values(n.development.fatigue)),goal=n.goal.kind;
- const scores=actions.filter(x=>x!=='rest').map(action=>({action,score:15+(action===goal?35:0)+(action==='reading'||action==='research'?t.curiosity*.35+t.discipline*.2:action==='communication'?t.sociability*.45+n.needs.social*.25:action==='coordination'?t.courage*.3+t.competition*.2:t.persistence*.3)+random(s,n.id+':'+at+':'+action)*12-f*.4}));
+ const scores=actions.filter(x=>x!=='rest').map(action=>({action,score:15+(action===goal?35:0)+(action==='reading'||action==='research'?t.curiosity*.35+t.discipline*.2+n.needs.curiosity*.12:action==='communication'?t.sociability*.45+n.needs.social*.25+n.mood*.1:action==='coordination'?t.courage*.3+t.competition*.2:t.persistence*.3)+random(s,n.id+':'+at+':'+action)*12-f*.4}));
  scores.push({action:'rest',score:20+f*.8+n.needs.rest*.5});
  if(f>=75||resources(n.development).available<.1&&goal==='precision')return [{action:'rest',score:100}];
  return scores.sort((a,b)=>b.score-a.score||a.action.localeCompare(b.action))
@@ -78,7 +79,7 @@ function execute(n,s,at,action,minutes=60){
  n.development=r.state;
  // The weekly cursor and monotonic revision supply idempotence; bound duplicate audit lists.
  n.development.operations=[];n.development.history=n.development.history.slice(-8);n.development.rankMilestones=n.development.rankMilestones.slice(-8);
- if(!rest){n.sessions++;n.minutes+=minutes;n.knowledge[action]=(n.knowledge[action]??0)+minutes;if(action===n.goal.kind){n.goal.progress+=minutes;if(n.goal.progress>=n.goal.target){n.goal.completed++;n.goal.progress-=n.goal.target;if(n.goal.completed%4===0){n.goal.kind=profile.activity==='reading'?'research':profile.activity;n.traits.persistence=clamp(n.traits.persistence+1)}}}if(n.project&&['research','integrated'].includes(action)){n.project.minutes+=minutes;n.project.reviewed=Math.floor(n.project.minutes/360)}}
+ if(!rest){n.sessions++;n.minutes+=minutes;n.knowledge[action]=(n.knowledge[action]??0)+minutes;if(['reading','research'].includes(action))n.needs.curiosity=clamp(n.needs.curiosity-15);if(action===n.goal.kind){n.goal.progress+=minutes;if(n.goal.progress>=n.goal.target){n.goal.completed++;n.goal.progress-=n.goal.target;if(n.goal.completed%4===0){n.goal.kind=profile.activity==='reading'?'research':profile.activity;n.traits.persistence=clamp(n.traits.persistence+1)}}}if(n.project&&['research','integrated'].includes(action)){n.project.minutes+=minutes;n.project.reviewed=Math.floor(n.project.minutes/360)}}
  n.lastAction=action;n.last=at;return true
 }
 function term(at){const {month}=fromMinute(at);return month!==7&&month!==8}
@@ -95,7 +96,7 @@ function socialWeek(s,active,at){
 }
 function week(s,h,at){
  const active=[];
- for(const d of npcDefinitions){if(!eligible(d,at,h))continue;const n=ensure(s,d.id,at,h);if(!n)continue;active.push(n);n.level='weekly';n.needs.social=clamp(n.needs.social+10);n.needs.rest=clamp(n.needs.rest+10);n.emotion.intensity=Math.max(0,n.emotion.intensity-15);n.mood=Math.trunc(n.mood*.8);
+ for(const d of npcDefinitions){if(!eligible(d,at,h))continue;const n=ensure(s,d.id,at,h);if(!n)continue;active.push(n);n.level='weekly';n.needs.social=clamp(n.needs.social+10);n.needs.rest=clamp(n.needs.rest+10);n.needs.curiosity=clamp(n.needs.curiosity+8);n.emotion.intensity=Math.max(0,n.emotion.intensity-15);n.mood=Math.trunc(n.mood*.8);
  const action=decisionCandidates(n,s,at)[0].action;
  // One planned session within the preceding week; recovery consumes a separate 8h budget.
  const completed=execute(n,s,at,action);if(!completed||action!=='rest')execute(n,s,at,'rest');n.lastAction=completed?action:'rest';
@@ -124,7 +125,7 @@ export function registerEncounters(s,h,ids,at,{migration=false}={}){
 }
 export function socialResponse(s,id,action,base){
  const n=s?.npcs[id];if(!n)return base;const e=s.edges[edgeKey(id,PLAYER)];
- if(action==='persuade'&&((e?.dimensions.distrust??0)>20||n.traits.prudence>=75&&base!=='success'))return 'failure';
+ if(action==='persuade'&&(n.mood<-30||(e?.dimensions.distrust??0)>20||n.traits.prudence>=75&&base!=='success'))return 'failure';
  if(action==='provocation'&&n.traits.pride>=75)return 'failure';
  if(action==='help'&&(e?.dimensions.resentment??0)>30)return 'failure';
  if(action==='apology'){if(!e?.recent.some(r=>r.kind==='provocation'))return 'partial';if(e.dimensions.resentment>40||e.dimensions.distrust>35)return 'failure';return e.dimensions.resentment>0?'success':'partial'}
@@ -162,7 +163,7 @@ export function declineInvitation(s,scene,at){
 }
 export function prepareSharedStudy(s,h,scene,at,end){
  const i=availableInvitation(s,scene,at);
- if(!i||end> s.invitation.expires||!alive(definition(i.npc),h)||s.cursor!==at)return null;
+ if(!i||end!==at+60||!isTime(end)||end> s.invitation.expires||!alive(definition(i.npc),h)||s.cursor!==at)return null;
  const n=copy(s.npcs[i.npc]);if(!execute(n,s,end,'reading',60))return null;
  return {npc:i.npc,id:i.id,n}
 }
