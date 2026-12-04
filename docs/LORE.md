@@ -5,3 +5,5 @@ Referência: universo literário de Harry Potter. Projeto de fã não oficial. S
 
 ## Biblioteca local 1.0.0 — etapa 7
 Dados em src/data/lore/; motor em src/engine/lore.js; enciclopédia em lore.html. Inventário, arquitetura, filtros, limitações e retomada: [ETAPA_07.md](ETAPA_07.md). Proveniência: [CANON_SOURCES.md](CANON_SOURCES.md). Medições e exemplo narrativo: [LORE_BENCHMARKS.md](LORE_BENCHMARKS.md). Contratos iniciais em src/types/lore.ts. Nenhuma mecânica especializada é concedida por referência.
+
+Etapa 8: biblioteca permanece referência imutável; história efetiva em chronicle v1. Janelas de simulação não são datas verificadas. Conhecimento comum usa projeção pública; comparação externa exige consentimento e não modifica campanha. Ver ETAPA_08.md.
