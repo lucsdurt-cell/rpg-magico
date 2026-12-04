@@ -21,12 +21,14 @@ export function validateGraph(list=historicalDefinitions){
 export function initChronicle(campaignId,start){
  if(typeof campaignId!=='string'||!isTime(start))fail('História inicial inválida');
  const facts=fromMinute(start).year>=1000?{...initialHistoryFacts}:{};
- return {version:HISTORY_VERSION,campaignId,start,cursor:start,facts,events:Object.fromEntries(historicalDefinitions.map(d=>[d.id,{status:d.latest<start?'unverified-past':'scheduled',next:d.latest<start?null:Math.max(start,d.earliest),at:null,reason:null}])),records:[],receipts:[],divergences:[]}
+ return {version:HISTORY_VERSION,campaignId,start,cursor:start,facts,events:Object.fromEntries(historicalDefinitions.map(d=>[d.id,{status:d.latest<start?'unverified-past':'scheduled',next:d.latest<start?null:Math.max(start,d.earliest),at:null,reason:null}])),records:[],receipts:[],receiptLog:[],divergences:[]}
 }
 export function validChronicle(h,campaignId,now){
  try{if(!h||h.version!==HISTORY_VERSION||h.campaignId!==campaignId||!isTime(h.start)||!isTime(h.cursor)||h.start>h.cursor||h.cursor!==now||!h.facts||Object.keys(h.facts).some(k=>!factKeys.has(k)||typeof h.facts[k]!=='boolean')||!h.events||Object.keys(h.events).length!==defs.size||!Array.isArray(h.records)||h.records.length>defs.size*6||!Array.isArray(h.receipts)||h.receipts.length>2000||!Array.isArray(h.divergences)||h.divergences.length>defs.size||new Set(h.receipts).size!==h.receipts.length||h.receipts.some(x=>typeof x!=='string'||!x||x.length>128))return false;
  for(const d of historicalDefinitions){const e=h.events[d.id];if(!e||!allowedStates.has(e.status)||!(e.at===null||isTime(e.at)&&e.at>=h.start&&e.at<=now)||!(e.next===null||isTime(e.next)&&e.next>=now&&e.next<=d.latest+1)||terminals.has(e.status)&&e.next!==null||!terminals.has(e.status)&&e.next===null||!(e.reason===null||typeof e.reason==='string'&&e.reason.length<=160))return false}
+ if(h.receiptLog!==undefined&&(!Array.isArray(h.receiptLog)||h.receiptLog.length!==h.receipts.length||h.receiptLog.some((r,i)=>!r||r.id!==h.receipts[i]||!isTime(r.at)||r.at<h.start||r.at>now||!['engine','institution','npc-resolver'].includes(r.origin)||!r.facts||Object.entries(r.facts).some(([k,v])=>!factKeys.has(k)||typeof v!=='boolean')||r.eventId!==null&&!defs.has(r.eventId))))return false;
  const ids=new Set();for(const r of h.records){if(!defs.has(r.eventId)||!allowedStates.has(r.status)||!isTime(r.at)||r.at<h.start||r.at>now||typeof r.id!=='string'||ids.has(r.id)||typeof r.reason!=='string'||r.reason.length>160)return false;ids.add(r.id)}
+ for(const d of historicalDefinitions){const last=h.records.filter(r=>r.eventId===d.id).at(-1),e=h.events[d.id];if(last&&(last.status!==e.status||last.at!==e.at)||!last&&e.at!==null)return false}
  return h.divergences.every(x=>defs.has(x.eventId)&&['prevented','altered'].includes(x.status)&&isTime(x.at)&&x.at>=h.start&&x.at<=now&&h.records.some(r=>r.eventId===x.eventId&&r.at===x.at&&r.status===x.status))
  }catch{return false}
 }
@@ -79,7 +81,7 @@ export function applyHistoricalReceipt(original,receipt){
  if(h.receipts.length>=2000)fail('Limite de recibos históricos');
  const affected=new Set();setFacts(h,receipt.facts??{},affected);
  if(receipt.eventId){const d=defs.get(receipt.eventId);if(!d||terminals.has(h.events[d.id].status)||at<eligibleAt(h,d,at)||at>d.latest||evaluateConditions(h,d)!=='ready'||!['completed','altered'].includes(receipt.outcome))fail('Resolução incompatível');complete(h,d,at,receipt.outcome)}
- h.receipts.push(receipt.id);enqueueAffected(h,affected,at);advanceChronicle(h,at);if(!validChronicle(h,h.campaignId,at))fail('Estado histórico inválido');return h
+ h.receipts.push(receipt.id);if(!h.receiptLog)h.receiptLog=[];h.receiptLog.push({id:receipt.id,at,origin:receipt.origin,facts:copy(receipt.facts??{}),eventId:receipt.eventId??null,outcome:receipt.eventId?receipt.outcome:null});enqueueAffected(h,affected,at);advanceChronicle(h,at);if(!validChronicle(h,h.campaignId,at))fail('Estado histórico inválido');return h
 }
 export function publicTimeline(h,{from=0,to=h?.cursor??0,category='',limit=100}={}){
  if(!h)return [];
