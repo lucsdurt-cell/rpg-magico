@@ -1,12 +1,12 @@
 // Dados de referência, não mapa navegável nem autorização de acesso.
 const locations=[
 ['uk','Reino Unido','United Kingdom',null,'country','País que abriga as principais instituições da série.'],
-['br','Brasil','Brazil',null,'country','País associado à escola Castelobruxo.'],
+['br','Brasil','Brazil',null,'country','País sul-americano; detalhes da comunidade mágica dependem das fontes selecionadas.'],
 ['fr','França','France',null,'country','País associado a Beauxbatons.'],
-['us','Estados Unidos','United States|EUA',null,'country','País de Ilvermorny e do MACUSA.'],
-['jp','Japão','Japan',null,'country','País de Mahoutokoro.'],
-['ug','Uganda','Uganda',null,'country','País associado a Uagadou.'],
-['ru','Rússia','Russia',null,'country','País associado à escola Koldovstoretz.'],
+['us','Estados Unidos','United States|EUA',null,'country','País norte-americano; detalhes mágicos dependem das fontes selecionadas.'],
+['jp','Japão','Japan',null,'country','País do leste asiático; detalhes mágicos dependem das fontes selecionadas.'],
+['ug','Uganda','Uganda',null,'country','País da África Oriental; detalhes mágicos dependem das fontes selecionadas.'],
+['ru','Rússia','Russia',null,'country','País transcontinental; detalhes mágicos dependem das fontes selecionadas.'],
 ['bg','Bulgária','Bulgaria',null,'country','País de origem de Vítor Krum.'],
 ['london','Londres','London','uk','city','Cidade com diversos estabelecimentos mágicos ocultos aos trouxas.'],
 ['hogwarts','Hogwarts','Castelo de Hogwarts','uk','school','Escola de magia britânica, com castelo, terrenos, salas de ensino e quatro casas.'],
