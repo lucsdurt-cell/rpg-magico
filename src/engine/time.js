@@ -44,8 +44,8 @@ function step(s,d){const p=s.plan;expire(s);advanceChronicle(s.chronicle,s.now);
 const commitment=s.commitments.find(e=>e.status==='confirmed'&&e.interrupt&&e.start<=s.now&&e.end>s.now);if(commitment){p.status='interrupted';p.reason='Compromisso: '+commitment.name;return d}
 if(objectiveReached(s,d,p.objective)){p.status='done';p.reason='Objetivo alcançado.';return d}if(s.now>=p.target){p.status='done';p.reason=p.objective?'Horizonte máximo atingido; objetivo não alcançado.':null;return d}
 const candidates=s.policies.autoRoutines?s.routines.map(r=>({r,at:nextOccurrence(r,s.now),priority:r.priority,id:r.id})).filter(x=>x.at!==null).sort(order):[];
-const next=candidates[0],eventAt=Math.min(...s.events.filter(e=>e.status==='pending'&&e.at>s.now).map(e=>e.at),Infinity),commitAt=Math.min(...s.commitments.filter(e=>['planned','confirmed','completed'].includes(e.status)).flatMap(e=>[e.start,e.end]).filter(t=>t>s.now),Infinity),changeAt=Math.min(...s.routines.flatMap(r=>[r.end,r.pausedUntil]).filter(t=>t!==null&&t>s.now),Infinity),boundary=Math.min(p.target,eventAt,commitAt,changeAt,nextHistoricalAt(s.chronicle));
-if(!next||next.at>s.now){const t=Math.min(boundary,next?.at??Infinity);d=elapseIdle(d,t-s.now);s.now=t;return d}
+const next=candidates[0],eventAt=Math.min(...s.events.filter(e=>e.status==='pending'&&e.at>s.now).map(e=>e.at),Infinity),commitAt=Math.min(...s.commitments.filter(e=>['planned','confirmed','completed'].includes(e.status)).flatMap(e=>[e.start,e.end]).filter(t=>t>s.now),Infinity),changeAt=Math.min(...s.routines.flatMap(r=>[r.end,r.pausedUntil]).filter(t=>t!==null&&t>s.now),Infinity),boundary=Math.min(p.target,eventAt,commitAt,changeAt);
+if(!next||next.at>s.now){const t=Math.min(boundary,next?.at??Infinity,nextHistoricalAt(s.chronicle));d=elapseIdle(d,t-s.now);s.now=t;return d}
 const r=next.r,end=s.now+r.minutes;let reason=null;
 if(end>boundary){ // A session is atomic: pause before a target cutting it; skip for an intervening event.
 if(boundary===p.target){p.status='paused';p.reason='Destino dentro de uma sessão. Cancele e escolha um destino posterior, ou pause a rotina.';return d}reason='Limite de evento ou compromisso';
