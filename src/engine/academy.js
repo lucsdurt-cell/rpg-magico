@@ -16,7 +16,7 @@ const theoretical=id=>['history','astronomy','arithmancy','runes','divination','
 const schoolOpen=h=>h?.facts?.['school.active']!==false;
 const emptyPoints=()=>Object.fromEntries(houses.map(h=>[h.name,0]));
 const freshLearner=()=>({knowledge:{},attendance:{},exams:[],assignments:{},sessions:0});
-function schoolLocation(location){return /hogwarts|sala comunal|dormitorio|sala de aula|salao principal|estufa/.test(normal(location))}
+function schoolLocation(location){const n=normal(location);return !/expresso|estacao|trem|plataforma/.test(n)&&/hogwarts|sala comunal|dormitorio|sala de aula|salao principal|estufa/.test(n)}
 export function chooseHouse(education,personality,seed){
  if(houseNames.includes(education.house)&&education.selection==='Definida')return education.house;
  const words=normal([personality?.values,personality?.interests,personality?.motives].join(' '));
@@ -26,7 +26,7 @@ export function initAcademy(c,now,{migration=false}={}){
  const edu=c.character.education??{},loc=c.startingContext?.location??c.configuration.location??'Local não registrado',scenario=c.startingContext?.scenario??'';
  const eligible=edu.school==='Hogwarts'&&ageAtTime(c.character.identity.birth,now)>=11&&ageAtTime(c.character.identity.birth,now)<18;
  const onCampus=eligible&&schoolLocation(loc)&&['Chegada a Hogwarts','Durante o ano letivo'].includes(scenario)&&!migration;
- return {version:1,campaignId:c.id,created:now,seed:String(c.configuration.seed??c.id).slice(0,200),profile:'hogwarts-v1',configured:edu.school==='Hogwarts',location:loc.slice(0,1000),birth:c.character.identity.birth,house:edu.house??null,preference:edu.housePreference??null,selection:edu.selection??'Não aplicável',personality:[c.character.personality?.values,c.character.personality?.interests,c.character.personality?.motives].join(' ').slice(0,2000),admission:onCampus?'eligible':eligible?'offered':'unavailable',enrollment:null,player:freshLearner(),students:{},years:{},points:{year:yearAt(now),totals:emptyPoints(),ledger:[],count:0},history:[],permissions:[],clubs:[],loan:null,lastLesson:null,auto:false}
+ return {version:1,campaignId:c.id,created:now,seed:String(c.configuration.seed??c.id).slice(0,200),profile:'hogwarts-v1',configured:edu.school==='Hogwarts',location:loc.slice(0,1000),birth:c.character.identity.birth,house:edu.house??null,preference:edu.housePreference??null,selection:edu.selection??'Não aplicável',personality:[c.character.personality?.values,c.character.personality?.interests,c.character.personality?.motives].join(' ').slice(0,2000),admission:onCampus?'eligible':eligible?'offered':'unavailable',enrollment:null,player:freshLearner(),students:{},years:{},points:{year:yearAt(now),totals:emptyPoints(),ledger:[],count:0},history:[],permissions:[],clubs:[],loan:null,lastLesson:null,auto:false,journey:null}
 }
 export function availableSubjects(year,electives=[]){return subjects.filter(s=>year>=s.firstYear&&year<=s.lastYear&&(s.category!=='Eletiva'||electives.includes(s.id)))}
 export function timetable(year,electives=[]){
@@ -91,7 +91,7 @@ export function evaluate(l,subject,level){
 }
 function evaluateYear(a,l,year,level,electives,at,student){
  const key=year+'-'+level;if(l.exams.some(e=>e.key===key))return;
- const results=availableSubjects(level,electives).map(s=>evaluate(l,s.id,s.category==='Eletiva'?level-2:level));
+ const nom=l.exams.find(e=>e.kind==='NOM');const results=availableSubjects(level,electives).filter(s=>level<6||nom?.results.some(r=>r.subject===s.id&&r.passed)).map(s=>evaluate(l,s.id,s.category==='Eletiva'?level-2:level));
  l.exams.push({key,year,level,at,kind:level===5?'NOM':level===7?'NIEM':'Anual',results});
  if(l.exams.length>14)l.exams.shift();
  if(student==='player')record(a,at,'exam',(level===5?'NOMs':level===7?'NIEMs':'Avaliações anuais')+': '+results.filter(x=>x.passed).length+' de '+results.length+' disciplinas aprovadas.')
@@ -138,6 +138,20 @@ export function resolveLesson(a,h,d,lesson){
  const k=progress(a.player,lesson.subject,u.level,r.state,mode,lesson.minutes);attend(a.player,lesson.subject,'present');yearRecord(a,yearAt(lesson.at)).lessons++;
  if(k.sessions%6===0&&k.theory>=70)award(a,lesson.at,a.house,'player',teacher.id,'Progresso acadêmico observado',2);
  return {development:r.state,status:'present'}
+}
+// Original school-assisted arrival arrangement. It reserves a real interval and grants no inventory.
+export function schoolJourney(a,now,h){
+ if(!a||a.admission!=='accepted'||a.enrollment||!a.configured||!schoolOpen(h)||schoolLocation(a.location)||a.journey||ageAtTime(a.birth,now)<11||ageAtTime(a.birth,now)>=18)return null;
+ const d=fromMinute(now);if(d.year>=9999)return null;
+ let y=d.year,departure=date(y,'08-31','08:00'),arrival=date(y,'09-01','20:00');
+ if(now>departure){y++;if(y>=9999)return null;departure=date(y,'08-31','08:00');arrival=date(y,'09-01','20:00')}
+ if(ageAtTime(a.birth,arrival)>=18)return null;
+ return {departure,arrival,from:a.location,to:'Hogwarts',source:'Arranjo assistido original da escola; deslocamento abstrato, sem aquisição de bens.'}
+}
+export function finishSchoolJourney(a,h,plan,at){
+ if(!plan||plan.arrival!==at||a.admission!=='accepted'||!schoolOpen(h)||a.journey)throw Error('Chegada não confirmada.');
+ a.journey={...plan};a.location=plan.to;a.admission='eligible';
+ record(a,at,'admission','Chegada a Hogwarts após deslocamento assistido autorizado; materiais e pertences permanecem inalterados.');
 }
 export function academyControl(a,h,cmd,now){
  if(!a)throw Error('Painel acadêmico ainda não inicializado.');
@@ -205,7 +219,7 @@ export function academyWeek(a,society,h,at){
  }
 }
 export function academyView(a,now,h){
- if(!a)return null;const year=currentSchoolYear(a,now),enrolled=year!==null;return {admission:a.admission,house:a.house,year,auto:a.auto,configured:a.configured,location:a.location,open:schoolOpen(h),enrolled,canEnroll:a.configured&&schoolLocation(a.location)&&['offered','accepted','eligible'].includes(a.admission)&&ageAtTime(a.birth,now)>=11&&ageAtTime(a.birth,now)<18&&!a.enrollment,schedule:enrolled?subjectsFor(a,now):[],next:nextLesson(a,now,{any:true}),electives:a.enrollment?.electives??[],player:a.player,permissions:a.permissions,loan:a.loan,clubs:a.clubs,points:a.points,years:Object.values(a.years).map(({year,cup,lessons,npcSessions})=>({year,cup,lessons,npcSessions})),history:a.history.filter(x=>x.kind!=='cup').slice(-12)}
+ if(!a)return null;const year=currentSchoolYear(a,now),enrolled=year!==null;return {admission:a.admission,house:a.house,year,auto:a.auto,configured:a.configured,location:a.location,open:schoolOpen(h),enrolled,canEnroll:a.configured&&schoolLocation(a.location)&&['offered','accepted','eligible'].includes(a.admission)&&ageAtTime(a.birth,now)>=11&&ageAtTime(a.birth,now)<18&&!a.enrollment,schedule:enrolled?subjectsFor(a,now):[],next:nextLesson(a,now,{any:true}),electives:a.enrollment?.electives??[],player:a.player,permissions:a.permissions,loan:a.loan,journey:schoolJourney(a,now,h),clubs:a.clubs,points:a.points,years:Object.values(a.years).map(({year,cup,lessons,npcSessions})=>({year,cup,lessons,npcSessions})),history:a.history.filter(x=>x.kind!=='cup').slice(-12)}
 }
 export function validAcademy(a,cid,now){
  try{
@@ -217,6 +231,7 @@ export function validAcademy(a,cid,now){
  if(!int(a.points.year,0,9999)||!houseNames.every(h=>int(a.points.totals[h]))||!int(a.points.count)||!Array.isArray(a.points.ledger)||a.points.ledger.length>100||a.points.ledger.some(r=>!isTime(r.at)||r.at>now||!houseNames.includes(r.house)||!int(r.amount,1,10)||!ref.has(r.teacher)))return false;
  if(Object.keys(a.years).length>20||Object.entries(a.years).some(([y,r])=>String(r.year)!==y||!int(r.year,1,9999)||!int(r.lessons)||!int(r.cancelled)||!int(r.npcSessions)||r.cup&&(!r.cup.winners.every(h=>houseNames.includes(h))||!houseNames.every(h=>int(r.cup.totals[h])))))return false;
  if(!Array.isArray(a.history)||a.history.length>120||a.history.some(r=>!isTime(r.at)||r.at>now||typeof r.text!=='string'||r.text.length>1000))return false;
+ if(a.journey&&(!isTime(a.journey.departure)||!isTime(a.journey.arrival)||a.journey.departure>=a.journey.arrival||a.journey.arrival>now||a.journey.to!=='Hogwarts'||typeof a.journey.from!=='string'||a.journey.from.length>1000||a.location!=='Hogwarts'))return false;
  if(!Array.isArray(a.permissions)||new Set(a.permissions).size!==a.permissions.length||a.permissions.some(id=>!units.get(id)?.restricted)||!Array.isArray(a.clubs)||a.clubs.some(id=>id!=='study-circle')||a.loan&&(!books.some(b=>b.id===a.loan.book)||!isTime(a.loan.at)||a.loan.at>now||!isTime(a.loan.due)||a.loan.due<a.loan.at))return false;
  return true
  }catch{return false}
