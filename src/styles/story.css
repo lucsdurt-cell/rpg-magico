@@ -76,3 +76,28 @@
 .module-screen .theme-grid button,.module-screen .story-history button{width:100%}
 .module-screen textarea{resize:vertical}
 @media(max-width:600px){.module-screen{gap:12px}.module-screen .panel{gap:10px}.module-entry,.module-stat{padding:11px}.module-search{flex-wrap:wrap}.module-search>div{flex-basis:100%}.module-portrait{width:74px;height:96px}.module-calendar{gap:3px}.module-calendar>span,.module-calendar>strong{font-size:.72rem}}
+
+/* Interface 075 — module cards, tables and contextual records. */
+.campaign-shell .module-screen{gap:18px}
+.campaign-shell .module-heading{border-bottom-color:var(--soft-line);padding:4px 0 18px}
+.campaign-shell .module-screen .module-grid{gap:12px}
+.campaign-shell .module-entry,.campaign-shell .module-stat{
+ background:var(--panel-tint);border-color:var(--soft-edge);border-radius:var(--card-radius);
+}
+.campaign-shell .module-entry h3{padding-bottom:8px;border-bottom:1px solid var(--soft-line)}
+.campaign-shell .module-pairs>div{border-bottom-color:var(--soft-line)}
+.campaign-shell .module-empty{background:var(--panel-tint);border-color:var(--soft-edge);border-radius:var(--panel-radius)}
+.campaign-shell .module-location,.campaign-shell .module-map-node{border-radius:var(--card-radius)}
+.campaign-shell .module-table-wrap,.campaign-shell .module-search,.campaign-shell .module-calendar{
+ border:1px solid var(--soft-edge);border-radius:var(--card-radius);background:var(--panel-tint);
+}
+.campaign-shell .module-table th,.campaign-shell .module-table td{border-bottom-color:var(--soft-line)}
+.campaign-shell .module-table th{background:var(--raised)}
+.campaign-shell .module-table tbody tr:nth-child(even){background:var(--secondary)}
+.campaign-shell .module-search,.campaign-shell .module-calendar{padding:10px}
+.campaign-shell .module-calendar>span:not([aria-hidden]){border-color:var(--soft-line);border-radius:8px}
+.campaign-shell .module-stage{padding:10px;border:1px solid var(--soft-line);border-radius:10px;background:var(--secondary)}
+.campaign-shell .theme-tile,.campaign-shell .story-history button{border-radius:var(--card-radius);transition:background .16s ease,border-color .16s ease}
+.campaign-shell .story-history button{border-color:var(--soft-edge)}
+.campaign-shell .theme-tile[aria-pressed=true]{border-color:var(--accent)}
+@media(max-width:600px){.campaign-shell .module-screen{gap:12px}.campaign-shell .module-search,.campaign-shell .module-calendar{padding:6px}}
