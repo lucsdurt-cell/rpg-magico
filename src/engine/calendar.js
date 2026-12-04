@@ -1,0 +1,18 @@
+// Gregorian proleptic calendar, minute 0 = 0001-01-01 00:00.
+export const DAY=1440;
+export const leap=y=>y%4===0&&(y%100!==0||y%400===0);
+export const monthDays=(y,m)=>[31,leap(y)?29:28,31,30,31,30,31,31,30,31,30,31][m-1];
+const beforeYear=y=>365*(y-1)+Math.floor((y-1)/4)-Math.floor((y-1)/100)+Math.floor((y-1)/400);
+export const MAX_TIME=beforeYear(10000)*DAY-1;
+export const isTime=t=>Number.isSafeInteger(t)&&t>=0&&t<=MAX_TIME;
+export function toMinute(date,time='00:00'){if(typeof date!=='string'||typeof time!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^\d{2}:\d{2}$/.test(time))throw Error('Data ou hora inválida');const [y,m,d]=date.split('-').map(Number),[h,n]=time.split(':').map(Number);if(y<1||m<1||m>12||d<1||d>monthDays(y,m)||h>23||n>59)throw Error('Data ou hora inválida');let days=beforeYear(y)+d-1;for(let j=1;j<m;j++)days+=monthDays(y,j);return days*DAY+h*60+n}
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+export function fromMinute(t){if(!isTime(t))throw Error('Tempo fora do intervalo 0001–9999');const day=Math.floor(t/DAY),n=t%DAY;let lo=1,hi=10000;while(lo+1<hi){const mid=Math.floor((lo+hi)/2);if(beforeYear(mid)<=day)lo=mid;else hi=mid}let d=day-beforeYear(lo),m=1;while(d>=monthDays(lo,m))d-=monthDays(lo,m++);return {year:lo,month:m,day:d+1,hour:Math.floor(n/60),minute:n%60,weekday:day%7,date:pad(lo,4)+'-'+pad(m)+'-'+pad(d+1),time:pad(Math.floor(n/60))+':'+pad(n%60)}}
+export function addTime(t,n,unit){if(!isTime(t)||!Number.isSafeInteger(n)||n<0)throw Error('Duração inválida');const sizes={minutes:1,hours:60,days:DAY,weeks:7*DAY};let target;if(Object.hasOwn(sizes,unit))target=t+n*sizes[unit];else if(['months','years','decades','centuries'].includes(unit)){const d=fromMinute(t),delta=n*({months:1,years:12,decades:120,centuries:1200}[unit]),index=(d.year-1)*12+d.month-1+delta,y=Math.floor(index/12)+1,m=index%12+1;target=toMinute(pad(y,4)+'-'+pad(m)+'-'+pad(Math.min(d.day,monthDays(y,m))),d.time)}else throw Error('Unidade inválida');if(!isTime(target))throw Error('Destino fora do calendário');return target}
+export function ageAtTime(birth,t){const b=fromMinute(toMinute(birth)),d=fromMinute(t),birthday=Math.min(b.day,monthDays(d.year,b.month));return d.year-b.year-(d.month<b.month||d.month===b.month&&d.day<birthday?1:0)}
+export function nextBirthday(birth,t){const b=fromMinute(toMinute(birth)),d=fromMinute(t);for(const y of [d.year,d.year+1]){if(y>9999)break;const v=toMinute(pad(y,4)+'-'+pad(b.month)+'-'+pad(Math.min(b.day,monthDays(y,b.month))));if(v>t)return v}return null}
+export function season(t,hemisphere='north'){const m=fromMinute(t).month,i=m===12||m<=2?0:m<=5?1:m<=8?2:3;return ['Inverno','Primavera','Verão','Outono'][(i+(hemisphere==='south'?2:0))%4]}
+export function dayPeriod(t){const h=fromMinute(t).hour;return h<5?'Madrugada':h<7?'Amanhecer':h<12?'Manhã':h<13?'Meio-dia':h<18?'Tarde':h<20?'Entardecer':'Noite'}
+export function schoolPeriod(t){const {month:m,day:d}=fromMinute(t);return m===7||m===8?'Férias de verão':m===12&&d>=20||m===1&&d<=5?'Recesso de Natal':m===4&&d<=14?'Recesso aproximado de Páscoa':'Período letivo'}
+export const academicEvents=[['09-01','Início do ano letivo','referência canônica'],['10-31','Halloween','data fixa'],['12-20','Início do recesso de Natal','aproximado'],['12-25','Natal','data fixa'],['01-06','Retorno às aulas','aproximado'],['04-01','Recesso de Páscoa','aproximado'],['06-15','Exames finais','aproximado'],['07-01','Férias de verão','aproximado']];
+export function nextAcademic(t){const {year}=fromMinute(t);return [year,year+1].filter(y=>y<=9999).flatMap(y=>academicEvents.map(([date,name,source])=>({at:toMinute(pad(y,4)+'-'+date),name,source}))).filter(x=>x.at>t).sort((a,b)=>a.at-b.at)}
