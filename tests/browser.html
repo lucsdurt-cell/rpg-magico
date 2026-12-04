@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Teste de integração RPG Mágico</title><body><h1>Teste isolado de integração</h1><p>Executar somente em origem de teste: o teste manipula preferências locais e restaura o valor original.</p><button id="run">Executar testes</button><pre id="result">Aguardando</pre><iframe id="frame" title="Aplicação sob teste" style="height:900px;border:1px solid;width:1440px"></iframe><script>
+const frame=document.getElementById('frame'),out=document.getElementById('result'),key='rpg-magico-preferences-v1';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(fn){for(let i=0;i<150;i++){try{const x=fn();if(x)return x}catch{}await sleep(50)}throw Error('Tempo de espera esgotado')}
+const doc=()=>frame.contentDocument;
+const find=(q)=>until(()=>doc()?.querySelector(q));
+function load(path){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Não carregou '+path)),10000);frame.onload=()=>{clearTimeout(timer);resolve()};frame.src=path})}
+const rgb=h=>'rgb('+h.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')';
+async function run(){document.getElementById('run').disabled=true;const prev=localStorage.getItem(key),log=[];function check(x,m){if(!x)throw Error(m);log.push('OK — '+m);out.textContent=log.join('\n')}
+try{await load('../index.html#settings');await find('#theme-arcane');
+const expected={arcane:'#0b0e16',gryffindor:'#180d12',ravenclaw:'#0b1322',hufflepuff:'#17130b',slytherin:'#091712'};
+for(const [theme,color] of Object.entries(expected)){(await find('#theme-'+theme)).click();await until(()=>doc().documentElement.dataset.theme===theme);check(frame.contentWindow.getComputedStyle(doc().body).backgroundColor===rgb(color),'cor real do fundo: '+theme);check(doc().querySelector('#theme-'+theme).getAttribute('aria-pressed')==='true','seletor ativo: '+theme)}
+await load('../index.html?test=reload#settings');await find('#theme-slytherin');check(doc().documentElement.dataset.theme==='slytherin','tema persiste após recarga');
+await load('../legacy.html');await until(()=>doc().querySelector('#legacyTheme')?.value==='slytherin');check(frame.contentWindow.getComputedStyle(doc().body).backgroundColor===rgb(expected.slytherin),'protótipo compartilha tema');
+await load('../index.html#demo');await find('.narrative');for(const width of [360,768,1024,1440]){frame.style.width=width+'px';await sleep(100);check(doc().documentElement.scrollWidth<=doc().documentElement.clientWidth+1,'sem rolagem horizontal a '+width+'px')}
+const reading=[...doc().querySelectorAll('button')].find(b=>b.textContent==='Leitura'||b.textContent==='Sair da leitura');check(!!reading,'controle de leitura disponível');
+await load('../index.html#settings');await find('#db-status');[...doc().querySelectorAll('button')].find(b=>b.textContent==='Verificar armazenamento').click();await until(()=>doc().querySelector('#db-status').textContent.includes('verificadas')||doc().querySelector('#db-status').textContent.includes('indisponível'));check(doc().querySelector('#db-status').textContent.includes('verificadas'),'IndexedDB real: escrita e leitura');out.textContent=log.join('\n')+'\nPASS_ALL';document.body.dataset.result='pass';
+}catch(e){out.textContent=log.join('\n')+'\nFALHA — '+e.message;document.body.dataset.result='fail'}finally{frame.src='about:blank';if(prev===null)localStorage.removeItem(key);else localStorage.setItem(key,prev);document.getElementById('run').disabled=false}}
+document.getElementById('run').onclick=run;if(new URLSearchParams(location.search).has('auto'))run();
+</script></body></html>
