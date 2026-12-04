@@ -8,7 +8,7 @@ import {initTime,applyTime,validTime} from '../src/engine/time.js';
 import {toMinute,fromMinute,DAY} from '../src/engine/calendar.js';
 import {snapshot,wrap,parseExport,forkSnapshot,restoreSnapshot} from '../src/engine/persistence.js';
 function fixture({campus=true,date='1991-09-02',age='1980-07-31',house='Corvinal',mode='Definida'}={}){
- const draft=fresh();draft.id='academy-test-1';draft.identity.first='Nico';draft.identity.last='Fieldcamp';draft.identity.birth=age;draft.campaign.date=date;draft.campaign.time='07:00';draft.campaign.location=campus?'Hogwarts':'Residência familiar';draft.context.scenario=campus?'Durante o ano letivo':'Recebimento da carta';draft.context.school='Hogwarts';draft.context.houseMode=mode;draft.context.house=house;
+ const draft=fresh();draft.id='academy-test-1';draft.identity.first='Nico';draft.identity.last='Fieldcamp';draft.identity.birth=age;draft.campaign.date=date;draft.campaign.time='07:00';draft.campaign.location=campus?'Hogwarts':'Residência familiar';draft.context.scenario=campus?'Durante o ano letivo':'Recebimento da carta';draft.context.school='Hogwarts';draft.campaign.mode='Sandbox';draft.context.houseMode=mode;draft.context.house=house;
  const r=createCampaign(draft);assert.ok(r.ok,JSON.stringify(r.errors));const c=r.value,d=initDevelopment(c);return {c,d,s:initTime(c,d)}
 }
 function attempt(x,type,options={}){return applyTime(x.s,x.d,{id:'academy-cmd-'+x.s.revision,campaignId:x.c.id,revision:x.s.revision,type,...options})}
