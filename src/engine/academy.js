@@ -23,10 +23,10 @@ export function chooseHouse(education,personality,seed){
  return houses.map(h=>({name:h.name,score:h.values.filter(v=>words.includes(normal(v))).length*3+(education.housePreference===h.name?5:0)+(hash(seed+':house:'+h.id)%100)/100})).sort((a,b)=>b.score-a.score)[0].name
 }
 export function initAcademy(c,now,{migration=false}={}){
- const edu=c.character.education,loc=c.startingContext.location,scenario=c.startingContext.scenario;
+ const edu=c.character.education??{},loc=c.startingContext?.location??c.configuration.location??'Local não registrado',scenario=c.startingContext?.scenario??'';
  const eligible=edu.school==='Hogwarts'&&ageAtTime(c.character.identity.birth,now)>=11&&ageAtTime(c.character.identity.birth,now)<18;
  const onCampus=eligible&&schoolLocation(loc)&&['Chegada a Hogwarts','Durante o ano letivo'].includes(scenario)&&!migration;
- return {version:1,campaignId:c.id,created:now,seed:String(c.configuration.seed??c.id).slice(0,200),profile:'hogwarts-v1',configured:edu.school==='Hogwarts',location:loc.slice(0,1000),birth:c.character.identity.birth,house:edu.house??null,preference:edu.housePreference??null,selection:edu.selection,personality:[c.character.personality?.values,c.character.personality?.interests,c.character.personality?.motives].join(' ').slice(0,2000),admission:onCampus?'eligible':eligible?'offered':'unavailable',enrollment:null,player:freshLearner(),students:{},years:{},points:{year:yearAt(now),totals:emptyPoints(),ledger:[],count:0},history:[],permissions:[],clubs:[],loan:null,lastLesson:null,auto:false}
+ return {version:1,campaignId:c.id,created:now,seed:String(c.configuration.seed??c.id).slice(0,200),profile:'hogwarts-v1',configured:edu.school==='Hogwarts',location:loc.slice(0,1000),birth:c.character.identity.birth,house:edu.house??null,preference:edu.housePreference??null,selection:edu.selection??'Não aplicável',personality:[c.character.personality?.values,c.character.personality?.interests,c.character.personality?.motives].join(' ').slice(0,2000),admission:onCampus?'eligible':eligible?'offered':'unavailable',enrollment:null,player:freshLearner(),students:{},years:{},points:{year:yearAt(now),totals:emptyPoints(),ledger:[],count:0},history:[],permissions:[],clubs:[],loan:null,lastLesson:null,auto:false}
 }
 export function availableSubjects(year,electives=[]){return subjects.filter(s=>year>=s.firstYear&&year<=s.lastYear&&(s.category!=='Eletiva'||electives.includes(s.id)))}
 export function timetable(year,electives=[]){
