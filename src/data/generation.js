@@ -1,0 +1,50 @@
+export const cultures=[
+{nationality:'Brasileira',country:'Brasil',language:'Português',cities:['Belo Horizonte','Rio de Janeiro','São Paulo','Manaus','Recife','Curitiba'],given:['Helena','Clara','Marina','Isabela','Alice','Rafael','Gabriel','Miguel','Lucas','Daniel','Alex'],last:['Silva','Almeida','Costa','Pereira','Ribeiro','Santos','Oliveira','Souza','Ferreira'],school:'Castelobruxo'},
+{nationality:'Britânica',country:'Reino Unido',language:'Inglês',cities:['Londres','Edimburgo','York','Oxford','Cardiff'],given:['Eleanor','Alice','Rose','Iris','Margaret','Oliver','Arthur','Henry','Edward','James','Rowan'],last:['Ashford','Bennett','Clarke','Wood','Reed','West','Hawthorne','Morgan'],school:'Hogwarts'},
+{nationality:'Francesa',country:'França',language:'Francês',cities:['Paris','Lyon','Bordeaux','Toulouse'],given:['Camille','Élise','Claire','Juliette','Louis','Lucien','Gabriel','Victor','René'],last:['Moreau','Laurent','Dubois','Bernard','Roux','Petit'],school:'Beauxbatons'},
+{nationality:'Alemã',country:'Alemanha',language:'Alemão',cities:['Berlim','Hamburgo','Munique','Colônia'],given:['Clara','Greta','Ida','Hannah','Felix','Emil','Leon','Johann','Friedrich'],last:['Weber','Fischer','Wagner','Klein','Schmidt','Hoffmann'],school:'Educação doméstica'},
+{nationality:'Japonesa',country:'Japão',language:'Japonês',cities:['Tóquio','Quioto','Osaka','Nara'],given:['Aoi','Hana','Yuki','Rin','Haruka','Ren','Haru','Akira','Sora'],last:['Sato','Suzuki','Tanaka','Yamamoto','Ito','Nakamura'],school:'Mahoutokoro'},
+{nationality:'Estadunidense',country:'Estados Unidos',language:'Inglês',cities:['Boston','Nova York','Chicago','Seattle'],given:['Alex','June','Evelyn','Grace','Robin','Noah','Elliot','Samuel','Morgan'],last:['Miller','Parker','Hayes','Brooks','Reed','Carter'],school:'Ilvermorny'},
+{nationality:'Portuguesa',country:'Portugal',language:'Português',cities:['Lisboa','Porto','Coimbra','Braga'],given:['Inês','Leonor','Beatriz','Marta','João','Tomás','Afonso','Duarte'],last:['Ferreira','Ribeiro','Costa','Pereira','Lopes','Carvalho'],school:'Educação doméstica'},
+{nationality:'Italiana',country:'Itália',language:'Italiano',cities:['Roma','Florença','Milão','Bolonha'],given:['Sofia','Giulia','Elena','Lucia','Marco','Luca','Matteo','Andrea'],last:['Rossi','Romano','Conti','Ferrari','Ricci','Marino'],school:'Educação doméstica'}];
+export const suggestions={
+'identity.gender':['Masculino','Feminino','Não binário','Não definido'],
+'identity.pronouns':['Ele/dele','Ela/dela','Elu/delu','Não definido'],
+'identity.nationality':cultures.map(c=>c.nationality),'identity.country':cultures.map(c=>c.country),'identity.city':cultures.flatMap(c=>c.cities),'identity.language':[...new Set(cultures.map(c=>c.language))],
+'campaign.location':['Residência familiar','Londres','Beco Diagonal','Hogwarts','Hogsmeade','Castelobruxo','Beauxbatons','Comunidade mágica local','Localização desconhecida'],
+'appearance.eyes':['Castanhos','Castanho-escuros','Mel','Azuis','Verdes','Cinzentos','Pretos','Vermelhos','Violetas','Heterocromia'],
+'appearance.eyeShape':['Amendoados','Arredondados','Alongados','Profundos','Pálpebras encobertas'],
+'appearance.hair':['Negros','Castanhos','Castanho-claros','Loiros','Ruivos','Brancos','Grisalhos','Prateados','Coloridos'],
+'appearance.hairLength':['Raspados','Curtos','Médios','Longos','Muito longos'],
+'appearance.texture':['Lisos','Ondulados','Cacheados','Crespos'],
+'appearance.style':['Natural','Franja','Preso','Tranças','Rabo de cavalo','Coque','Desarrumado','Repartido'],
+'appearance.skin':['Muito clara','Clara','Pálida','Oliva','Morena clara','Morena','Escura','Muito escura'],
+'appearance.face':['Oval','Redondo','Quadrado','Alongado','Triangular','Anguloso'],
+'appearance.body':['Magra','Esbelta','Mediana','Robusta','Atlética','Larga'],
+'appearance.marks':['Nenhuma','Pequena marca de nascença'],'appearance.scars':['Nenhuma','Pequena cicatriz'],'appearance.freckles':['Nenhuma','Discretas','Muitas'],
+'origin.environment':['Humilde e unida','Afetuosa','Tradicional','Acadêmica','Rígida','Distante','Conflituosa','Aristocrática','Adotiva','Criado por tutores','Sem familiares conhecidos'],
+'personality.values':['Lealdade e amizade','Justiça e liberdade','Conhecimento e verdade','Dedicação e responsabilidade','Independência e criatividade'],
+'personality.fears':['Fracassar','Perder pessoas próximas','Solidão','Desconhecido','Nenhum definido'],
+'personality.interests':['Magia e livros','Criaturas mágicas','Voo e esportes','Pesquisas e invenções','Viagens e exploração','Artes e música'],
+'personality.motives':['Descobrir meu caminho','Proteger minha família','Compreender a magia','Criar algo novo','Construir amizades'],
+'context.wood':['Freixo','Azevinho','Salgueiro','Carvalho','Teixo','Nogueira','Videira','Ébano','Cipreste','Bétula'],
+'context.core':['Pena de fênix','Pelo de unicórnio','Fibra de coração de dragão','Personalizado'],
+'context.flexibility':['Rígida','Pouco flexível','Flexível','Muito flexível'],
+'context.patronus':['Descobrir na história','Lobo','Cervo','Coruja','Raposa','Gato','Cavalo','Hipogrifo (preferência)'],
+'context.animagus':['Descobrir na história','Gato','Lobo','Corvo','Águia','Raposa','Tigre (preferência)'],
+'context.pet':['Nenhum','Coruja','Gato','Sapo','Outro'],
+'context.goals':['Descobrir meus objetivos na história','Dominar diversas áreas da magia','Criar feitiços próprios','Tornar-me professor','Tornar-me auror','Tornar-me pesquisador','Explorar o mundo','Construir amizades','Formar uma família','Viver tranquilamente','Criar uma empresa','Jogar quadribol'],
+'rules.style':['Literário','Cinematográfico','Misterioso','Acadêmico','Aventura','Cotidiano']};
+export const familySuggestions={'Condição mágica':['Não mágica','Mágica','Desconhecida','Aborto mágico'],'Estado de vida':['Vivo','Falecido','Desaparecido','Desconhecido'],'Relação':['Afetuosa','Próxima','Cordial','Distante','Conflituosa','Desconhecida'],'Conhecimento mágico':['Nenhum','Básico','Avançado','Desconhecido'],'Ocupação':['Estudante','Professor','Comerciante','Pesquisador','Artesão','Curandeiro','Funcionário','Agricultor','Sem ocupação definida'],'Personalidade':['Calma','Dedicada','Afetuosa','Reservada','Curiosa','Rígida'],'Nacionalidade':cultures.map(c=>c.nationality),'Condição financeira':['Humilde','Classe trabalhadora','Classe média','Rica','Desconhecida']};
+export const profiles=[
+{id:'school',name:'Primeiro ano',description:'1991, 11 anos, descoberta da magia e início escolar.'},
+{id:'ordinary',name:'Vida comum',description:'Sem talentos especiais, potencial comum, evolução gradual.'},
+{id:'zero',name:'Do zero ao ilimitado',description:'12 pontos iniciais, potencial ilimitado, sem crescimento exponencial.'},
+{id:'prodigy',name:'Prodígio em formação',description:'Predisposições naturais, sem domínio automático.'},
+{id:'adult',name:'Vida adulta',description:'Adulto, sem matrícula obrigatória, profissão a descobrir.'},
+{id:'explorer',name:'Explorador do mundo',description:'Curiosidade, criaturas, pesquisa e liberdade.'},
+{id:'scholar',name:'Aprendiz dedicado',description:'Estudos, disciplina e conhecimento como objetivos.'},
+{id:'hardcore',name:'Jornada difícil',description:'Modo Hardcore, recursos pessoais modestos e riscos futuros.'},
+{id:'surprise',name:'Surpreenda-me',description:'Época, modo, nacionalidade, idade e contexto variados.'}
+];
+export const groupKeys=['campaign','identity','appearance','origin','personality','talents','potential','context','rules'];
