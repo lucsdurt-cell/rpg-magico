@@ -22,7 +22,7 @@ const locations=[
 ['flourish','Floreios e Borrões','Flourish and Blotts|Flourish & Blotts','diagon','shop','Livraria de obras mágicas e material escolar.'],
 ['malkin','Madame Malkin','Madam Malkin','diagon','shop','Loja de vestes bruxas.'],
 ['owls','Empório das Corujas','Eeylops Owl Emporium','diagon','shop','Comércio de corujas e suprimentos.'],
-['weasleyshop','Gemialidades Weasley','Weasleys Wizard Wheezes','diagon','shop','Loja de brincadeiras e invenções dos gêmeos Weasley.','2006-01-01',null,'1996-07-01'],
+['weasleyshop','Gemialidades Weasley','Weasleys Wizard Wheezes','diagon','shop','Loja de brincadeiras e invenções dos gêmeos Weasley.','1996-07-01'],
 ['mungos','Hospital St. Mungus','St Mungo’s|St Mungos','london','hospital','Instituição de tratamento de enfermidades e lesões mágicas.'],
 ['azkaban','Azkaban','Azkaban','uk','prison','Prisão bruxa isolada.'],
 ['burrow','A Toca','The Burrow','uk','residence','Residência da família Weasley.'],
