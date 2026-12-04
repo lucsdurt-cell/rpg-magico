@@ -11,3 +11,6 @@
 ---
 # Testes
 Sessão atual: 14 verificações passaram, zero falhas observadas: normalização de tema, limites de fonte, valor padrão, tipos, persistência, restauração, recuperação de JSON corrompido, falha de armazenamento, sintaxe dos 3 módulos de UI/dados, entrada e referência legada. Executadas no ambiente JavaScript da integração após leitura do GitHub; não são testes de navegador. A contagem não cobre todo o requisito. Pendente: Chromium 360/768/1024/1440, teclado, contraste composto, Safari/Firefox, desempenho, memória, build Vite, React Testing Library, Vitest, typecheck completo. Node e tsc locais disponíveis; npm e clone bloqueados por DNS. Nenhum benchmark declarado.
+
+## Etapa 3
+19/19 casos de tests/development.test.mjs passaram em runtime JS com adaptadores. Simulações de 10 e 50 anos de semanas de referência, sem rejeições nos cenários. Não foi executado build, teste browser/IndexedDB real ou Node nativo. Ver docs/ETAPA_03.md e docs/PROGRESSION_BALANCING.md.
