@@ -1,5 +1,5 @@
 # RPG Mágico
-Simulador narrativo de vida bruxa, projeto de fã. Alpha 0.5.0, etapa 5/21 em andamento. Site estático sem dependências runtime: abra Nova campanha para o assistente de dez passos ou Carregar campanha para registros confirmados. Campanhas em IndexedDB, rascunho separado no localStorage, preferências compartilhadas. Nenhuma narrativa definitiva nesta etapa. Protótipo 0.3.0 em legacy.html conserva seus próprios saves. Desenvolvimento com Node 20+: npm run dev/build/preview/test/lint; npm run typecheck requer tsc. Testes browser em tests/browser.html e tests/creation-browser.html (origem isolada). React/Vite e tipagem integral pendentes, alternativa modular nativa mantida. Leia PROJECT_STATUS.md, docs/ETAPA_02.md e docs/TESTS.md. Pages não confirmado nesta sessão.
+Simulador narrativo de vida bruxa, projeto de fã. Alpha 0.6.0, etapa 6/21 em andamento. Site estático sem dependências runtime: abra Nova campanha para o assistente de dez passos ou Carregar campanha para registros confirmados. Campanhas em IndexedDB, rascunho separado no localStorage, preferências compartilhadas. Narrador procedural local inicial; conteúdo e validação ainda parciais. Protótipo 0.3.0 em legacy.html conserva seus próprios saves. Desenvolvimento com Node 20+: npm run dev/build/preview/test/lint; npm run typecheck requer tsc. Testes browser em tests/browser.html e tests/creation-browser.html (origem isolada). React/Vite e tipagem integral pendentes, alternativa modular nativa mantida. Leia PROJECT_STATUS.md, docs/ETAPA_02.md e docs/TESTS.md. Pages não confirmado nesta sessão.
 
 Criação refinada: geração completa ou por categoria com perfis, bloqueios, sugestões editáveis e revisão. Testes de geração em tests/generation.test.mjs.
 
@@ -8,3 +8,5 @@ Alpha 0.3.0: abra uma campanha confirmada e selecione Atributos, ranks e desenvo
 Alpha 0.4.0: abra uma campanha confirmada e selecione Calendário, rotinas e avanço temporal. Rotinas e projetos locais, prévia, avanço em blocos e retomada. Relatório em docs/ETAPA_04.md.
 
 Alpha 0.5.0: Salvamentos e memória no menu; pontos protegidos, exportação .wwrpg.json, importação com prévia, ramificação e diário. Arquivos completos podem conter segredos. Faça backups externos; armazenamento local não é garantia contra limpeza do navegador. Ver docs/ETAPA_05.md.
+
+Alpha 0.6.0: abra uma campanha e selecione Iniciar ou continuar história. Capítulos, escolhas, ações livres em PT-BR, avanços temporais, releitura e modo leitura. Sem API obrigatória. Ver docs/ETAPA_06.md.
