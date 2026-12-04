@@ -6,3 +6,5 @@ Criação: atributos fundamentais são inteiros positivos seguros, orçamento qu
 Etapa 3: ganhos fracionários consolidados por descanso/revisão, rendimentos decrescentes, treino contextual e recursos independentes. Sorte não treinável por repetição. Ranks não predizem vitória. Fórmulas versionadas em docs/ETAPA_03.md.
 
 Etapa 4: relógio único por campanha, sem passagem em tempo real; atividades exclusivas e autorizadas, nenhuma recuperação ociosa; eventos críticos interrompem antes de decisões; projetos exigem validação. Ver ETAPA_04.md.
+
+Etapa 5: anotações pessoais não concedem domínio; memória confirmada deriva de operação real, não de prosa. Segredos fora do contexto comum. Restaurar preserva backup e substitui linha ativa, ramificar copia somente o estado de origem. Ver ETAPA_05.md.
