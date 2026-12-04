@@ -1,0 +1,21 @@
+:root[data-theme="arcane"]{--bg:#0b0e16;--secondary:#121722;--surface:#1a2030;--raised:#222a3b;--gold:#c5a46d;--accent:#e5c995;--house:#ae90dc;--line:#343747;--control:#727890;--fill:#876630}
+:root[data-theme="gryffindor"]{--bg:#180d12;--secondary:#271218;--surface:#391c24;--raised:#4b2630;--gold:#c9a25a;--accent:#f0ce85;--house:#d57578;--line:#69404a;--control:#a07880;--fill:#815b28}
+:root[data-theme="ravenclaw"]{--bg:#0b1322;--secondary:#111e32;--surface:#192d47;--raised:#243c5b;--gold:#bb956f;--accent:#f0c99e;--house:#83b1ed;--line:#415675;--control:#8095b5;--fill:#785534}
+:root[data-theme="hufflepuff"]{--bg:#17130b;--secondary:#241d10;--surface:#342b17;--raised:#483b20;--gold:#d4b04a;--accent:#ffe099;--house:#e1bd58;--line:#645435;--control:#9d8a61;--fill:#795d1b}
+:root[data-theme="slytherin"]{--bg:#091712;--secondary:#10251c;--surface:#19382a;--raised:#254936;--gold:#a9bdb3;--accent:#e2ece6;--house:#80c49b;--line:#406a54;--control:#789e89;--fill:#386346}
+:root[data-contrast="true"]{--text:#ffffff;--muted:#e8e8eb;--sub:#d6d7e0;--line:#adb6c5;--control:#c0c8d4;--accent:#fff0c5}
+body{background:var(--bg);color:var(--text)}
+.menu-screen{background:radial-gradient(ellipse at 78% 20%,var(--raised),transparent 65%),var(--bg)}
+.menu-screen .castle{opacity:.42;mix-blend-mode:luminosity}
+.menu-content{position:relative}.menu-buttons button,.choices button{background:var(--surface);border-color:var(--control)}
+button.primary{background:var(--fill);color:white;border-color:var(--gold)}
+.menu-buttons button:hover:not(:disabled),.choices button:hover:not(:disabled){background:var(--raised);border-color:var(--accent)}
+.top{border-top:3px solid var(--house)}.sidebar button[aria-current=page]{border-left:3px solid var(--house)}
+.portrait{border-color:var(--house)}.meter span{background:var(--house)}.badge{border-color:var(--house)}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:10px;margin:12px 0 20px}
+.theme-tile{min-height:84px;display:grid;gap:8px;background:var(--surface);border:2px solid var(--control);padding:10px;overflow-wrap:anywhere}
+.theme-tile[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.swatches{display:flex;overflow:hidden;border-radius:4px;height:23px;border:1px solid var(--control)}.swatches span{flex:1}
+.theme-current{color:var(--accent);font-weight:600}
+:root[data-profile=economy] .menu-screen{background:var(--bg)}
+:root[data-profile=economy] .castle{display:none}
