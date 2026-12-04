@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {normalize,load,persist,defaults} from '../src/services/preferences.js';import {themes,applyPreferences,saveTheme} from '../src/services/themes.js';import {probeDatabase} from '../src/services/database.js';
+const storage=()=>({v:null,getItem(){return this.v},setItem(k,v){this.v=v}});
+const fake=()=>({documentElement:{dataset:{},style:{setProperty(k,v){this[k]=v}}},querySelector(){return null}});
+test('preferências inválidas têm fallback',()=>{assert.equal(normalize({theme:'x',font:900,contrast:'yes'}).theme,'arcane');assert.equal(normalize({font:900}).font,26);assert.equal(normalize({contrast:'yes'}).contrast,false)});
+test('persistência e JSON corrompido',()=>{const s=storage();assert.ok(persist(s,{...defaults,theme:'slytherin'}));assert.equal(load(s).theme,'slytherin');s.v='{';assert.equal(load(s).theme,'arcane')});
+for(const key of Object.keys(themes))test('aplica e restaura '+key,()=>{const win={document:fake(),localStorage:storage()};assert.ok(saveTheme(win,key).saved);assert.equal(win.document.documentElement.dataset.theme,key);assert.equal(load(win.localStorage).theme,key)});
+test('paletas alteram cinco fundos e superfícies',()=>{assert.equal(new Set(Object.values(themes).map(t=>t.bg)).size,5);assert.equal(new Set(Object.values(themes).map(t=>t.surface)).size,5)});
+test('CSS contém cinco paletas',async()=>{const css=await readFile(new URL('../src/styles/palettes.css',import.meta.url),'utf8');for(const [key,t] of Object.entries(themes)){assert.ok(css.includes('[data-theme="'+key+'"]'));assert.ok(css.includes('--bg:'+t.bg))}});
+test('sem acesso a storage, aplica tema mesmo assim',()=>{const win={document:fake(),get localStorage(){throw Error('bloqueado')}};const out=saveTheme(win,'ravenclaw');assert.equal(out.saved,false);assert.equal(win.document.documentElement.dataset.theme,'ravenclaw')});
+test('IndexedDB indisponível informa erro',async()=>{assert.equal((await probeDatabase(null)).ok,false)});
+test('fonte e contraste aplicados',()=>{const doc=fake();applyPreferences(doc,{...defaults,font:24,contrast:true});assert.equal(doc.documentElement.style['--body'],'24px');assert.equal(doc.documentElement.dataset.contrast,'true')});

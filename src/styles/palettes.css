@@ -1,3 +1,4 @@
+:root{--text:#e8e4dc;--muted:#b8bec9;--sub:#a6adba;--body:18px}
 :root[data-theme="arcane"]{--bg:#0b0e16;--secondary:#121722;--surface:#1a2030;--raised:#222a3b;--gold:#c5a46d;--accent:#e5c995;--house:#ae90dc;--line:#343747;--control:#727890;--fill:#876630}
 :root[data-theme="gryffindor"]{--bg:#180d12;--secondary:#271218;--surface:#391c24;--raised:#4b2630;--gold:#c9a25a;--accent:#f0ce85;--house:#d57578;--line:#69404a;--control:#a07880;--fill:#815b28}
 :root[data-theme="ravenclaw"]{--bg:#0b1322;--secondary:#111e32;--surface:#192d47;--raised:#243c5b;--gold:#bb956f;--accent:#f0c99e;--house:#83b1ed;--line:#415675;--control:#8095b5;--fill:#785534}

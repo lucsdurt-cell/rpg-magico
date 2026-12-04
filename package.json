@@ -1,0 +1,14 @@
+{
+  "name": "rpg-magico",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist",
+    "test": "node --test tests/foundation.test.mjs && node engine.test.cjs",
+    "lint": "node scripts/check.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

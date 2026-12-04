@@ -1,0 +1,3 @@
+import {readdir} from 'node:fs/promises';import {join} from 'node:path';import {execFileSync} from 'node:child_process';
+async function walk(dir){for(const f of await readdir(dir,{withFileTypes:true})){const p=join(dir,f.name);if(f.isDirectory())await walk(p);else if(/\.(js|mjs|cjs)$/.test(p))execFileSync(process.execPath,['--check',p],{stdio:'inherit'})}}
+for(const d of ['src','scripts','tests'])await walk(d);for(const p of ['engine.js','engine.test.cjs'])execFileSync(process.execPath,['--check',p],{stdio:'inherit'});console.log('Sintaxe JS verificada.');
