@@ -4,7 +4,7 @@
 2. Criação de personagens e campanhas (em andamento)
 3. Atributos, ranks e progressão (entrega parcial; validação pendente)
 4. Tempo, calendário e rotinas permanentes (entrega parcial; validação pendente)
-5. Salvamentos, memória e histórico
+5. Salvamentos, memória e histórico (entrega parcial; validação pendente)
 ## Mundo narrativo
 6. Mestre narrativo, capítulos e escolhas
 7. Biblioteca canônica, personagens e personalidades
