@@ -22,3 +22,6 @@ Dois testes adicionais: sete modelos editáveis e rejeição atômica de lote in
 
 ## Etapa 5
 21/21 testes lógicos de tests/persistence.test.mjs passaram no runtime JS com adaptadores, após corrigir ausência de TextEncoder. Benchmark sintético 100 anos/10.000 memórias: 3.226.196 bytes, 18 ms busca, 218 ms exportação, 399 ms importação. tests/persistence-browser.html preparado, não executado; DNS bloqueou clone e build. Ver ETAPA_05.md.
+
+## Etapa 6
+24/24 casos lógicos de tests/narrative.test.mjs passaram em runtime JS com adaptadores. Primeira bateria 18/19 (opção absurda truncada), corrigida. Abertura 458 palavras e 12 escolhas; 1000 interpretações 16 ms, 1000 aberturas 17 ms. tests/story-browser.html preparado, não executado. DNS bloqueou clone/build; IndexedDB v3, browser real, RAM, bundle, acessibilidade e tipagem integral pendentes. Ver ETAPA_06.md e NARRATIVE_BENCHMARKS.md.
