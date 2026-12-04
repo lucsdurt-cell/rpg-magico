@@ -1,4 +1,4 @@
-import {initAcademy,validAcademy,academyWeek,advancePlayerAcademy,nextLesson,nextAcademyBoundary,resolveLesson,academyControl,academicStudy} from './academy.js';
+import {initAcademy,validAcademy,academyWeek,advancePlayerAcademy,nextLesson,nextAcademyBoundary,resolveLesson,academyControl,academicStudy,finalizeCup} from './academy.js';
 import {initSociety,validSociety,advanceSociety,registerEncounters} from './society.js';
 import {initChronicle,validChronicle,advanceChronicle,nextHistoricalAt} from './history.js';
 import {DAY,MAX_TIME,isTime,toMinute,fromMinute,addTime,ageAtTime,nextBirthday,nextAcademic} from './calendar.js';
@@ -42,7 +42,7 @@ function elapseIdle(d,minutes){if(!minutes||!d.modifiers.some(m=>m.active))retur
 function expire(s){for(const r of s.routines){if(r.end!==null&&s.now>=r.end&&['active','paused'].includes(r.status))r.status='completed';else if(r.status==='paused'&&r.pausedUntil!==null&&s.now>=r.pausedUntil){r.status='active';r.pausedUntil=null}}for(const e of s.commitments)if(['planned','confirmed'].includes(e.status)&&s.now>=e.end){e.status='missed';log(s,'missed',{name:e.name})}}
 function validObjective(o){return !!o&&((o.kind==='total'&&typeof o.value==='number'&&Number.isFinite(o.value)&&o.value>=12)||(o.kind==='fatigue'&&int(o.value,0,100))||(o.kind==='project'&&idOk(o.projectId)))}
 function objectiveReached(s,d,o){return o?.kind==='total'?numericTotal(d)>=o.value:o?.kind==='fatigue'?Math.max(...Object.values(d.fatigue))<=o.value:o?.kind==='project'?s.projects.some(p=>p.id===o.projectId&&p.status==='completed'):false}
-function advanceWorld(s){const from=s.society.cursor;s.chronicle=advanceSociety(s.society,s.chronicle,s.now,(society,h,at)=>academyWeek(s.academy,society,h,at));advancePlayerAcademy(s.academy,s.chronicle,from,s.now)}
+function advanceWorld(s){const from=s.society.cursor;s.chronicle=advanceSociety(s.society,s.chronicle,s.now,(society,h,at)=>academyWeek(s.academy,society,h,at));advancePlayerAcademy(s.academy,s.chronicle,from,s.now);finalizeCup(s.academy,s.now)}
 function step(s,d){const p=s.plan;expire(s);advanceWorld(s);const due=s.events.filter(e=>e.status==='pending'&&e.at<=s.now).sort((a,b)=>order({...a,at:a.at},{...b,at:b.at}));for(const e of due){if(e.severity==='critical'||e.severity==='important'&&s.policies.interruptImportant){p.status='interrupted';p.reason=e.visible?e.name:'Uma condição exige decisão; detalhes indisponíveis.';return d}e.status='resolved';if(e.visible)log(s,'event',{name:e.name})}
 const commitment=s.commitments.find(e=>e.status==='confirmed'&&e.interrupt&&e.start<=s.now&&e.end>s.now);if(commitment){p.status='interrupted';p.reason='Compromisso: '+commitment.name;return d}
 if(objectiveReached(s,d,p.objective)){p.status='done';p.reason='Objetivo alcançado.';return d}if(s.now>=p.target){p.status='done';p.reason=p.objective?'Horizonte máximo atingido; objetivo não alcançado.':null;return d}
