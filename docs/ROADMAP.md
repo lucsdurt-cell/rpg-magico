@@ -6,7 +6,7 @@
 4. Tempo, calendário e rotinas permanentes (entrega parcial; validação pendente)
 5. Salvamentos, memória e histórico (entrega parcial; validação pendente)
 ## Mundo narrativo
-6. Mestre narrativo, capítulos e escolhas
+6. Mestre narrativo, capítulos e escolhas (entrega parcial; validação pendente)
 7. Biblioteca canônica, personagens e personalidades
 8. Linha temporal dinâmica e efeito borboleta
 9. Autonomia dos NPCs e relações sociais
