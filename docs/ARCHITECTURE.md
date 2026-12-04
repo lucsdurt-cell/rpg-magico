@@ -6,3 +6,5 @@ Etapa 2: creation.html carrega módulos somente ao abrir a criação. Catálogos
 Geração 0.2.1: data/generation.js (culturas, sugestões e perfis) e engine/generation.js (funções puras de geração por semente, preservação de bloqueios e validação). A UI altera somente o rascunho; a confirmação continua no serviço IndexedDB. Não foi alterado o formato de snapshots confirmados.
 
 Etapa 3: sidecar de desenvolvimento em meta IndexedDB separado do snapshot; motor puro com revisão e IDs de operação; interface development.html e laboratório em memória; simulação isolada em engine/simulation.js. Contratos TS iniciais. Ver docs/ETAPA_03.md.
+
+Etapa 4: calendar.js converte minutos, scheduling.js resolve recorrência e conflito, time.js coordena operações; time-v1 e development-v1 persistem atomicamente em meta. UI time.html e módulos sem dependências externas. Ver ETAPA_04.md.
