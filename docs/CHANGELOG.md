@@ -1,3 +1,6 @@
+# 0.4.0 Alpha — motor temporal parcial
+Relógio, calendário, rotinas, compromissos, projetos, eventos, avanços e painel; transações conjuntas, sete modelos editáveis, 24 testes lógicos e documentação. Não é etapa concluída.
+
 # 0.2.1 Alpha — geração e personalização refinadas
 9 perfis de geração, 8 catálogos de nomes, sugestões editáveis, sorteio integral/parcial, bloqueios persistentes, desfazer na sessão, validação de resultados e regressões. Nenhuma alteração nos saves antigos ou efeitos mágicos automáticos.
 
