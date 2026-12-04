@@ -47,11 +47,14 @@ function experience(s,a,b,kind,at,result='success'){
  const e=edge(s,a,b,at),n=s.npcs[a],v=e.dimensions;
  // One meaningful relational gain per day; repeated small talk cannot farm trust.
  if(e.lastGain!==null&&at-e.lastGain<DAY)return false;
- e.last=at;e.lastGain=at;e.count++;if(kind==='cooperation'||kind==='help'&&result==='success')e.shared++;
+ if(b===PLAYER&&kind!=='cooperation'&&e.recent.some(r=>r.kind===kind&&at-r.at<7*DAY))return false;
+ if(kind==='apology'&&!e.recent.some(r=>r.kind==='provocation'))return false;
+ e.last=at;e.lastGain=at;e.count++;if(kind==='cooperation')e.shared++;
  const inc=(k,x)=>v[k]=clamp(v[k]+x);
  inc('familiarity',kind==='encounter'?6:4);
- if(kind==='conversation'||kind==='joke'){inc('affinity',result==='success'?3:1);inc('comfort',2)}
- if(kind==='help'&&result==='success'||kind==='cooperation'){inc('trust',5);inc('respect',4);inc('gratitude',kind==='help'?5:1);inc('affinity',3);inc('affection',2);inc('comfort',3);if(e.shared>=5)inc('loyalty',1)}
+ if(kind==='conversation'||kind==='joke'){inc('affinity',result==='success'?(n?.traits.sociability>=65?3:2):1);inc('comfort',result==='failure'?0:2)}
+ if(kind==='help'&&result==='success'){inc('respect',2);inc('gratitude',3)}
+ if(kind==='cooperation'){inc('trust',n?.traits.distrust>=70?3:5);inc('respect',4);inc('gratitude',1);inc('affinity',n?.traits.sociability>=65?4:3);inc('affection',n?.traits.empathy>=75?3:2);inc('comfort',3);if(e.shared>=5)inc('loyalty',1)}
  if(kind==='debate'||kind==='competition'){inc('rivalry',kind==='competition'?5:2);if(result==='success')inc('respect',3);else inc('resentment',1)}
  if(kind==='provocation'){inc('resentment',7);inc('distrust',4);inc('trust',-4);inc('comfort',-4)}
  if(kind==='apology'&&result==='success'){inc('resentment',-3);inc('distrust',-2)}
@@ -124,6 +127,7 @@ export function socialResponse(s,id,action,base){
  if(action==='persuade'&&((e?.dimensions.distrust??0)>20||n.traits.prudence>=75&&base!=='success'))return 'failure';
  if(action==='provocation'&&n.traits.pride>=75)return 'failure';
  if(action==='help'&&(e?.dimensions.resentment??0)>30)return 'failure';
+ if(action==='apology'){if(!e?.recent.some(r=>r.kind==='provocation'))return 'partial';if(e.dimensions.resentment>40||e.dimensions.distrust>35)return 'failure';return e.dimensions.resentment>0?'success':'partial'}
  return base
 }
 export function recordInteraction(s,h,id,action,result,at){
@@ -134,11 +138,12 @@ export function recordInteraction(s,h,id,action,result,at){
  if(accepted){s.observed[id].interactions++;s.observed[id].last=at;s.npcs[id].observed={at,kind,result};}
  return accepted
 }
+export function observedStudyPartners(s){if(!s)return [];return Object.entries(s.observed).map(([id])=>({id,name:definition(id)?.name,shared:s.edges[edgeKey(id,PLAYER)]?.shared??0})).filter(x=>x.shared>0)}
 export function knownNpcProfiles(s){if(!s)return [];return Object.entries(s.observed).map(([id,o])=>{const d=definition(id),n=s.npcs[id],e=s.edges[edgeKey(id,PLAYER)];if(!d||!n)return null;return {id,name:d.name,role:d.role,first:o.first,last:o.last,interactions:o.interactions,relationship:relationshipLabel(e),lastInteraction:n.observed?{...n.observed}:null,experiences:(e?.recent??[]).map(x=>({...x})),source:'Impressão baseada em interações; sentimentos privados e atributos ocultos não são exibidos.'}}).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
 // A proposal is only made in a confirmed encounter, never by teleportation.
 // The player decides explicitly; no romance or mind-reading is inferred.
 export function offerStudy(s,h,ids,at,scene){
- if(at!==s.cursor||s.invitation||!Array.isArray(ids))return null;
+ if(at!==s.cursor||s.invitation||!isTime(at+120)||!Array.isArray(ids))return null;
  const candidates=ids.map(id=>s.npcs[id]).filter(n=>n&&s.observed[n.id]&&definition(n.id).role==='student'&&alive(definition(n.id),h)&&n.traits.curiosity>=65&&resources(n.development).health>0&&Math.max(...Object.values(n.development.fatigue))<65);
  const chosen=candidates.find(n=>!(s.invitationHistory??[]).some(x=>x.npc===n.id&&at-x.at<7*DAY)&&random(s,n.id+':invite:'+Math.floor(at/DAY))<.6);
  if(!chosen)return null;
