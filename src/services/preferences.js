@@ -1,0 +1,5 @@
+export const PREF_KEY='rpg-magico-preferences-v1';
+export const defaults=Object.freeze({version:1,theme:'arcane',font:18,contrast:false,motion:false,profile:'balanced',left:true,right:true,reading:false});
+export function normalize(value){const v=value&&typeof value==='object'?value:{};return {version:1,theme:['arcane','gryffindor','ravenclaw','hufflepuff','slytherin'].includes(v.theme)?v.theme:defaults.theme,font:Number.isFinite(v.font)?Math.min(26,Math.max(16,Math.round(v.font))):defaults.font,contrast:typeof v.contrast==='boolean'?v.contrast:false,motion:typeof v.motion==='boolean'?v.motion:false,profile:['economy','balanced','full'].includes(v.profile)?v.profile:'balanced',left:typeof v.left==='boolean'?v.left:true,right:typeof v.right==='boolean'?v.right:true,reading:typeof v.reading==='boolean'?v.reading:false}}
+export function load(storage){try{return normalize(JSON.parse(storage.getItem(PREF_KEY)||'null'))}catch{return {...defaults}}}
+export function persist(storage,p){try{storage.setItem(PREF_KEY,JSON.stringify(normalize(p)));return true}catch{return false}}
