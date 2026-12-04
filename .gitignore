@@ -11,3 +11,7 @@ coverage/
 *.sqlite3
 backups/
 local-campaigns/
+
+# Materiais privados de pesquisa (nunca distribuir)
+referencias_privadas/
+*.pdf
