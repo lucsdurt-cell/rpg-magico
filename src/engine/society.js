@@ -112,9 +112,9 @@ function week(s,h,at){
  }
  return h
 }
-export function advanceSociety(s,h,target){
+export function advanceSociety(s,h,target,onWeek=null){
  if(!isTime(target)||target<s.cursor||h.cursor>s.cursor)throw Error('Relógio social incompatível');
- let count=0;while(s.next!==null&&s.next<=target){if(++count>600)throw Error('Limite de semanas sociais');const at=s.next;advanceChronicle(h,at);h=week(s,h,at);s.next=nextWeek(at)}
+ let count=0;while(s.next!==null&&s.next<=target){if(++count>600)throw Error('Limite de semanas sociais');const at=s.next;advanceChronicle(h,at);h=week(s,h,at);if(onWeek)onWeek(s,h,at);s.next=nextWeek(at)}
  advanceChronicle(h,target);s.cursor=target;if(s.invitation&&target>s.invitation.expires){closeInvitation(s,'expired',s.invitation.expires)}
  for(const n of Object.values(s.npcs)){const d=definition(n.id);if((d.end!==null&&target>d.end)||!alive(d,h))n.level='inactive'}
  return h
