@@ -1,3 +1,6 @@
+# 0.6.0 Alpha — narrador local parcial
+11 cenas, quatro NPCs originais, capítulos persistidos, escolhas e ações personalizadas, avanços retomáveis, tempo e progressão integrados, histórico paginado, UI de leitura, 24 testes lógicos. Browser/build pendentes.
+
 # 0.5.0 Alpha — persistência e memória parcial
 IndexedDB v2, checkpoints, proteção, retenção, restauração, ramificações, JSON local, memória estruturada, diário e histórico persistente; 21 testes lógicos. Browser/build pendentes.
 
