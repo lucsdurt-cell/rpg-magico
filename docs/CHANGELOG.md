@@ -1,3 +1,6 @@
+# 0.7.0 Alpha — biblioteca canônica parcial
+347 registros, 104 personagens, 61 locais, 30 eventos, 6 cenas canônicas originais, filtros, enciclopédia, contratos de autoridade e 25 testes lógicos +45 regressões. Fontes parcialmente conferidas; browser/build pendentes.
+
 # 0.6.0 Alpha — narrador local parcial
 11 cenas, quatro NPCs originais, capítulos persistidos, escolhas e ações personalizadas, avanços retomáveis, tempo e progressão integrados, histórico paginado, UI de leitura, 24 testes lógicos. Browser/build pendentes.
 
