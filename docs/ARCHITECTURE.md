@@ -10,3 +10,5 @@ Etapa 3: sidecar de desenvolvimento em meta IndexedDB separado do snapshot; moto
 Etapa 4: calendar.js converte minutos, scheduling.js resolve recorrência e conflito, time.js coordena operações; time-v1 e development-v1 persistem atomicamente em meta. UI time.html e módulos sem dependências externas. Ver ETAPA_04.md.
 
 Etapa 5: IndexedDB v2 aditivo, campaigns/meta/saves/memories/journal. Snapshots completos só em pontos de recuperação, estado corrente em sidecars. services/persistence.js valida transação/revisão, grava journal/memórias junto do motor temporal. engine/persistence.js valida envelope, pesquisa e ramificação. saves.html é central local. Contratos em types/persistence.ts. Ver ETAPA_05.md.
+
+Etapa 6: story.html → pages/story.js → services/persistence.js (playStory/processStory, transações) → engine/narrative.js/data/narrative.js + engine/time.js. Cursor/pending em state.story, capítulo integral em journal.chapter, DB v3 adiciona índice chapterOrder. Snapshot preserva capítulos; histórico por cursor, 15 por página. Ver ETAPA_06.md.
