@@ -1,7 +1,7 @@
 # Roadmap oficial
 ## Fundação
-1. Arquitetura, interface e identidade visual (em andamento)
-2. Criação de personagens e campanhas
+1. Arquitetura, interface e identidade visual (entrega parcial; validação pendente)
+2. Criação de personagens e campanhas (em andamento)
 3. Atributos, ranks e progressão
 4. Tempo, calendário e rotinas permanentes
 5. Salvamentos, memória e histórico

@@ -1,3 +1,6 @@
+# 0.2.0 Alpha — criação (entrega parcial)
+Assistente de 10 passos, personalização, épocas, modos, família, talentos e afinidades, atributos, regras, modelos, revisão, persistência de rascunhos, campanhas IndexedDB e lista. Corrigida seleção múltipla e recuperação de dados malformados. Testes de lógica e contratos iniciais. Não altera protótipo, não inicia narrativa, não avança etapa 3. Build e browser pendentes.
+
 # 0.1.1 Alpha — correção de temas e infraestrutura
 Paletas completas e seletor visual; tema compartilhado com legacy.html; estados ARIA explícitos; cache-busting de recursos principais; base IndexedDB e diagnóstico; scripts e suíte nativa; teste de integração em navegador preparado. Não altera campanha experimental nem avança etapa 2.
 

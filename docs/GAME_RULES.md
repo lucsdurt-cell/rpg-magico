@@ -1,2 +1,4 @@
 # Princípios
 Liberdade dentro de regras coerentes. Consequências persistentes; progressão equilibrada, potencial sem limite artificial e sem crescimento exponencial obrigatório. Conhecimento por experiências. NPCs independentes. Mundo persistente e história dinâmica. Narrador não concede recursos: motor valida ações e aplica consequências. Sem missão obrigatória nem duração estimada em escolhas. Treinos em segundo plano. Nenhuma fórmula definitiva na etapa 1.
+
+Criação: atributos fundamentais são inteiros positivos seguros, orçamento quando aplicável. Potencial ilimitado sem teto de crescimento artificial e sem crescimento exponencial. Linhagem, gênero, nacionalidade e aparência não concedem bônus. Talentos e afinidades latentes/descritivos não concedem domínio. Casa narrativa não atribuída. Preferência de Patrono, animagia e animal não concede habilidade ou propriedade. Regras avançadas são configurações futuras, não simulações.
