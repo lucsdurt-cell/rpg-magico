@@ -25,9 +25,9 @@ function definition(id){
 }
 export function initSociety(campaignId,now,seed=campaignId,settings={}) {
  if(!isTime(now)||typeof campaignId!=='string')throw Error('Sociedade inicial inválida');
- return {version:1,campaignId,seed:String(seed).slice(0,200),start:now,cursor:now,next:nextWeek(now),settings:{speed:settings.speed??'Normal',difficulty:settings.difficulty??'Normal'},npcs:{},edges:{},observed:{},groups:{},ticks:0,historicalActions:0}
+ return {version:1,campaignId,seed:String(seed).slice(0,200),start:now,cursor:now,next:nextWeek(now),settings:{speed:settings.speed??'Normal',difficulty:settings.difficulty??'Normal'},npcs:{},edges:{},observed:{},groups:{},invitation:null,invitationHistory:[],ticks:0,historicalActions:0}
 }
-function nextWeek(at){if(at>=horizon)return null;const earliest=Math.min(...npcDefinitions.map(d=>d.start));return Math.min(horizon,Math.max(earliest+WEEK,at+WEEK))}
+function nextWeek(at){if(at>=horizon)return null;const earliest=Math.min(...npcDefinitions.map(d=>d.start));const next=Math.max(earliest+WEEK,at+WEEK);return next<=horizon?next:null}
 function alive(d,h){return !d.reference||!h||!['dead','not-born'].includes(campaignEntityStatus(h,d.reference,h.cursor))}
 function eligible(d,at,h){return d.start!==null&&at-WEEK>=d.start&&at<=d.end&&alive(d,h)}
 function createNpc(s,d,at){
@@ -84,8 +84,7 @@ function socialWeek(s,active,at){
  const used=new Set();for(const a of candidates){if(used.has(a.id))continue;const others=candidates.filter(b=>b.id!==a.id&&!used.has(b.id));if(!others.length)continue;
  const b=others[Math.floor(random(s,a.id+':partner:'+at)*others.length)];const v=a.traits.sociability+b.traits.sociability;const accept=random(s,a.id+':'+b.id+':'+at)<.35+v/400;if(!accept)continue;
  const kind=a.traits.competition>75&&b.traits.competition>75?'competition':'cooperation';
- if(!execute(a,s,at,'communication',30))continue;
- if(!execute(b,s,at,'communication',30))continue;
+ const ac=copy(a),bc=copy(b);if(!execute(ac,s,at,'communication',30)||!execute(bc,s,at,'communication',30))continue;Object.assign(a,ac);Object.assign(b,bc);
  experience(s,a.id,b.id,kind,at);experience(s,b.id,a.id,kind,at);a.needs.social=clamp(a.needs.social-35);b.needs.social=clamp(b.needs.social-35);used.add(a.id);used.add(b.id);
  // A small study partnership requires repeated reciprocal cooperation.
  const e=s.edges[edgeKey(a.id,b.id)],reverse=s.edges[edgeKey(b.id,a.id)];if(e.shared>=5&&reverse.shared>=5){const ids=[a.id,b.id].sort(),key=ids.join('+');if(!s.groups[key])s.groups[key]={id:key,members:ids,created:at,kind:'study',sessions:0};s.groups[key].sessions++}
@@ -96,15 +95,11 @@ function week(s,h,at){
  for(const d of npcDefinitions){if(!eligible(d,at,h))continue;const n=ensure(s,d.id,at,h);if(!n)continue;active.push(n);n.level='weekly';n.needs.social=clamp(n.needs.social+10);n.needs.rest=clamp(n.needs.rest+10);n.emotion.intensity=Math.max(0,n.emotion.intensity-15);n.mood=Math.trunc(n.mood*.8);
  const action=decisionCandidates(n,s,at)[0].action;
  // One planned session within the preceding week; recovery consumes a separate 8h budget.
- if(!execute(n,s,at,action))execute(n,s,at,'rest');
- if(action!=='rest')execute(n,s,at,'rest');
+ const completed=execute(n,s,at,action);if(!completed||action!=='rest')execute(n,s,at,'rest');n.lastAction=completed?action:'rest';
  n.needs.rest=clamp(n.needs.rest-20);
  }
- // Recovery is not the visible weekly goal: lastAction records the chosen activity.
- // Social simulation uses the actual last training category if rest followed it.
- for(const n of active){const last=n.development.history.filter(x=>x.type==='training').at(-1);if(last&&n.last===at)n.lastAction=last.activity??n.goal.kind}
  socialWeek(s,active,at);
- for(const n of active)if(n.lastAction==='communication')execute(n,s,at,'rest');
+ for(const n of active)if(n.lastAction==='communication'){execute(n,s,at,'rest');n.lastAction='communication'}
  s.ticks++;
  // Legitimate low-stakes institutional decision, not a combat or political victory.
  const director=s.npcs.canon_dumbledore;
@@ -116,8 +111,8 @@ function week(s,h,at){
 export function advanceSociety(s,h,target){
  if(!isTime(target)||target<s.cursor||h.cursor>s.cursor)throw Error('Relógio social incompatível');
  let count=0;while(s.next!==null&&s.next<=target){if(++count>600)throw Error('Limite de semanas sociais');const at=s.next;advanceChronicle(h,at);h=week(s,h,at);s.next=nextWeek(at)}
- advanceChronicle(h,target);s.cursor=target;
- for(const n of Object.values(s.npcs)){const d=definition(n.id);if(d.end!==null&&target>d.end||!alive(d,h))n.level='inactive'}
+ advanceChronicle(h,target);s.cursor=target;if(s.invitation&&target>s.invitation.expires){closeInvitation(s,'expired',s.invitation.expires)}
+ for(const n of Object.values(s.npcs)){const d=definition(n.id);if((d.end!==null&&target>d.end)||!alive(d,h))n.level='inactive'}
  return h
 }
 export function registerEncounters(s,h,ids,at,{migration=false}={}){
@@ -132,14 +127,49 @@ export function socialResponse(s,id,action,base){
  return base
 }
 export function recordInteraction(s,h,id,action,result,at){
- if(at!==s.cursor||!s.observed[id]||!alive(definition(id),h))return false;
- const map={talk:'conversation',question:'conversation',joke:'joke',help:'help',debate:'debate',provocation:'provocation',persuade:'conversation',pretend:'conversation'};
+ if(at!==s.cursor||!s.observed[id]||!definition(id)||!alive(definition(id),h))return false;
+ const map={apology:'apology',talk:'conversation',question:'conversation',joke:'joke',help:'help',debate:'debate',provocation:'provocation',persuade:'conversation',pretend:'conversation'};
  const kind=map[action];if(!kind||!['success','partial','failure'].includes(result))return false;
  const accepted=experience(s,id,PLAYER,kind,at,result);
  if(accepted){s.observed[id].interactions++;s.observed[id].last=at;s.npcs[id].observed={at,kind,result};}
  return accepted
 }
 export function knownNpcProfiles(s){if(!s)return [];return Object.entries(s.observed).map(([id,o])=>{const d=definition(id),n=s.npcs[id],e=s.edges[edgeKey(id,PLAYER)];if(!d||!n)return null;return {id,name:d.name,role:d.role,first:o.first,last:o.last,interactions:o.interactions,relationship:relationshipLabel(e),lastInteraction:n.observed?{...n.observed}:null,experiences:(e?.recent??[]).map(x=>({...x})),source:'Impressão baseada em interações; sentimentos privados e atributos ocultos não são exibidos.'}}).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
+// A proposal is only made in a confirmed encounter, never by teleportation.
+// The player decides explicitly; no romance or mind-reading is inferred.
+export function offerStudy(s,h,ids,at,scene){
+ if(at!==s.cursor||s.invitation||!Array.isArray(ids))return null;
+ const candidates=ids.map(id=>s.npcs[id]).filter(n=>n&&s.observed[n.id]&&definition(n.id).role==='student'&&alive(definition(n.id),h)&&n.traits.curiosity>=65&&resources(n.development).health>0&&Math.max(...Object.values(n.development.fatigue))<65);
+ const chosen=candidates.find(n=>!(s.invitationHistory??[]).some(x=>x.npc===n.id&&at-x.at<7*DAY)&&random(s,n.id+':invite:'+Math.floor(at/DAY))<.6);
+ if(!chosen)return null;
+ s.invitation={id:'study-'+chosen.id+'-'+at,npc:chosen.id,scene,at,expires:at+120};
+ return {npc:chosen.id,name:definition(chosen.id).name,id:s.invitation.id}
+}
+function closeInvitation(s,status,at){
+ const i=s.invitation;if(!i)return;
+ s.invitationHistory??=[];s.invitationHistory.push({id:i.id,npc:i.npc,status,at});if(s.invitationHistory.length>64)s.invitationHistory.shift();s.invitation=null;
+}
+export function availableInvitation(s,scene,at){
+ const i=s?.invitation;if(!i||i.scene!==scene||i.at>at||i.expires<at)return null;return {id:i.id,npc:i.npc,name:definition(i.npc).name}
+}
+export function declineInvitation(s,scene,at){
+ if(!availableInvitation(s,scene,at))return false;closeInvitation(s,'declined',at);return true
+}
+export function prepareSharedStudy(s,h,scene,at,end){
+ const i=availableInvitation(s,scene,at);
+ if(!i||end> s.invitation.expires||!alive(definition(i.npc),h)||s.cursor!==at)return null;
+ const n=copy(s.npcs[i.npc]);if(!execute(n,s,end,'reading',60))return null;
+ return {npc:i.npc,id:i.id,n}
+}
+export function finishSharedStudy(s,prepared,at){
+ if(!s.invitation||s.invitation.id!==prepared.id||s.cursor!==at)return false;
+ // A simultaneous weekly resolution must not overwrite a newer NPC revision.
+ const current=s.npcs[prepared.npc];if(current.development.revision+1!==prepared.n.development.revision)return false;
+ s.npcs[prepared.npc]=prepared.n;const n=s.npcs[prepared.npc];
+ experience(s,n.id,PLAYER,'cooperation',at);
+ s.observed[n.id].last=at;s.observed[n.id].interactions++;n.observed={at,kind:'cooperation',result:'success'};
+ closeInvitation(s,'completed',at);return true
+}
 export function forkSociety(s,campaignId){s.campaignId=campaignId;for(const n of Object.values(s.npcs))n.development.campaignId=campaignId;return s}
 export function validSociety(s,cid,at){
  try{
@@ -148,6 +178,8 @@ export function validSociety(s,cid,at){
  for(const id of ids){const n=s.npcs[id];if(!definition(id)||n.id!==id||!isTime(n.created)||n.created<s.start||n.created>at||!isTime(n.last)||n.last<n.created||n.last>at||!['weekly','encounter','inactive'].includes(n.level)||!traitNames.every(k=>bounded(n.traits[k]))||!validState(n.development)||n.development.campaignId!==cid||n.development.characterId!=='npc-'+id||!actions.includes(n.goal.kind)||!integer(n.goal.completed)||!bounded(n.goal.progress,0,360)||n.goal.target!==360||!['social','rest','curiosity'].every(k=>bounded(n.needs[k]))||!bounded(n.mood,-100,100)||!bounded(n.emotion.intensity)||!isTime(n.emotion.at)||n.emotion.at>at||!integer(n.sessions)||!integer(n.minutes)||!integer(n.failures)||!integer(n.memoryCount)||!Array.isArray(n.memories)||n.memories.length>48||n.memories.some(m=>!integer(m.id,1,n.memoryCount)||!isTime(m.at)||m.at>at||typeof m.text!=='string'||m.text.length>300)||Object.entries(n.knowledge).some(([k,v])=>!actions.includes(k)||!integer(v)))return false}
  for(const [key,e] of Object.entries(s.edges)){if(key!==edgeKey(e.from,e.to)||!ids.includes(e.from)||e.to!==PLAYER&&!ids.includes(e.to)||e.from===e.to||!isTime(e.first)||!isTime(e.last)||e.first<s.start||e.last<e.first||e.last>at||!(e.lastGain===null||isTime(e.lastGain)&&e.lastGain<=at)||!integer(e.count)||!integer(e.shared,0,e.count)||!dimensions.every(k=>bounded(e.dimensions[k]))||!Array.isArray(e.recent)||e.recent.length>24||e.recent.some(r=>!isTime(r.at)||r.at>at||!kinds.includes(r.kind)||!['success','partial','failure'].includes(r.result)))return false}
  for(const [id,o] of Object.entries(s.observed)){if(!ids.includes(id)||!s.edges[edgeKey(id,PLAYER)]||!isTime(o.first)||!isTime(o.last)||o.first<s.start||o.last<o.first||o.last>at||!integer(o.interactions))return false}
+ if(s.invitation&&(!s.observed[s.invitation.npc]||typeof s.invitation.id!=='string'||typeof s.invitation.scene!=='string'||!isTime(s.invitation.at)||s.invitation.at>at||!isTime(s.invitation.expires)||s.invitation.expires<at||s.invitation.expires!==s.invitation.at+120))return false;
+ if(s.invitationHistory!==undefined&&(!Array.isArray(s.invitationHistory)||s.invitationHistory.length>64||s.invitationHistory.some(i=>!ids.includes(i.npc)||typeof i.id!=='string'||!['expired','declined','completed'].includes(i.status)||!isTime(i.at)||i.at>at)))return false;
  for(const [key,g] of Object.entries(s.groups)){if(g.id!==key||g.kind!=='study'||!Array.isArray(g.members)||g.members.length!==2||new Set(g.members).size!==2||g.members.some(id=>!ids.includes(id))||key!==g.members.slice().sort().join('+')||!isTime(g.created)||g.created>at||!integer(g.sessions,1))return false}
  return true
  }catch{return false}
