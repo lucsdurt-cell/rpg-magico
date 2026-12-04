@@ -1,3 +1,6 @@
+# 0.5.0 Alpha — persistência e memória parcial
+IndexedDB v2, checkpoints, proteção, retenção, restauração, ramificações, JSON local, memória estruturada, diário e histórico persistente; 21 testes lógicos. Browser/build pendentes.
+
 # 0.4.0 Alpha — motor temporal parcial
 Relógio, calendário, rotinas, compromissos, projetos, eventos, avanços e painel; transações conjuntas, sete modelos editáveis, 24 testes lógicos e documentação. Não é etapa concluída.
 
