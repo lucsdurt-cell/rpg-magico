@@ -10,3 +10,5 @@ Etapa 4: relógio único por campanha, sem passagem em tempo real; atividades ex
 Etapa 5: anotações pessoais não concedem domínio; memória confirmada deriva de operação real, não de prosa. Segredos fora do contexto comum. Restaurar preserva backup e substitui linha ativa, ramificar copia somente o estado de origem. Ver ETAPA_05.md.
 
 Etapa 6: texto é apresentação, não autoridade mecânica. Ações livres limitadas a interpretação validada; sequência simples e condição de presença, sem conceder domínio. Próximo autoriza avanço ordinário, nunca resolve automaticamente uma interrupção crítica. Estudo/concentração/descanso passam pelo relógio e motor de desenvolvimento; diálogos provisórios não concedem amizade/recursos. Ver ETAPA_06.md.
+
+Etapa 7: referência não concede domínio nem obriga história. Conhecimento comum filtra IDs confirmados, sem segredos ou biografias futuras; consulta externa não modifica estado. Disponibilidade de cenas exige local, época e idade compatíveis. Traços são interpretativos. Sem vantagens mecânicas de personagens famosos. Ver ETAPA_07.md.
