@@ -8,3 +8,5 @@ Etapa 3: ganhos fracionários consolidados por descanso/revisão, rendimentos de
 Etapa 4: relógio único por campanha, sem passagem em tempo real; atividades exclusivas e autorizadas, nenhuma recuperação ociosa; eventos críticos interrompem antes de decisões; projetos exigem validação. Ver ETAPA_04.md.
 
 Etapa 5: anotações pessoais não concedem domínio; memória confirmada deriva de operação real, não de prosa. Segredos fora do contexto comum. Restaurar preserva backup e substitui linha ativa, ramificar copia somente o estado de origem. Ver ETAPA_05.md.
+
+Etapa 6: texto é apresentação, não autoridade mecânica. Ações livres limitadas a interpretação validada; sequência simples e condição de presença, sem conceder domínio. Próximo autoriza avanço ordinário, nunca resolve automaticamente uma interrupção crítica. Estudo/concentração/descanso passam pelo relógio e motor de desenvolvimento; diálogos provisórios não concedem amizade/recursos. Ver ETAPA_06.md.
