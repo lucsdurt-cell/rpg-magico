@@ -10,7 +10,7 @@
 7. Biblioteca canônica, personagens e personalidades (entrega parcial; validação pendente)
 8. Linha temporal dinâmica e efeito borboleta (entrega parcial; resolvedores e validação pendentes)
 9. Autonomia dos NPCs e relações sociais (entrega parcial; agenda, romance, rumores e validação browser pendentes)
-10. Hogwarts, disciplinas e educação
+10. Hogwarts, disciplinas e educação (entrega parcial; administração, disciplinas avançadas, exames e população completos pendentes)
 ## Desenvolvimento mágico
 11. Especializações, conhecimentos, treinamento e grimório
 12. Combate, duelos, equipamentos e varinhas

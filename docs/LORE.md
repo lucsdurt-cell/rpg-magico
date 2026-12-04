@@ -9,3 +9,5 @@ Dados em src/data/lore/; motor em src/engine/lore.js; enciclopédia em lore.html
 Etapa 8: biblioteca permanece referência imutável; história efetiva em chronicle v1. Janelas de simulação não são datas verificadas. Conhecimento comum usa projeção pública; comparação externa exige consentimento e não modifica campanha. Ver ETAPA_08.md.
 
 Etapa 9: 18 perfis interpretativos reutilizam IDs da biblioteca, não são atributos oficiais. Estado individual não altera definição; existência confirmada tem precedência. Perfis públicos não revelam estados privados. Ver ETAPA_09.md.
+
+Etapa 10: 4 referências docentes adicionais (351 registros, 108 personagens); 13 disciplinas e 85 unidades/cadernos originais em data/academy.js. Horários, critérios, notas, janelas docentes e viagem assistida são regras/estimativas do jogo, não informações oficiais. Ver ETAPA_10.md.

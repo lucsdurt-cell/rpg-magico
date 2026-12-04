@@ -34,3 +34,6 @@ Dois testes adicionais: sete modelos editáveis e rejeição atômica de lote in
 
 ## Etapa 9
 29/29 novos tests/society.test.mjs e 24/24 regressões temporais via adaptador JS. CI Node 22 inicial 206/210 (duas fixtures de relógio e duas contagens de memórias antigas); corrigidas e reexecutadas: 210/210 totais, zero falhas/ignorados, legado OK, npm run lint e npm run build OK (run 47444828010, release 47445090465). Benchmark reproduzível scripts/benchmark-npcs.mjs. Browser, IndexedDB concorrente, tipagem integral e escalas maiores pendentes. Ver ETAPA_09.md.
+
+## Etapa 10
+30 novos tests/academy.test.mjs. Primeiras falhas: contexto ausente em fixtures, inventário +4 referências, modo de casa definida e plano encerrado limitando atividade posterior; corrigidas. CI final Node 22 run 47447492525: 240/240, legado/lint/build/benchmarks OK. Chrome real via scripts/check-academy-browser.mjs: ingresso por cinco capítulos, IndexedDB, empréstimo/estudo, save/fork/restore, sete abas, recarga viewport 390px e nenhum pageerror. Não testados typecheck, WCAG integral, concorrência física, população em grande escala. Ver ETAPA_10.md e ACADEMY_BENCHMARKS.md.

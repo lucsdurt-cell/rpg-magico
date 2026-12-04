@@ -1,3 +1,6 @@
+# 0.10.0 Alpha — educação parcial
+13 disciplinas, 85 unidades e cadernos, admissão e viagem assistida original, matrícula, seleção de casas, grade, frequência opt-in, teoria/prática, biblioteca e permissões, avaliações anuais/NOM/NIEM, pontuação/Taça, autonomia acadêmica, sete telas, migração e snapshots. 30 novos testes; CI 240/240, legado/lint/build, Chrome real ingresso e persistência/UI aprovados. Agenda/autoridade docente, clubes, disciplina, exames completos, especializações e escala pendentes.
+
 # 0.9.0 Alpha — autonomia social parcial
 18 perfis prioritários, 24 traços, 11 dimensões, decisões semanais, progressão independente, relações e memória, convites de estudo, grupos, revisão institucional causal, UI social 075, snapshot e fork. 29 testes novos; CI nativa 210/210, legado, lint e build aprovados. Romance, promessas, rumores, agenda e browser pendentes.
 
