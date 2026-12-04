@@ -1,3 +1,4 @@
+import {getReference} from './lore.js';
 import {historicalDefinitions,initialHistoryFacts} from '../data/historical-events.js';
 import {isTime,fromMinute} from './calendar.js';
 export const HISTORY_VERSION=1;
@@ -5,7 +6,7 @@ const defs=new Map(historicalDefinitions.map(d=>[d.id,d]));
 const terminals=new Set(['completed','altered','prevented','expired','unverified-past']);
 const successes=new Set(['completed','altered']);
 const allowedStates=new Set(['scheduled','conditioned','awaiting-resolution',...terminals]);
-const factKeys=new Set(historicalDefinitions.flatMap(d=>[...d.requires,...d.blocks,...d.effects,...d.alternatives.flat()]).concat(['pettigrew.captured','sirius.cleared','cedric.alive','dumbledore.alive','war.ended','war.damage','diary.destroyed']));
+const factKeys=new Set(historicalDefinitions.flatMap(d=>[...d.requires,...d.blocks,...d.effects,...d.alternatives.flat()]).concat(['pettigrew.captured','sirius.cleared','cedric.alive','dumbledore.alive','sirius.alive','fred.alive','lupin.alive','tonks.alive','dobby.alive','snape.alive','war.ended','war.damage','diary.destroyed']));
 const reverse=new Map(),factIndex=new Map();
 function index(m,k,id){if(!m.has(k))m.set(k,new Set());m.get(k).add(id)}
 for(const d of historicalDefinitions){for(const k of d.dependencies)index(reverse,k,d.id);for(const k of [...d.requires,...d.blocks,...d.alternatives.flat()])index(factIndex,k,d.id)}
@@ -46,7 +47,7 @@ export function evaluateConditions(h,d){
  return 'ready'
 }
 export function nextHistoricalAt(h){if(!h)return Infinity;let at=Infinity;for(const e of Object.values(h.events))if(e.next!==null)at=Math.min(at,e.next);return at}
-function setFacts(h,changes,affected){for(const [k,v] of Object.entries(changes)){if(!factKeys.has(k)||typeof v!=='boolean')fail('Fato histórico inválido: '+k);if(k.endsWith('.destroyed')&&h.facts[k]===true&&v===false)fail('Artefato destruído não pode ser recriado');if(h.facts[k]===v)continue;h.facts[k]=v;for(const id of factIndex.get(k)||[])affected.add(id)}}
+function setFacts(h,changes,affected){for(const [k,v] of Object.entries(changes)){if(!factKeys.has(k)||typeof v!=='boolean')fail('Fato histórico inválido: '+k);if(k.endsWith('.destroyed')&&h.facts[k]===true&&v===false)fail('Artefato destruído não pode ser recriado');if(k.endsWith('.alive')){const ref=getReference('character.'+k.slice(0,-6));if(!ref||ref.birth&&fromMinute(h.cursor).year<ref.birth.year)fail('Personagem ainda não nasceu');if(h.facts[k]===false&&v)fail('Falecimento confirmado não pode ser revertido');}if(h.facts[k]===v)continue;h.facts[k]=v;for(const id of factIndex.get(k)||[])affected.add(id)}}
 function eligibleAt(h,d,at){return Math.max(at,d.earliest,...d.dependencies.map(k=>h.events[k].at===null?0:h.events[k].at+d.delay))}
 function enqueueAffected(h,ids,at){for(const id of ids){const e=h.events[id],d=defs.get(id);if(terminals.has(e.status)||at>d.latest)continue;e.next=Math.min(d.latest+1,eligibleAt(h,d,at))}}
 function complete(h,d,at,status='completed'){transition(h,d,status,at,status==='altered'?'Resultado alternativo confirmado':'Condições satisfeitas e resolução confirmada');const affected=new Set(reverse.get(d.id)||[]);setFacts(h,Object.fromEntries(d.effects.map(k=>[k,true])),affected);enqueueAffected(h,affected,at)}
@@ -86,3 +87,15 @@ export function publicTimeline(h,{from=0,to=h?.cursor??0,category='',limit=100}=
 }
 export function compareHistory(h){return historicalDefinitions.map(d=>({name:d.name,reference:d.reference,from:d.from,to:d.to,status:h?.events[d.id]?.status??'not-initialized',reason:h?.events[d.id]?.reason??null,dependencies:d.dependencies.map(k=>defs.get(k).name)}))}
 export function historyInventory(){return {definitions:defs.size,reference:historicalDefinitions.filter(d=>d.reference).length,automatic:historicalDefinitions.filter(d=>d.automatic).length,dependencies:historicalDefinitions.reduce((n,d)=>n+d.dependencies.length,0),conditions:historicalDefinitions.reduce((n,d)=>n+d.requires.length+d.blocks.length+d.alternatives.flat().length,0),effects:historicalDefinitions.reduce((n,d)=>n+d.effects.length,0),original:historicalDefinitions.filter(d=>!d.reference).length}}
+
+// Canonical death dates never transition campaign life state.
+export function campaignEntityStatus(h,id,at=h.cursor){
+ const e=getReference(id);if(!e||!isTime(at)||at!==h.cursor)return 'unknown';
+ const key=id.split('.')[1];
+ if(e.kind==='character'){
+  if(e.birth&&fromMinute(at).year<e.birth.year)return 'not-born';
+  const fact=h.facts[key+'.alive'];return fact===true?'alive':fact===false?'dead':'unknown'
+ }
+ if(e.kind==='artifact'){const fact=h.facts[key+'.destroyed'];return fact===true?'destroyed':fact===false?'exists':'unknown'}
+ return 'unknown'
+}
