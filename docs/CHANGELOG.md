@@ -1,3 +1,6 @@
+# 0.2.1 Alpha — geração e personalização refinadas
+9 perfis de geração, 8 catálogos de nomes, sugestões editáveis, sorteio integral/parcial, bloqueios persistentes, desfazer na sessão, validação de resultados e regressões. Nenhuma alteração nos saves antigos ou efeitos mágicos automáticos.
+
 # 0.2.0 Alpha — criação (entrega parcial)
 Assistente de 10 passos, personalização, épocas, modos, família, talentos e afinidades, atributos, regras, modelos, revisão, persistência de rascunhos, campanhas IndexedDB e lista. Corrigida seleção múltipla e recuperação de dados malformados. Testes de lógica e contratos iniciais. Não altera protótipo, não inicia narrativa, não avança etapa 3. Build e browser pendentes.
 
