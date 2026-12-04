@@ -8,3 +8,5 @@ Geração 0.2.1: data/generation.js (culturas, sugestões e perfis) e engine/gen
 Etapa 3: sidecar de desenvolvimento em meta IndexedDB separado do snapshot; motor puro com revisão e IDs de operação; interface development.html e laboratório em memória; simulação isolada em engine/simulation.js. Contratos TS iniciais. Ver docs/ETAPA_03.md.
 
 Etapa 4: calendar.js converte minutos, scheduling.js resolve recorrência e conflito, time.js coordena operações; time-v1 e development-v1 persistem atomicamente em meta. UI time.html e módulos sem dependências externas. Ver ETAPA_04.md.
+
+Etapa 5: IndexedDB v2 aditivo, campaigns/meta/saves/memories/journal. Snapshots completos só em pontos de recuperação, estado corrente em sidecars. services/persistence.js valida transação/revisão, grava journal/memórias junto do motor temporal. engine/persistence.js valida envelope, pesquisa e ramificação. saves.html é central local. Contratos em types/persistence.ts. Ver ETAPA_05.md.
