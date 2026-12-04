@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const E=new Function(fs.readFileSync(path.join(__dirname,'engine.js'),'utf8')+'\nreturn RPG')();
+const s=E.create({name:'Teste',origin:'Mestiço',appearance:'',talent:'Controle'});
+const choose=(to,intent)=>{const c=E.choices(s).find(x=>x.to===to&&(!intent||x.intent===intent));assert.ok(c,to);assert.ok(E.select(s,c).ok)};
+assert.ok(E.valid(s));assert.ok(E.free(s,'conversar com minha família').ok);assert.equal(s.scene,'family');
+assert.ok(!E.free(s,'não quero viajar').ok);assert.equal(s.scene,'family');
+assert.ok(E.free(s,'rotina permanente de estudo e magia').ok);assert.equal(s.goals.length,2);
+choose('alley');assert.ok(!E.choices(s).some(x=>x.to==='station'));
+for(const d of ['wand','books','supplies']){choose(d);choose('alley','comprar')}
+assert.equal(s.gold,5);assert.equal(s.inventory.length,3);choose('station');assert.ok(s.attrs.controle>=3);
+choose('train','agradecer');choose('friends');choose('train','confiar');assert.equal(s.relations.harry,2);assert.ok(!E.choices(s).some(x=>x.to==='friends'));
+choose('toad');choose('train','ajudar');assert.equal(s.relations.neville,3);
+choose('draco');choose('train','discordar');assert.equal(s.relations.draco,-2);
+choose('lake');choose('sorting');choose('feast','curiosidade');assert.ok(s.house);assert.ok(E.narrative(s).includes('Harry'));assert.ok(E.narrative(s).includes('Draco'));
+choose('morning');assert.ok(E.valid(s));assert.deepEqual(E.migrate(JSON.parse(JSON.stringify(s))),s);
+const v2={...s,version:2,scene:'station',milestones:[]};assert.equal(E.migrate(v2).version,3);
+const v1={version:1,name:'Antigo',origin:'Mestiço',appearance:'',talent:'Controle',scene:'end',memory:['registro'],attrs:Object.fromEntries(E.attrs.map(a=>[a,1]))};
+assert.equal(E.migrate(v1).scene,'alley');assert.equal(E.migrate(v1).memory[0].text,'registro');assert.equal(E.migrate({...v1,scene:'__proto__'}),null);
+console.log('Testes de campanha, objetivos, economia, relações, seleção e migração: OK');
