@@ -1,3 +1,6 @@
+# 0.8.0 Alpha — motor histórico parcial
+28 definições, condições, dependências, divergências, recibos internos, relógio e snapshots integrados, Linha temporal e notícias públicas. 27 testes da etapa, 48 regressões temporais/narrativas aprovadas. Persistência com dois testes de contagem ajustados, reexecução pendente. Interface 075 preservada. Sem combate/justiça fictícios; browser/build pendentes.
+
 # 0.7.0 Alpha — biblioteca canônica parcial
 347 registros, 104 personagens, 61 locais, 30 eventos, 6 cenas canônicas originais, filtros, enciclopédia, contratos de autoridade e 25 testes lógicos +45 regressões. Fontes parcialmente conferidas; browser/build pendentes.
 
