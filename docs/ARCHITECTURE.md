@@ -12,3 +12,5 @@ Etapa 4: calendar.js converte minutos, scheduling.js resolve recorrência e conf
 Etapa 5: IndexedDB v2 aditivo, campaigns/meta/saves/memories/journal. Snapshots completos só em pontos de recuperação, estado corrente em sidecars. services/persistence.js valida transação/revisão, grava journal/memórias junto do motor temporal. engine/persistence.js valida envelope, pesquisa e ramificação. saves.html é central local. Contratos em types/persistence.ts. Ver ETAPA_05.md.
 
 Etapa 6: story.html → pages/story.js → services/persistence.js (playStory/processStory, transações) → engine/narrative.js/data/narrative.js + engine/time.js. Cursor/pending em state.story, capítulo integral em journal.chapter, DB v3 adiciona índice chapterOrder. Snapshot preserva capítulos; histórico por cursor, 15 por página. Ver ETAPA_06.md.
+
+Etapa 7: data/lore/{characters,world,catalog,history}.js → engine/lore.js (imutabilidade, aliases, filtros, contexto) → data/canon-scenes.js e engine/narrative.js (cenas contextualizadas), services/persistence.js (consulta readonly), pages/lore.js e lore.html. DB v3 preservado; referências não modificam campanha. Ver ETAPA_07.md.
