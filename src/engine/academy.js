@@ -42,15 +42,11 @@ export function timetableValid(){
 }
 function yearRecord(a,y){return a.years[y]??(a.years[y]={year:y,lessons:0,cancelled:0,npcSessions:0,cup:null})}
 function record(a,at,kind,text){a.history.push({at,kind,text});if(a.history.length>120)a.history.shift()}
-function rotate(a,y,at){
- if(y<=a.points.year)return;
- const p=a.points,top=Math.max(...Object.values(p.totals)),winners=houseNames.filter(h=>p.totals[h]===top);
- if(p.count>0){yearRecord(a,p.year).cup={winners,totals:{...p.totals}};record(a,at,'cup','Resultado da Taça das Casas: '+winners.join(' e ')+'.')}
- a.points={year:y,totals:emptyPoints(),ledger:[],count:0}
-}
+export function finalizeCup(a,at){if(!a||!a.points.count||a.points.year<1||a.points.year>=9999)return;const p=a.points,end=date(p.year+1,'06-30','20:00');if(at<end||a.years[p.year]?.cup)return;const top=Math.max(...Object.values(p.totals)),winners=houseNames.filter(h=>p.totals[h]===top);yearRecord(a,p.year).cup={winners,totals:{...p.totals}};record(a,end,'cup','Resultado da Taça das Casas: '+winners.join(' e ')+'.')}
+function rotate(a,y,at){if(y<=a.points.year)return;finalizeCup(a,at);a.points={year:y,totals:emptyPoints(),ledger:[],count:0}}
 function award(a,at,house,student,teacher,reason,amount){
  if(!houseNames.includes(house)||!int(amount,1,10))return;
- rotate(a,yearAt(at),at);if(yearAt(at)!==a.points.year)return;
+ rotate(a,yearAt(at),at);if(yearAt(at)!==a.points.year||a.years[a.points.year]?.cup)return;
  a.points.totals[house]+=amount;a.points.count++;a.points.ledger.push({at,house,student,teacher,reason,amount});if(a.points.ledger.length>100)a.points.ledger.shift()
 }
 // Conservative assignments: changing DADA staff is NOT automatically resolved by the canonical calendar.
@@ -60,7 +56,7 @@ export function teacherFor(subject,at,h){
  if(subject==='defence'&&y!==1991)return null;
  if(subject==='potions'&&y>=1996)return null;
  if(subject==='creatures'&&y<1993)return null;
- const c=ref.get(d.teacher);if(!c||['dead','not-born'].includes(campaignEntityStatus(h,d.teacher,h.cursor)))return null;
+ const c=ref.get(d.teacher);if(!c||h&&['dead','not-born'].includes(campaignEntityStatus(h,d.teacher,h.cursor)))return null;
  return {id:d.teacher,name:c.name,source:'Atribuição inicial aproximada; não constitui confirmação de contratação futura'}
 }
 export function knowledgeLabel(k){return !k?'Desconhecido':k.practice>=60&&k.theory>=80?'Consolidado':k.practice>0?'Praticado':k.theory>=70?'Compreendido':k.theory>=35?'Parcialmente compreendido':'Apresentado'}
@@ -139,7 +135,7 @@ export function resolveLesson(a,h,d,lesson){
  const r=applyOperation(d,{id:'lesson-'+lesson.at+'-'+d.revision,campaignId:d.campaignId,revision:d.revision,type:'training',activity:act,method:'basic',intensity:'Leve',minutes:lesson.minutes,challenge:1});
  if(!r.ok){attend(a.player,lesson.subject,'missed');return {development:d,status:'missed'}}
  r.state.operations=r.state.operations.filter(x=>!x.startsWith('lesson-'));
- const k=progress(a.player,lesson.subject,u.level,r.state,mode,lesson.minutes);attend(a.player,lesson.subject,'present');
+ const k=progress(a.player,lesson.subject,u.level,r.state,mode,lesson.minutes);attend(a.player,lesson.subject,'present');yearRecord(a,yearAt(lesson.at)).lessons++;
  if(k.sessions%6===0&&k.theory>=70)award(a,lesson.at,a.house,'player',teacher.id,'Progresso acadêmico observado',2);
  return {development:r.state,status:'present'}
 }
@@ -152,7 +148,7 @@ export function academyControl(a,h,cmd,now){
   const y=yearAt(now);if(y<1||y>9992)throw Error('Período acadêmico inválido.');
   a.house=chooseHouse({house:a.house,selection:a.selection,housePreference:a.preference},{values:a.personality},a.seed);a.admission='enrolled';a.enrollment={at:now,startYear:y,status:'active',electives:[]};a.auto=false;record(a,now,'admission','Matrícula confirmada; casa '+a.house+'.');return
  }
- if(!eligiblePlayer(a,now))throw Error('Não há matrícula ativa.');
+ if(!eligiblePlayer(a,now))throw Error('Não há matrícula ativa.');if(!schoolOpen(h)&&!['academyAuto','academyReturn'].includes(cmd.type))throw Error('A instituição está fechada.');
  if(cmd.type==='academyAuto'){if(typeof cmd.enabled!=='boolean')throw Error('Autorização inválida.');a.auto=cmd.enabled;return}
  if(cmd.type==='academyElectives'){
   const year=currentSchoolYear(a,now);if(year<3||!Array.isArray(cmd.subjects)||new Set(cmd.subjects).size!==cmd.subjects.length||cmd.subjects.some(id=>profile(id)?.category!=='Eletiva'))throw Error('Eletivas disponíveis a partir do terceiro ano.');
@@ -214,7 +210,7 @@ export function academyView(a,now,h){
 export function validAcademy(a,cid,now){
  try{
  if(a.version!==1||a.campaignId!==cid||!isTime(a.created)||a.created>now||typeof a.seed!=='string'||a.seed.length>200||a.profile!=='hogwarts-v1'||typeof a.configured!=='boolean'||typeof a.location!=='string'||a.location.length>1000||!isTime(toMinute(a.birth))||!['offered','accepted','eligible','unavailable','declined','enrolled'].includes(a.admission)||a.house!==null&&!houseNames.includes(a.house)||a.preference!==null&&!houseNames.includes(a.preference)||typeof a.auto!=='boolean'||typeof a.personality!=='string'||a.personality.length>2000)return false;
- if(a.enrollment&&(!isTime(a.enrollment.at)||a.enrollment.at<a.created||a.enrollment.at>now||!int(a.enrollment.startYear,1,9992)||!['active','ended'].includes(a.enrollment.status)||!Array.isArray(a.enrollment.electives)||new Set(a.enrollment.electives).size!==a.enrollment.electives.length||a.enrollment.electives.some(id=>profile(id)?.category!=='Eletiva')||a.admission!=='enrolled'||!a.house))return false;
+ if(a.enrollment&&(!isTime(a.enrollment.at)||a.enrollment.at<a.created||a.enrollment.at>now||!int(a.enrollment.startYear,1,9992)||a.enrollment.startYear!==yearAt(a.enrollment.at)||!['active','ended'].includes(a.enrollment.status)||!Array.isArray(a.enrollment.electives)||new Set(a.enrollment.electives).size!==a.enrollment.electives.length||a.enrollment.electives.some(id=>profile(id)?.category!=='Eletiva')||a.admission!=='enrolled'||!a.house))return false;
  if(a.auto&&(!a.enrollment||a.enrollment.status!=='active')||a.lastLesson!==null&&(!isTime(a.lastLesson)||a.lastLesson>now))return false;
  const learner=l=>l&&int(l.sessions)&&Object.entries(l.knowledge).every(([id,k])=>units.has(id)&&Number.isFinite(k.theory)&&k.theory>=0&&k.theory<=100&&Number.isFinite(k.practice)&&k.practice>=0&&k.practice<=100&&int(k.minutes)&&int(k.sessions))&&Object.entries(l.attendance).every(([id,r])=>bySubject.has(id)&&['present','missed','cancelled'].every(k=>int(r[k])))&&Array.isArray(l.exams)&&l.exams.length<=14&&l.exams.every(e=>int(e.year,1,9999)&&int(e.level,1,7)&&isTime(e.at)&&e.at<=now&&Array.isArray(e.results)&&e.results.length<=13&&e.results.every(r=>bySubject.has(r.subject)&&int(r.score,0,100)&&r.grade===grade(r.score)&&r.passed===(r.score>=55)))&&Object.entries(l.assignments).every(([id,r])=>units.has(id)&&isTime(r.at)&&r.at<=now&&gradeBands.some(([g])=>g===r.grade));
  if(!learner(a.player)||Object.keys(a.students).length>150||!Object.entries(a.students).every(([id,l])=>id.startsWith('canon_')&&ref.has('character.'+id.slice(6))&&learner(l)))return false;
