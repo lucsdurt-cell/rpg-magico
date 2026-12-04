@@ -1,3 +1,4 @@
+import {routineTemplates} from '../src/data/routines.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DAY,toMinute,fromMinute,addTime,leap,ageAtTime,nextBirthday,season,schoolPeriod} from '../src/engine/calendar.js';
@@ -34,3 +35,6 @@ test('objetivo impossível termina no horizonte',()=>{let x=setup();x=cmd(x,'sta
 test('método registrado e integrado à rotina',()=>{let x=setup();x=cmd(x,'defineMethod',{method:{id:'personal',name:'Método pessoal',steps:['Execução','Análise','Correção']}});x=routine(x,{method:'personal'});x=done(x,1);assert.equal(x.state.routines[0].executed,1);assert.equal(x.development.methods[0].id,'personal')});
 test('expiração em intervalo sem treino',()=>{let x=setup();x.development.modifiers.push({id:'m',source:'teste',attribute:'Poder',type:'add',value:1,priority:1,remaining:30,active:true});x=done(x,1);assert.equal(x.development.modifiers[0].active,false)});
 test('pausa com prazo e sazonalidade',()=>{let x=routine(setup(),{period:'school'});x=done(x,7);assert.equal(x.state.routines[0].executed,0);let y=routine(setup());y=cmd(y,'routineState',{entity:y.state.routines[0].id,status:'paused',until:addTime(y.state.now,2,'days')});y=done(y,4);assert.equal(y.state.routines[0].executed,2)});
+
+test('modelos atômicos, editáveis e sem duplicação de tempo',()=>{for(const template of routineTemplates){let x=setup();x=cmd(x,'routineBatch',{routines:template.routines.map((r,i)=>({...r,id:'r-'+i}))});assert.equal(x.state.routines.length,template.routines.length);x=cmd(x,'routineEdit',{entity:'r-1',patch:{minutes:30}});assert.equal(x.state.routines[1].minutes,30);x=done(x,7);assert.ok(x.state.routines.every(r=>r.invested<=7*1440));assert.ok(x.state.plan.status==='done'||x.state.plan.status==='paused')}});
+test('modelo inválido não grava parcialmente',()=>{const x=setup(),r=applyTime(x.state,x.development,{id:'batch',campaignId:x.state.campaignId,revision:0,type:'routineBatch',routines:[{id:'a',name:'Leitura'},{id:'b',name:'Inválida',minutes:9999}]});assert.equal(r.ok,false);assert.equal(x.state.routines.length,0)});
