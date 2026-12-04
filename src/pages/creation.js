@@ -42,7 +42,7 @@ function campaignView(c){
  const avatar=typeof photo==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(photo)?el('img',{class:'campaign-avatar',src:photo,alt:''}):el('div',{class:'campaign-avatar campaign-initials','aria-hidden':'true'},name.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase());
  return el('main',{class:'wizard campaign-dashboard',id:'main-content',tabindex:'-1'},
   el('nav',{class:'campaign-topnav','aria-label':'Navegação da campanha'},button('← Menu principal',menu),button('Campanhas salvas',()=>nav('campaigns')),button('+ Nova campanha',()=>nav(''))),
-  el('header',{class:'campaign-heading'},el('p',{class:'eyebrow'},'Sua jornada mágica'),el('h1',{},config.name),el('p',{class:'muted'},'Campanha salva neste navegador')),
+  el('header',{class:'campaign-heading'},el('p',{class:'eyebrow'},'Sua jornada mágica'),el('h1',{},config.name),el('p',{class:'muted'},'Campanha salva neste navegador · Interface 072')),
   el('section',{class:'panel campaign-hero','aria-label':'Protagonista'},el('div',{class:'campaign-identity'},avatar,el('div',{class:'campaign-identity-text'},el('p',{class:'eyebrow'},'Protagonista'),el('h2',{},name),el('p',{},ageAt(ch.identity.birth,config.date)+' anos no início · '+ch.identity.nationality+' · '+ch.origin.lineage))),
    el('dl',{class:'campaign-meta'},detail('Modo',config.mode),detail('Data inicial',date),detail('Local inicial',ctx.location),detail('Cenário inicial',ctx.scenario))),
   el('div',{class:'campaign-columns'},
