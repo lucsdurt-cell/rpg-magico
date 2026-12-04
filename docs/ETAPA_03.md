@@ -14,3 +14,5 @@ data/development.js, engine/development.js, engine/simulation.js, types/developm
 Validar UI e IndexedDB reais, build, tipagem, limites individuais, mentoria/pré-requisitos, contexto e evidências, histórico agregado e balanceamento longo. Integrar operações persistentes somente a tempo interno autorizado em etapa 4, sem iniciar etapa 4 agora. Não confundir protótipo 0.3.0 legado com nova fundação.
 
 Integração etapa 4: o motor temporal chama treinamento e recuperação já existentes sem alterar fórmulas; persistência conjunta e duração autorizada. Laboratório permanece isolado. Ver ETAPA_04.md.
+
+Etapa 5: snapshots preservam atributos, recursos, métodos e histórico recente; journal registra totais e recursos dos blocos confirmados. Nenhuma alteração de fórmula.
