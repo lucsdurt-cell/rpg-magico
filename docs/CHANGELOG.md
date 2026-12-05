@@ -1,3 +1,6 @@
+## Retomada 12 — modalidades e evidências
+Três feitiços de arena com ensaios sem varinha independentes, evidências estruturadas de rodada e contadores persistentes sem XP automática. Três testes novos, CI pendente.
+
 ## Retomada 12 — inventário e IA contextual
 Varinha inicial individual, guarda/recuperação, equipamento ativo, familiaridade informativa e IA por utilidade. Seis testes novos; validação pendente.
 

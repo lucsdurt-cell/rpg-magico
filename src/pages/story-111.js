@@ -1,6 +1,6 @@
 import {pixelPortrait} from '../components/ui/portrait-art-110.js';
 import {campaignVisual} from '../engine/portraits.js';
-import {campaignModule} from '../components/ui/campaign-modules-111.js?v=132';
+import {campaignModule} from '../components/ui/campaign-modules-111.js?v=133';
 import {campaignShell} from '../components/ui/campaign-shell-110.js?v=130';
 import {persist} from '../services/preferences.js';
 import {el,button,panel,field,select,toggle,portrait,meter,empty} from '../components/ui/elements-110.js';

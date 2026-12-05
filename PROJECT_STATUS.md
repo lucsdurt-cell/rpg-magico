@@ -1,3 +1,6 @@
+## Prioridade 2 — modalidades e evidências de treino
+Expelliarmus, Protego e Finite passam a permitir ensaios sem varinha separados (inclusive não verbal) com pré-requisitos existentes, efeitos apenas em laboratório/treino. Custos e dificuldade próprios; desarme não bloqueia modo sem varinha aprendido. Evidências estruturadas de cada rodada e contadores persistentes de tentativas, execução, falha, bloqueio, interrupção e custo; não conferem maestria ou XP automática. Três testes novos; CI pendente. Combate real e demais pendências não concluídos.
+
 ## Prioridade 1 — inventário, varinha inicial e IA (etapa 12)
 CI anterior 47463593230 aprovado. Instância individual da varinha inicial, posse/propriedade/equipamento, guarda e recuperação no local registrado, histórico, familiaridade informativa, integração com ensaios e duelos, IA de utilidade contextual. Seis testes novos; CI pendente. Sem compra, troca a terceiros, danos, lealdade dinâmica ou NPC real. Etapa 13 preservada. Próximo: ampliar modalidades e efeitos, condições reais e combate contextual.
 

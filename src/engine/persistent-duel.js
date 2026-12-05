@@ -1,4 +1,5 @@
 import {wandEquipped,recordWandUse} from './inventory.js';
+import {validExperience,recordDuelExperience} from './duel-experience.js';
 import {startSparring,validSparring,resolveRound} from './combat.js';
 import {resources,applyDuelExertion,effective} from './development.js';
 import {isTime} from './calendar.js';
@@ -7,7 +8,7 @@ const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
 const close=(a,b)=>Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(a),Math.abs(b));
 export const activeDuel=s=>s.duel?.arena.status==='active';
 export function validPersistentDuel(s,d){try{
- const x=s.duel;if(x===undefined)return true;
+ if(!validExperience(s))return false;const x=s.duel;if(x===undefined)return true;
  if(x.version!==1||!id(x.id)||x.campaignId!==s.campaignId||x.characterId!==s.characterId||!isTime(x.started)||!isTime(x.last)||x.started<s.start||x.last<x.started||x.last>s.now||!validSparring(x.arena)||x.last-x.started!==x.arena.turn-(x.arena.result==='surrender'?1:0)||activeDuel(s)&&x.arena.player.ownedWand!==wandEquipped(s))return false;
  if(!activeDuel(s))return true;
  const r=resources(d),p=x.arena.player;
@@ -33,6 +34,6 @@ export function persistentRound(s,d,cmd){
  const actual=resources(dev.state);
  after.player.mana=actual.available;after.player.maxMana=actual.max;after.player.fatigue=Math.max(...Object.values(dev.state.fatigue));
  for(const k of Object.keys(after.player.stats))after.player.stats[k]=effective(dev.state,k);
- s.duel.arena=after;s.now++;s.duel.last=s.now;if(spent>0&&a.type==='cast'&&!(a.mode??'verbal-wand').endsWith('wandless'))recordWandUse(s,1,s.now);
+ s.duel.arena=after;s.now++;s.duel.last=s.now;recordDuelExperience(s,after.history.at(-1),spent);if(spent>0&&a.type==='cast'&&!(a.mode??'verbal-wand').endsWith('wandless'))recordWandUse(s,1,s.now);
  return dev.state
 }

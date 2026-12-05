@@ -45,3 +45,5 @@ Etapa 12 inicial: nove casos adicionados em tests/combat.test.mjs; resultados do
 Etapa 13 inicial: oito casos novos em tests/special-magic.test.mjs, CI pendente de confirmação. Cobertura de estado antigo, talentos, teoria, treino, efeito temporário, custo, reversão, fork e idempotência. Sem teste específico de navegador até confirmação.
 
 Prioridade 1 etapa 12: seis testes em tests/inventory.test.mjs; CI novo pendente, validação anterior 47463593230 aprovada. Cobertura: migração, equipamento, guarda/localização, uso, fork, adulteração e bloqueio durante treino.
+
+Prioridade 2 etapa 12: três testes adicionados aos conjuntos combat e persistent-duel, para modalidades sem varinha, evidência estruturada e contadores persistentes. CI pendente.
