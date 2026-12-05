@@ -1,3 +1,6 @@
+# Estado — Alpha 0.11.0
+Etapa 11 parcial. 25 áreas, 85 unidades reaproveitadas, 10 habilidades, 5 técnicas, 25 feitiços de referência, 14 estudáveis e ensaiáveis, Lumos/Nox com iluminação limitada, 4 modos de ensaio independentes, grimório, hipóteses, favoritos, fila, rotinas, estudo privado de NPCs, comandos narrativos e snapshots. Interface 075 e sprites 110 preservados. CI final em execução no commit bf141912a52a174e9dc7d8b7897fd586d9044d4f (run 47457455293); CI anterior 277/277, três fluxos Chrome, contratos TS, lint/build e benchmark até 100 anos OK. Ver docs/ETAPA_11.md. Pendências: mentoria, fontes independentes, especialização completa, execução avançada, grafos alternativos, população adulta, WCAG e runtime TS integral. Não iniciar 12.
+
 # Estado — Alpha 0.10.10
 Refinamento dos sprites 109: mistura de cores mais suave, proteção dos contornos, sombras e brilhos extremos, tamanhos compactos. Mesma arte-fonte e receitas. Interface 075 preservada. Validação CI pendente.
 

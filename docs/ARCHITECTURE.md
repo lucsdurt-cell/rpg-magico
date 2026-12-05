@@ -20,3 +20,5 @@ Etapa 8: data/historical-events.js → engine/history.js (chronicle v1, condiç�
 Etapa 9: data/npc-profiles.js → engine/society.js (indivíduos, decisões, grafo social, convites) → engine/time.js (advanceWorld e relógio único), engine/persistence.js (fork), services/persistence.js (turno transacional), engine/narrative.js e campaign-modules.js (projeções observadas). society v1 dentro de time, DB v3 preservado. Ver ETAPA_09.md.
 
 Etapa 10: data/academy.js → engine/academy.js (academy v1, matrícula, grade, teoria/prática, frequência, biblioteca, boletim, pontuação) → engine/time.js (aulas exclusivas, advanceWorld), engine/society.js (callback semanal de NPCs), engine/persistence.js e services/persistence.js (migração, fork e marcos), narrative.js (ações de ingresso), campaign-modules.js (sete módulos). DB v3 preservado. Ver ETAPA_10.md.
+
+Etapa 11: data/magic.js → engine/magic.js → time.js, academy.js, society.js, persistence e narrative; magic/magicNpcs no clock, sem schema DB novo. UI em magic-module.js. Contratos em types/magic.ts e time.ts. Ver ETAPA_11.md.

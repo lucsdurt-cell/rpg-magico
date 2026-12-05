@@ -1,3 +1,6 @@
+# 0.11.0 Alpha — desenvolvimento mágico parcial
+25 áreas, grafo curricular reaproveitado, 10 habilidades, 5 técnicas, 14 feitiços estudáveis/ensaiáveis, quatro modalidades de ensaio, Lumos/Nox limitados, grimório, rotinas, NPCs e narrativa. Interface 075, sprites 110, armazenamento compatível. Ver ETAPA_11.md.
+
 # 0.10.5 Alpha — Ateliê visual
 Editor procedural, 7 modelos de base, 6 variantes, paletas, seed, salvar/carregar modelo, integração com aparência, retratos locais e compatibilidade com imagens importadas. Validação Chrome real aprovada. Arte de referência não reproduzida pixel a pixel. Interface 075 mantida.
 

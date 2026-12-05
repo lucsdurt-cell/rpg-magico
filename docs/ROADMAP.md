@@ -12,7 +12,7 @@
 9. Autonomia dos NPCs e relações sociais (entrega parcial; agenda, romance, rumores e validação browser pendentes)
 10. Hogwarts, disciplinas e educação (entrega parcial; administração, disciplinas avançadas, exames e população completos pendentes)
 ## Desenvolvimento mágico
-11. Especializações, conhecimentos, treinamento e grimório
+11. Especializações, conhecimentos, treinamento e grimório (núcleo parcial, mentoria, grafo avançado e maestria real pendentes)
 12. Combate, duelos, equipamentos e varinhas
 13. Patronos, animagia, metamorfomagia e magia mental
 14. Quadribol, vassouras e competições
