@@ -25,7 +25,7 @@ export const spells=Object.freeze(catalog.filter(x=>x.kind==='spell').map(ref=>{
  const id=ref.id.slice(6),rule=spellRules[id];
  return Object.freeze({id:ref.id,name:ref.name,aliases:ref.aliases,summary:ref.summary,source:ref.source,visibility:ref.visibility,
  area:rule?.[0]??null,unit:rule?rule[0]+'-'+rule[1]:null,complexity:rule?.[2]??null,requires:rule?.[3]?'spell.'+rule[3]:null,
- coverage:rule&&ref.visibility==='public'?'study-and-rehearsal':'reference-only',modes:rule?modes:[],execution:['lumos','nox'].includes(id)?'limited-light':'future',chronology:rule?'perfil 1991 em diante; disponibilidade anterior não verificada':'reference-only'});
+ coverage:rule&&ref.visibility==='public'?'study-and-rehearsal':'reference-only',modes:rule?Object.freeze(['lumos','nox'].includes(id)?[...modes]:['verbal-wand','silent-wand']):Object.freeze([]),execution:['lumos','nox'].includes(id)?'limited-light':'future',chronology:rule?'perfil 1991 em diante; disponibilidade anterior não verificada':'reference-only'});
 }));
 export const units=Object.freeze(subjects.flatMap(s=>s.units.map(u=>Object.freeze({...u,subject:s.id,source:s.source}))));
 export const getSpell=id=>spells.find(x=>x.id===id);
