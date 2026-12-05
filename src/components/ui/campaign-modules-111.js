@@ -1,4 +1,4 @@
-import {magicModule} from './magic-module.js';
+import {magicModule} from './magic-module.js?v=112';
 import {pixelPortrait} from './portrait-art-110.js';
 import {campaignVisual} from '../../engine/portraits.js';
 import {academyView,canStudy,knowledgeLabel,teacherFor} from '../../engine/academy.js';

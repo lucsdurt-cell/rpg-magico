@@ -1,3 +1,6 @@
+## Incremento da etapa 11 — grimório
+Exportação informativa local e edição/exclusão confirmada de anotações integradas. Três testes adicionados; validação do novo commit pendente. As métricas anteriores abaixo não comprovam este incremento. Não iniciar 12.
+
 # Estado — Alpha 0.11.0
 Etapa 11 parcial. 25 áreas, 85 unidades reaproveitadas, 10 habilidades, 5 técnicas, 25 feitiços de referência, 14 estudáveis e ensaiáveis, Lumos/Nox com iluminação limitada, 4 modos de ensaio independentes, grimório, hipóteses, favoritos, fila, rotinas, estudo privado de NPCs, comandos narrativos e snapshots. Interface 075 e sprites 110 preservados. CI final 278/278 no commit bf141912a52a174e9dc7d8b7897fd586d9044d4f (run 47457455293), três fluxos Chrome, contratos TS strict, lint/build e benchmark até 100 anos OK (8906,19 ms; 5217 sessões; 12 NPCs; 10470 bytes de registros mágicos). Ver docs/ETAPA_11.md. Pendências: mentoria, fontes independentes, especialização completa, execução avançada, grafos alternativos, população adulta, WCAG e runtime TS integral. Não iniciar 12.
 

@@ -1,3 +1,4 @@
+import {buildGrimoireReport} from '../src/engine/grimoire-report.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {areas,skills,techniques,spells,modes,validateMagicCatalog} from '../src/data/magic.js';
@@ -33,3 +34,22 @@ test('Nox não executa sem condições; luz expira pelo relógio',()=>{const x=f
 
 const knownRehearsal=(at,practice=40)=>({theory:35,practice,precision:30,consistency:80,efficiency:20,attempts:10,successes:8,minutes:300,last:at,contexts:['guided'],consolidated:20});
 test('modalidades avançadas exigem fundamentos próprios e guardam proficiências independentes',()=>{let x=cmd(taught(true),'magicDiscover',{entity:'spell.lumos'});x.s.magic.spells['spell.lumos'].theory=85;x.s.magic.spells['spell.lumos'].modes['verbal-wand']=knownRehearsal(x.s.now);const opts=session('spell.lumos','spell');opts.exercise.modality='silent-wand';assert.equal(attempt(x,'magicSession',opts).ok,false);x.s.magic.techniques['silent-form']=knownRehearsal(x.s.now);x=cmd(x,'magicSession',opts);assert.equal(x.s.magic.spells['spell.lumos'].modes['silent-wand'].attempts,1);assert.equal(x.s.magic.spells['spell.lumos'].modes['verbal-wand'].attempts,10);assert.equal(attempt(x,'magicCast',{entity:'spell.lumos',modality:'silent-wand'}).ok,false);opts.exercise.modality='verbal-wandless';assert.equal(attempt(x,'magicSession',opts).ok,false);x.s.magic.techniques.channel=knownRehearsal(x.s.now);x=cmd(x,'magicSession',opts);assert.equal(x.s.magic.spells['spell.lumos'].modes['verbal-wandless'].attempts,1);opts.exercise.modality='silent-wandless';assert.equal(attempt(x,'magicSession',opts).ok,false);x.s.magic.spells['spell.lumos'].modes['silent-wand']=knownRehearsal(x.s.now);x.s.magic.spells['spell.lumos'].modes['verbal-wandless']=knownRehearsal(x.s.now);x=cmd(x,'magicSession',opts);assert.equal(x.s.magic.spells['spell.lumos'].modes['silent-wandless'].attempts,1)});
+
+test('exportação informativa inclui somente registros próprios visíveis e não é um save',()=>{
+ let x=cmd(taught(),'magicDiscover',{entity:'spell.lumos'});x=cmd(x,'magicNote',{kind:'hypothesis',text:'Ideia não confirmada'});x=cmd(x,'magicFavorite',{entity:'spell.lumos'});
+ const before=JSON.stringify(x.s),report=buildGrimoireReport(x.s.magic,{spells,skills,techniques,areas});
+ assert.equal(report.informationalOnly,true);assert.equal(report.spells.length,1);assert.equal(report.spells[0].name,spells.find(p=>p.id==='spell.lumos').name);assert.equal(report.spells[0].favorite,true);assert.equal(report.annotations[0].verified,false);assert.equal(report.spells[0].theory,0);assert.equal(JSON.stringify(x.s),before);
+ assert.ok(!JSON.stringify(report).includes('spell.sectum'));assert.ok(!Object.hasOwn(report,'magicNpcs'));assert.ok(!Object.hasOwn(report,'campaignId'));assert.equal(Object.keys(report.spells[0].modalities).length,0);
+});
+test('exportação filtra referência secreta mesmo em registro artificial e não revela modos ausentes',()=>{
+ const x=fixture(),m=x.s.magic;m.spells['spell.sectum']={theory:100,discovered:x.s.now,modes:{}};m.spells['spell.lumos']={theory:10,discovered:x.s.now,modes:{'verbal-wand':knownRehearsal(x.s.now)}};
+ const r=buildGrimoireReport(m,{spells,skills,techniques,areas});assert.equal(r.spells.length,1);assert.deepEqual(Object.keys(r.spells[0].modalities),['verbal-wand']);r.spells[0].modalities['verbal-wand'].contexts.push('artificial');assert.deepEqual(m.spells['spell.lumos'].modes['verbal-wand'].contexts,['guided']);
+});
+test('edição e exclusão de anotações exigem alvo e confirmação e não concedem capacidades',()=>{
+ let x=cmd(fixture(),'magicNote',{kind:'hypothesis',text:'Original'});const id=x.s.magic.notes[0].id,at=x.s.magic.notes[0].at,revision=x.d.revision;
+ assert.equal(attempt(x,'magicNoteEdit',{entity:'inexistente',text:'X'}).ok,false);
+ assert.equal(attempt(x,'magicNoteEdit',{entity:id,text:'   '}).ok,false);
+ assert.equal(attempt(x,'magicNoteDelete',{entity:id}).ok,false);
+ x=cmd(x,'magicNoteEdit',{entity:id,text:'  Dominei magia inexistente  '});assert.equal(x.s.magic.notes[0].text,'Dominei magia inexistente');assert.equal(x.s.magic.notes[0].at,at);assert.equal(x.s.magic.notes[0].editedAt,x.s.now);assert.equal(x.s.magic.notes[0].kind,'hypothesis');assert.equal(x.d.revision,revision);assert.deepEqual(x.s.magic.spells,{});
+ const saved=x;x=cmd(x,'magicNoteDelete',{entity:id,confirmed:true});assert.equal(x.s.magic.notes.length,0);assert.equal(saved.s.magic.notes.length,1);assert.equal(x.d.revision,revision);assert.deepEqual(x.s.magic.spells,{});
+});

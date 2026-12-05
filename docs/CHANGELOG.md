@@ -1,3 +1,6 @@
+## Incremento 0.11.0 — gestão do grimório
+Exportação informativa JSON e edição/exclusão confirmada de anotações; sem concessão de capacidades, sem alteração do formato de save. CI pendente de confirmação.
+
 # 0.11.0 Alpha — desenvolvimento mágico parcial
 25 áreas, grafo curricular reaproveitado, 10 habilidades, 5 técnicas, 14 feitiços estudáveis/ensaiáveis, quatro modalidades de ensaio, Lumos/Nox limitados, grimório, rotinas, NPCs e narrativa. Interface 075, sprites 110, armazenamento compatível. Ver ETAPA_11.md.
 
