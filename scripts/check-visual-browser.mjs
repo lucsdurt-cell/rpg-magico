@@ -11,6 +11,7 @@ try{
  await page.goto(base+'/index.html');
  await page.evaluate(async()=>{const {fresh}=await import('/src/engine/creation.js');const {writeDraft}=await import('/src/services/campaigns.js');const d=fresh();d.id='browser-visual';d.identity.first='Nico';d.identity.last='Fieldcamp';d.step=2;writeDraft(localStorage,d)});
  await page.goto(base+'/creation.html');await page.locator('.visual-preview').waitFor();
+ const art=await page.evaluate(async()=>{const {drawPortrait}=await import('/src/components/ui/pixel-portrait.js');const {presetVisual,options}=await import('/src/engine/portraits.js');const sheet=document.createElement('canvas');sheet.width=384;sheet.height=384;const c=sheet.getContext('2d');for(const [i,model] of ['Menino','Menina','Jovem bruxo','Jovem bruxa'].entries()){const cv=document.createElement('canvas');drawPortrait(cv,presetVisual(model));c.drawImage(cv,(i%2)*192,Math.floor(i/2)*192)}return sheet.toDataURL('image/jpeg',.76).split(',')[1]});console.log('PORTRAIT_ART '+art);
  assert.equal(await page.locator('.visual-models button').count(),7);assert.equal(await page.locator('.visual-variations button').count(),6);
  const before=await page.locator('.visual-preview').evaluate(n=>n.toDataURL());
  await page.locator('#visual-hair').selectOption('Longo');await page.locator('#visual-hairColor').selectOption('Negro');await page.locator('#visual-eyes').selectOption('Vermelhos');const after=await page.locator('.visual-preview').evaluate(n=>n.toDataURL());assert.notEqual(before,after);

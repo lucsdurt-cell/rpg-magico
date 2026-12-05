@@ -1,3 +1,6 @@
+# Estado — Alpha 0.10.6
+Revisão artística dos retratos procedurais, mantendo a etapa 10.5 e a Interface 075. Base em três quartos, camadas detalhadas e resolução 192x192. Mesma receita e compatibilidade. Sem iniciar etapa 11.
+
 # Estado — Alpha 0.10.5
 Etapa intermediária 10.5: editor visual procedural no passo Aparência, 7 modelos, 6 variações, seed, paletas, retratos Canvas e receitas persistentes. Interface 075 preservada. Validação Chrome real aprovada (run 47450405268): edição, recarga, IndexedDB, ficha, cabeçalho e viewport 390px. Produção artística profissional, envelhecimento, expressões e edição durante a campanha ainda pendentes. Etapa 11 não iniciada. Ver docs/ETAPA_10_5.md.
 

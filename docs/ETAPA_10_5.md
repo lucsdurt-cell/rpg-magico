@@ -8,3 +8,5 @@ Implementação intermediária autorizada pelo usuário, sem iniciar a etapa 11.
 - 12 testes lógicos e roteiro de validação Chrome preparados, resultados dependem do CI. Pendentes: produção de sprites/camadas profissionais em qualidade idêntica ao conceito, retratos canônicos completos por ID, evolução etária, expressões observáveis, herança, edição em campanha, variantes de pose e fundos de alta qualidade.
 
 Teste real no Chrome aprovado na execução 47450405268: 7 modelos, 6 variantes, alterações de Canvas, rascunho após recarga, campanha IndexedDB, ficha, cabeçalho, largura 390px, nenhum erro JavaScript. Logs: https://github.com/lucsdurt-cell/rpg-magico/actions/runs/47450405268
+
+Alpha 0.10.6: redesenho do busto em três quartos, anatomia, iluminação quente, formas capilares, olhos, boca, cenários e uniformes; resolução 192x192, cache 64. Receitas v1 preservadas, nenhum dado antigo reescrito. Amostra artística de quatro modelos registrada no teste de navegador; revisão de qualidade ainda necessária.
