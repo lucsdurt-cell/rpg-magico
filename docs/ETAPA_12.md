@@ -1,0 +1,11 @@
+# Etapa 12 — 0.12.0 Alpha, bloco inicial parcial
+## Escopo
+Autorizada após etapa 11 parcial e CI run 47458415709 concluída com sucesso. Núcleo de treino isolado, sem alteração do relógio, atributos, experiência, saúde, inventário ou saves. Não é duelo narrativo persistente. Interface 075 e retratos anteriores preservados.
+## Implementação
+Dados src/data/combat.js; motor puro src/engine/combat.js; UI Duelos em src/components/ui/combat-module.js; contratos src/types/combat.ts. Cinco efeitos de ensaio: Expelliarmus desarma, Protego cria escudo que absorve impacto e decai, Estupefaça incapacita uma ação, Petrificus duas, Finite remove escudo. Nenhum efeito é mundial. Reserva inicial é a disponível no desenvolvimento, atributos efetivos são copiados, fadiga atual é copiada. Exige teoria >=70, ensaio >=10 e três êxitos, varinha em mãos, distância, recursos e fadiga. Modos verbal/não verbal com varinha independentes. Sem varinha não implementado. Desarme recuperável apenas se varinha originalmente registrada. Pontos de treino 0–100 não representam saúde. Três perfis artificiais, não NPCs canônicos.
+## Regras originais
+Rodadas com ações de ambos, movimento/defesa prioritários, iniciativa por agilidade/percepção saturadas e hash determinístico. Distância 1–12 m; deslocamento 2 m. Custos positivos via magicCost, eficiência reduz desperdício, modo silencioso custa mais. Chance limitada 8–94%, considera prática/precisão/consistência/controle/fadiga/distância/esquiva. Escudo absorve impacto e decai 8 pontos/rodada; postura defensiva reduz impacto; incapacitação impede ações subsequentes. Fim por pontos de treino esgotados, desistência ou 40 rodadas. Não grava progresso. Sem loop por frame.
+## Testes
+Nove casos adicionados em tests/combat.test.mjs. CI deste commit pendente de confirmação. Testes são de motor, não comprovação de interface real.
+## Retomada
+Implementar combate persistente com transações, relógio central, conflitos e interrupções narrativas; inventário/varinhas dinâmicos e compatibilidade/lealdade; NPCs com competências próprias; experiência de combate; ferimentos e recuperação; múltiplos combatentes e condições, integração causal e segurança de saves; UI e browser real. Expandir etapas anteriores ainda parciais quando necessário. Não iniciar etapa 13.

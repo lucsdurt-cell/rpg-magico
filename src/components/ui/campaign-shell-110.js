@@ -1,5 +1,5 @@
 import {el,button,portrait} from './elements-110.js';
-import {sections} from '../../data/demo.js';
+import {sections} from '../../data/demo.js?v=120';
 const sectionIcons={'Personagem':'♙','Mundo':'⌖','Social':'♧','Desenvolvimento':'✧','Registros':'▤','Sistema':'⚙'};
 export function campaignShell(o){
  const {left,right,active,choose,closeLeft,closeRight,toggleLeft,toggleRight,toggleReading,openSettings,openMenu,reading,identity,meta,context,content}=o;

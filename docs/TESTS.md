@@ -39,3 +39,5 @@ Dois testes adicionais: sete modelos editáveis e rejeição atômica de lote in
 30 novos tests/academy.test.mjs. Primeiras falhas: contexto ausente em fixtures, inventário +4 referências, modo de casa definida e plano encerrado limitando atividade posterior; corrigidas. CI final Node 22 run 47447492525: 240/240, legado/lint/build/benchmarks OK. Chrome real via scripts/check-academy-browser.mjs: ingresso por cinco capítulos, IndexedDB, empréstimo/estudo, save/fork/restore, sete abas, recarga viewport 390px e nenhum pageerror. Não testados typecheck, WCAG integral, concorrência física, população em grande escala. Ver ETAPA_10.md e ACADEMY_BENCHMARKS.md.
 
 Etapa 11: regressões nativas, teste real check-magic-browser.mjs, benchmarks 1–100 anos e verificação de contratos TS. Evidências finais em DEVELOPMENT_TESTING.md e DEVELOPMENT_BENCHMARKS.md; não equivalem a todos os cenários de aceitação.
+
+Etapa 12 inicial: nove casos adicionados em tests/combat.test.mjs; resultados do novo CI ainda não confirmados. Cobrem requisitos, modalidades, custos, determinismo, limites, desistência, isolamento, varinha e estado inválido. Ver ETAPA_12.md.

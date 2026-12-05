@@ -1,3 +1,4 @@
+import {combatModule} from './combat-module.js';
 import {magicModule} from './magic-module.js?v=112';
 import {pixelPortrait} from './portrait-art-110.js';
 import {campaignVisual} from '../../engine/portraits.js';
@@ -31,6 +32,7 @@ const table=(headers,rows)=>el('div',{class:'module-table-wrap'},el('table',{cla
 const header=(title,description,body)=>el('section',{class:'module-screen','data-module':title},el('header',{class:'module-heading'},el('p',{class:'eyebrow'},'Campanha · '+title),el('h1',{},title),info(description)),body);
 const labels={character:'Personagem',location:'Local',institution:'Instituição',event:'História',spell:'Feitiço',potion:'Poção',creature:'Criatura',discipline:'Disciplina',house:'Casa',knowledge:'Conhecimento',artifact:'Artefato',book:'Livro'};
 export function campaignModule(name,o){
+ if(name==='Duelos')return combatModule(o);
  if(['Especializações','Habilidades','Técnicas','Grimório','Treinamentos'].includes(name))return magicModule(name,o);
  const {data,link,go,runTime,runTask,query,extra,refresh,uid,save,note,busy}=o;
  const c=data.campaign,ch=c.character,s=data.state,d=data.development,r=resources(d),known=(data.story.met||[]).filter(k=>actors[k]).map(k=>actors[k]),age=ageAtTime(s.birth,s.now);

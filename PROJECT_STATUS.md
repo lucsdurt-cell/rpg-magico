@@ -1,3 +1,6 @@
+# Estado — Alpha 0.12.0
+Etapa 12 iniciada, parcial: laboratório isolado de duelos, cinco efeitos simulados, duas modalidades com varinha, distância, defesa/esquiva, desarme, escudo, incapacitação, IA de três perfis artificiais, reserva e fadiga simuladas, nove testes adicionados. Nenhuma alteração de campanha. CI do incremento pendente; etapa 11 anterior CI 47458415709 concluída com sucesso. Ver docs/ETAPA_12.md. Não iniciar 13.
+
 ## Incremento da etapa 11 — grimório
 Exportação informativa local e edição/exclusão confirmada de anotações integradas. Três testes adicionados; validação do novo commit pendente. As métricas anteriores abaixo não comprovam este incremento. Não iniciar 12.
 

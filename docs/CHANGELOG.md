@@ -1,3 +1,6 @@
+# 0.12.0 Alpha — laboratório de duelos
+Motor puro determinístico e aba Duelos, cinco efeitos isolados, ações defensivas, distância, reserva, fadiga e oponente artificial. Sem combate persistente. Nove testes adicionados, CI pendente.
+
 ## Incremento 0.11.0 — gestão do grimório
 Exportação informativa JSON e edição/exclusão confirmada de anotações; sem concessão de capacidades, sem alteração do formato de save. CI pendente de confirmação.
 

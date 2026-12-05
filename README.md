@@ -20,3 +20,5 @@ Alpha 0.9.0: NPCs prioritários com autonomia semanal, progressão própria, rel
 Alpha 0.10.0: seção Hogwarts com ingresso, matrícula, 13 disciplinas, 85 cadernos, aulas autorizadas, conhecimento individual, biblioteca, avaliações, casas e clubes iniciais. Chrome real validou fluxo de ingresso, IndexedDB e abas; 240 testes nativos aprovados. Educação ainda parcial. Ver docs/ETAPA_10.md.
 
 Alpha 0.11.0: desenvolvimento mágico parcial nas abas Especializações, Habilidades, Técnicas, Treinamentos e Grimório; fontes acadêmicas reais, quatro ensaios modais, Lumos/Nox limitados, rotinas e registros individuais. Ver docs/ETAPA_11.md.
+
+Alpha 0.12.0: aba Duelos na campanha, laboratório de treino isolado com cinco efeitos mágicos simulados e perfis artificiais; não altera os saves. Combate narrativo, equipamentos dinâmicos e varinhas completas pendentes. Ver docs/ETAPA_12.md.

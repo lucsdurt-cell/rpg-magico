@@ -20,3 +20,5 @@ Etapa 9: NPCs ganham progresso somente por atividades reais com motor de desenvo
 Etapa 10: aceitação não matricula nem concede inventário. Viagem assistida original exige partida válida e ausência de conflitos. Aulas autorizadas usam relógio/treino; ausência ou cancelamento não concede aprendizado. Teoria/prática e atribuição docente distintas; seção restrita requer permissão, exames objetivos, NOM condiciona grade avançada, sem graduação ou domínio automático. Ver ETAPA_10.md.
 
 Etapa 11: interesse e prioridade não concedem domínio. Conhecimento acadêmico é fonte e pré-requisito, teoria específica separada de ensaio. Modos têm registros independentes e requisitos. Lumos/Nox limitados ao efeito temporário da varinha; sem combate. Rotinas usam tempo e recursos existentes, hipóteses não concedem capacidades. Fórmulas em ETAPA_11.md.
+
+Etapa 12 inicial: pontos de treino simulados não são saúde real; feitiços exigem conhecimento e ensaio, custos positivos, varinha registrada e alcance. Duelo isolado não concede experiência nem efeitos narrativos. Ver ETAPA_12.md.
