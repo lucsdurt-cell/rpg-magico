@@ -24,6 +24,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: npm run lint
+      - run: npx --yes --package typescript@5.8.3 tsc -p tsconfig.json
       - run: npm run build
       - run: node scripts/benchmark-npcs.mjs
       - run: node scripts/benchmark-academy.mjs

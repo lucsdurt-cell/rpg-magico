@@ -5,6 +5,7 @@ import {magicReason,accessibleSpells,areaView,validMagic,magicLabel} from '../sr
 import {fresh,createCampaign} from '../src/engine/creation.js';
 import {initDevelopment} from '../src/engine/development.js';
 import {initTime,applyTime} from '../src/engine/time.js';
+import {interpret,initStory} from '../src/engine/narrative.js';
 import {snapshot,forkSnapshot,restoreSnapshot,wrap,parseExport} from '../src/engine/persistence.js';
 const fixture=(wand=false)=>{const d=fresh();if(wand){d.context.wand='Adquirida';d.context.wood='Azevinho';d.context.core='Pena de fênix'}d.id='magic-test-1';d.identity.first='Nico';d.identity.last='Fieldcamp';d.identity.birth='1980-07-31';d.campaign.date='1991-09-02';d.campaign.time='07:00';d.campaign.location='Hogwarts';d.context.scenario='Durante o ano letivo';d.context.school='Hogwarts';const r=createCampaign(d);assert.ok(r.ok,JSON.stringify(r.errors));return {c:r.value,d:initDevelopment(r.value),s:initTime(r.value)}};
 const attempt=(x,type,opts={})=>applyTime(x.s,x.d,{id:'magic-test-'+x.s.revision,type,campaignId:x.c.id,revision:x.s.revision,...opts});
@@ -26,3 +27,6 @@ test('validação rejeita prática sem tentativa e campanhas cruzadas',()=>{cons
 test('fork e restore preservam grimório individual',()=>{const x=fixture(),y=cmd(x,'magicNote',{kind:'note',text:'registro'}),a=snapshot(x.c,x.s,x.d,[],[]),b=snapshot(y.c,y.s,y.d,[],[]);const f=forkSnapshot(b,'magic-fork-1','Alternativa');assert.equal(f.state.magic.notes.length,1);assert.notEqual(f.state.magic.campaignId,b.state.magic.campaignId);assert.equal(restoreSnapshot(a,b).state.magic.notes.length,0)});
 
 test('Lumos possui efeito limitado e custo positivo; feitiços de combate não executam',()=>{let x=cmd(taught(true),'magicDiscover',{entity:'spell.lumos'}),r=x.s.magic.spells['spell.lumos'];r.theory=90;r.modes['verbal-wand']={theory:40,practice:80,precision:70,consistency:100,efficiency:60,attempts:10,successes:10,minutes:300,last:x.s.now,contexts:['guided'],consolidated:60};assert.equal(attempt(x,'magicCast',{entity:'spell.protego'}).ok,false);let observed=false;for(let i=0;i<8;i++){x=cmd(x,'magicCast',{entity:'spell.lumos'});const e=x.s.magic.executions.at(-1);assert.ok(e.cost>0);if(e.success){observed=true;assert.equal(x.s.magic.light.until,x.s.now+15);break}}assert.ok(observed);assert.equal(attempt(x,'magicCast',{entity:'spell.lumos'}).ok,false)});
+
+test('intenção narrativa específica não concede magia',()=>{const x=fixture(),story=initStory(x.c,x.s);assert.equal(interpret('Estudar Lumos',story,x.s.now).action,'magicStudy');assert.equal(interpret('Conjurar Lumos',story,x.s.now).action,'magicLumos');assert.equal(interpret('Executar Protego',story,x.s.now).kind,'clarify');assert.equal(interpret('Lançar feitiço inexistente',story,x.s.now).kind,'clarify');assert.equal(x.s.magic.sessions,0)});
+test('expiração de iluminação não depende de novo cast',()=>{const x=fixture();assert.equal(attempt(x,'magicCast',{entity:'spell.nox'}).ok,false)});
