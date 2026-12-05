@@ -12,3 +12,5 @@ Teste real no Chrome aprovado na execução 47450405268: 7 modelos, 6 variantes,
 Alpha 0.10.6: redesenho do busto em três quartos, anatomia, iluminação quente, formas capilares, olhos, boca, cenários e uniformes; resolução 192x192, cache 64. Receitas v1 preservadas, nenhum dado antigo reescrito. Amostra artística de quatro modelos registrada no teste de navegador; revisão de qualidade ainda necessária.
 
 Alpha 0.10.7 — Ateliê III: direção original independente da referência inicial; busto frontal, medalhão, silhuetas por modelo, maxilares, olhos, acessórios, oito máscaras capilares e calvície, quatro vestimentas realmente distintas e sombreamento por paletas. Canvas 128px, cache 96, quantização RGB, sem novas dependências ou migração de receitas. Validação visual e CI em andamento.
+
+Alpha 0.10.8: correção de cache de dependências ESM. Entradas e componentes visuais com nomes inéditos; rota creation-108.html e indicador Arte 108. Raster 96px, moldura e fundo novos, paleta quantizada. Receitas e IndexedDB intactos. Teste Chrome exige revisão 108 na prévia, ficha e cabeçalho; verifica recurso carregado e dimensão. Não equivale a inspeção do navegador do usuário.

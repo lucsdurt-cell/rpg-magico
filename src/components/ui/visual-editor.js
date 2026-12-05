@@ -1,6 +1,6 @@
-import {el,button,field,select,toggle} from './elements.js';
+import {el,button,field,select,toggle} from './elements-108.js';
 import {options,palettes,presetVisual,randomVisual,validVisual,appearanceFields,visualFromAppearance} from '../../engine/portraits.js';
-import {pixelPortrait,drawPortrait} from './pixel-portrait.js';
+import {pixelPortrait,drawPortrait} from './portrait-art-108.js';
 const labels={face:'Formato do rosto',hair:'Estilo de cabelo',hairColor:'Cor do cabelo',skin:'Tom de pele',eyes:'Cor dos olhos',eyeShape:'Formato dos olhos',brow:'Sobrancelhas',nose:'Nariz',mouth:'Boca',glasses:'Óculos',marks:'Marcas',beard:'Barba',outfit:'Vestimenta',house:'Cores da casa',background:'Cenário',ribbon:'Laço'};
 const KEY='rpg-magico-visual-model-v1';
 export function visualEditor(draft,{save,rerender,age}){
@@ -52,9 +52,9 @@ export function visualEditor(draft,{save,rerender,age}){
  const models=el('div',{class:'visual-models'});
  for(const name of options.model){const p=presetVisual(name,v.seed),b=button([pixelPortrait(p,name,'visual-thumb'),el('small',{},name)],()=>{v=presetVisual(name,seed.value.trim()||v.seed);refresh();feedback.textContent='Modelo base selecionado.'},{class:'visual-option','aria-pressed':v.model===name});models.append(b);modelButtons.set(name,b)}
  const volume=el('input',{id:'visual-volume',type:'range',min:0,max:100,step:5,value:v.volume,oninput:e=>changed('volume',Number(e.target.value))});controls.set('volume',volume);
- root.append(el('header',{class:'visual-heading'},el('p',{class:'eyebrow'},'Ateliê de retratos · 10.5'),el('h2',{},'Criação visual'),el('p',{class:'muted'},'Retrato original em camadas, inspirado nos RPGs de pixel art. Alterações visuais não concedem habilidades, itens ou uma casa.')),
+ root.append(el('header',{class:'visual-heading'},el('p',{class:'eyebrow'},'ATELIÊ VISUAL · REVISÃO 108'),el('h2',{},'Criação visual'),el('p',{class:'muted'},'Pixel art 96 × 96 · nova moldura e renderizador local. Alterações visuais não concedem habilidades, itens ou uma casa.')),
  el('div',{class:'visual-layout'},
-  el('aside',{class:'visual-panel visual-preview-panel'},el('h3',{},'Prévia do personagem'),canvas,summary,el('div',{class:'visual-actions'},button('Aleatório',()=>{seed.value='HP-'+Math.floor(Math.random()*1e9);generate()}),button('Gerar variações',alternatives),button('Salvar modelo',()=>{try{localStorage.setItem(KEY,JSON.stringify(v));feedback.textContent='Modelo reutilizável salvo neste navegador.'}catch{feedback.textContent='Não foi possível salvar o modelo.'}}),button('Carregar modelo',()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(!validVisual(x))throw Error();v=x;refresh();feedback.textContent='Modelo carregado.'}catch{feedback.textContent='Nenhum modelo válido salvo.'}})),feedback,button('Aplicar ao personagem',apply,{class:'primary visual-apply'})),
+  el('aside',{class:'visual-panel visual-preview-panel'},el('h3',{},'Prévia do personagem'),canvas,el('small',{class:'muted','data-art-revision':'108'},'Arte 108 · 96 × 96 px'),summary,el('div',{class:'visual-actions'},button('Aleatório',()=>{seed.value='HP-'+Math.floor(Math.random()*1e9);generate()}),button('Gerar variações',alternatives),button('Salvar modelo',()=>{try{localStorage.setItem(KEY,JSON.stringify(v));feedback.textContent='Modelo reutilizável salvo neste navegador.'}catch{feedback.textContent='Não foi possível salvar o modelo.'}}),button('Carregar modelo',()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(!validVisual(x))throw Error();v=x;refresh();feedback.textContent='Modelo carregado.'}catch{feedback.textContent='Nenhum modelo válido salvo.'}})),feedback,button('Aplicar ao personagem',apply,{class:'primary visual-apply'})),
   el('div',{class:'visual-controls'},el('section',{class:'visual-panel'},el('h3',{},'Modelo base'),models),
   group('Rosto',setting('face'),setting('eyeShape'),setting('brow'),setting('nose'),setting('mouth'),setting('glasses'),palette('eyes'),setting('marks')),
   group('Cabelo e pele',setting('hair'),palette('hairColor'),field('Volume do cabelo',volume),setting('ribbon'),palette('skin'),setting('beard')),

@@ -1,3 +1,6 @@
+# Estado — Alpha 0.10.8
+Correção de cache do ateliê e nova revisão raster. Rota creation-108.html, arquivos ESM inéditos e marcador Arte 108. Testes de regressão no CI. Sem migração de dados.
+
 # Estado — Alpha 0.10.7
 Ateliê III: direção artística original JRPG, bustos frontais, anatomia diferenciada e raster 128px. Receitas visuais v1 preservadas. Interface 075. Validação em andamento.
 
