@@ -12,10 +12,11 @@ const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul
 export function initMagic(cid,ch,now,wand=false){return {version:MAGIC_VERSION,campaignId:cid,characterId:ch,created:now,wand:!!wand,priority:null,interests:[],skills:{},techniques:{},spells:{},notes:[],favorites:[],queue:[],history:[],sessions:0}}
 const validRecord=(r,now)=>r&&['theory','practice','precision','consistency','efficiency','consolidated'].every(k=>pct(r[k]))&&int(r.attempts)&&int(r.successes,0,r.attempts)&&int(r.minutes)&&(!r.attempts?r.practice===0&&r.successes===0:true)&&(r.last===null||isTime(r.last)&&r.last<=now)&&Array.isArray(r.contexts)&&r.contexts.length<=2&&new Set(r.contexts).size===r.contexts.length&&r.contexts.every(x=>['guided','rehearsal'].includes(x));
 export function validMagic(m,cid,ch,now){try{return m.version===1&&m.campaignId===cid&&m.characterId===ch&&isTime(m.created)&&m.created<=now&&typeof m.wand==='boolean'&&(m.priority===null||!!getArea(m.priority))&&Array.isArray(m.interests)&&new Set(m.interests).size===m.interests.length&&m.interests.every(getArea)&&Object.entries(m.skills).every(([id,r])=>getSkill(id)&&validRecord(r,now))&&Object.entries(m.techniques).every(([id,r])=>getTechnique(id)&&validRecord(r,now))&&Object.entries(m.spells).every(([id,r])=>getSpell(id)?.coverage==='study-and-rehearsal'&&isTime(r.discovered)&&r.discovered>=m.created&&r.discovered<=now&&r.source===getSpell(id).unit&&pct(r.theory)&&Object.entries(r.modes).every(([k,v])=>modes.includes(k)&&validRecord(v,now)))&&['queue','favorites'].every(k=>Array.isArray(m[k])&&new Set(m[k]).size===m[k].length&&m[k].every(id=>owns(m.spells,id)))&&Array.isArray(m.notes)&&m.notes.length<=200&&m.notes.every(n=>text(n.id,120)&&text(n.text,2000)&&['note','hypothesis'].includes(n.kind)&&isTime(n.at)&&n.at<=now)&&new Set(m.notes.map(n=>n.id)).size===m.notes.length&&int(m.sessions)&&Array.isArray(m.history)&&m.history.length<=100&&m.history.every(h=>text(h.id,120)&&text(h.label,240)&&isTime(h.at)&&h.at<=now&&['discovery','milestone','practice'].includes(h.kind))}catch{return false}}
+const schoolYear=s=>s.academy?currentSchoolYear(s.academy,s.now):null;
 const academyTheory=(s,id)=>s.academy?.player?.knowledge[id]?.theory??0;
 function event(m,id,at,kind,label){m.history.push({id,at,kind,label});if(m.history.length>100)m.history.shift()}
 export function accessibleSpells(s){return spells.filter(p=>p.coverage==='study-and-rehearsal'&&(s.magic?.spells[p.id]||fromMinute(s.now).year>=1991&&academyTheory(s,p.unit)>0))}
-export function magicLabel(r){if(!r)return 'Sem prática';if(r.practice>=85&&r.precision>=85&&r.consistency>=85&&r.efficiency>=75&&r.consolidated>=80&&r.contexts.length>=2&&r.successes>=30)return 'Mestre no exercício';if(r.practice>=70&&r.successes>=10&&r.precision>=65)return 'Proficiente no exercício';if(r.successes>=3&&r.consistency>=50)return 'Execução consistente em treino';if(r.successes)return 'Execução inicial em treino';return r.attempts?'Em prática':'Em estudo'}
+export function magicLabel(r){if(!r)return 'Sem prática';if(r.practice>=85&&r.precision>=85&&r.consistency>=85&&r.efficiency>=75&&r.consolidated>=80&&r.contexts.length>=2&&r.successes>=30)return 'Mestre no ensaio';if(r.practice>=70&&r.successes>=10&&r.precision>=65)return 'Proficiente no ensaio';if(r.successes>=3&&r.consistency>=50)return 'Ensaio consistente';if(r.successes)return 'Ensaio inicial';return r.attempts?'Em prática':'Em estudo'}
 export function areaView(s,learner=s.academy?.player,magic=s.magic){return areas.map(a=>{
  const records=Object.entries(learner?.knowledge??{}).filter(([id])=>a.subjects.some(sub=>id.startsWith(sub+'-'))).map(([,r])=>r);
  const specific=Object.entries(magic?.spells??{}).filter(([id])=>a.subjects.includes(getSpell(id)?.area)).map(([,r])=>r);
@@ -37,7 +38,7 @@ export function magicControl(s,cmd){const m=s.magic;if(!m)throw Error('Desenvolv
 }
 export function validMagicExercise(x){return x&&['skill','technique','spell'].includes(x.kind)&&typeof x.entity==='string'&& (x.kind==='skill'?!!getSkill(x.entity)&&x.mode==='practice':x.kind==='technique'?!!getTechnique(x.entity)&&x.mode==='practice':getSpell(x.entity)?.coverage==='study-and-rehearsal'&&['theory','practice'].includes(x.mode)&&modes.includes(x.modality??'verbal-wand'))}
 export function magicReason(s,d,x,minutes=30){if(!s.magic||!validMagicExercise(x))return 'Exercício inválido';if(!int(minutes,5,120))return 'Sessão deve ter entre 5 e 120 minutos';
- if(x.kind==='skill'){if(['precision','flow','intensity'].includes(x.entity)&&(!s.magic.wand||ageAtTime(s.birth,s.now)<17&&!currentSchoolYear(s.academy,s.now)))return 'Exercício mágico exige varinha registrada e local permitido';return null}
+ if(x.kind==='skill'){if(['precision','flow','intensity'].includes(x.entity)&&(!s.magic.wand||ageAtTime(s.birth,s.now)<17&&!schoolYear(s)))return 'Exercício mágico exige varinha registrada e local permitido';return null}
  if(x.kind==='technique'){const t=getTechnique(x.entity);if((s.magic.skills[t.skill]?.practice??0)<20)return 'Desenvolva a habilidade relacionada até 20';if(t.unit&&academyTheory(s,t.unit)<70)return 'Fundamento acadêmico ainda incompleto';return null}
  const p=getSpell(x.entity),r=s.magic.spells[x.entity];if(!r)return 'Identifique primeiro a magia';if(academyTheory(s,p.unit)<70)return 'Compreenda a unidade curricular até 70%';
  if(p.requires&&(s.magic.spells[p.requires]?.theory??0)<70)return 'Estude o feitiço anterior';
@@ -45,7 +46,7 @@ export function magicReason(s,d,x,minutes=30){if(!s.magic||!validMagicExercise(x
  if(r.theory<70)return 'Estude a teoria específica até 70%';
  if((x.modality??'verbal-wand')!=='verbal-wand')return 'Modalidade catalogada; execução depende das etapas 12 e 13';
  if(!s.magic.wand)return 'É necessária uma varinha adquirida ou personalizada na criação; aquisição dinâmica ainda não implementada';
- if(ageAtTime(s.birth,s.now)<17&&(!s.academy||!currentSchoolYear(s.academy,s.now)||!teacherFor(p.area,s.now,s.chronicle)||s.chronicle?.facts?.['school.active']===false))return 'Menores precisam de contexto escolar e orientação disponíveis';
+ if(ageAtTime(s.birth,s.now)<17&&(!s.academy||!schoolYear(s)||!teacherFor(p.area,s.now,s.chronicle)||s.chronicle?.facts?.['school.active']===false))return 'Menores precisam de contexto escolar e orientação disponíveis';
  if(resources(d).available<=0)return 'Reserva esgotada';
  return null
 }
@@ -58,9 +59,9 @@ export function magicSession(s,d,cmd,operationId,at=s.now){
   const r=m.spells[x.entity];r.theory=round(r.theory+effort*(1-r.theory/120)*(1+effective(d,'Inteligência')/(effective(d,'Inteligência')+30)));
  }else{
   const r=x.kind==='skill'?(m.skills[x.entity]??=blank()):x.kind==='technique'?(m.techniques[x.entity]??=blank()):(m.spells[x.entity].modes[x.modality??'verbal-wand']??=blank());
-  const old=magicLabel(r),context=x.kind==='spell'&&currentSchoolYear(s.academy,s.now)?'guided':'rehearsal',attribute=x.kind==='skill'&&['endurance','coordination'].includes(x.entity)?'Agilidade':x.kind==='skill'&&['reading','analysis','memory'].includes(x.entity)?'Inteligência':'Controle';
+  const old=magicLabel(r),context=x.kind==='spell'&&schoolYear(s)?'guided':'rehearsal',attribute=x.kind==='skill'&&['endurance','coordination'].includes(x.entity)?'Agilidade':x.kind==='skill'&&['reading','analysis','memory'].includes(x.entity)?'Inteligência':'Controle';
   const strength=effective(d,attribute),chance=Math.min(.95,Math.max(.12,.30+.32*r.practice/100+.25*strength/(strength+20)-Math.max(...Object.values(d.fatigue))/300-(x.kind==='spell'?.035*getSpell(x.entity).complexity:0)));
-  const success=hash(m.campaignId+':'+x.entity+':'+at+':'+r.attempts)<chance;
+  const success=hash(m.characterId+':'+x.entity+':'+at+':'+r.attempts)<chance;
   r.attempts++;r.minutes+=minutes;r.last=end;if(success){r.successes++;if(!r.contexts.includes(context))r.contexts.push(context);r.practice=round(r.practice+effort*(1-r.practice/105)/(1+r.attempts/120));r.precision=round(r.precision+effort*.65*(1-r.precision/105));r.efficiency=round(r.efficiency+effort*.4*(1-r.efficiency/105))}
   else r.practice=round(r.practice+Math.min(.4,effort*.08)/(1+r.attempts/30));
   r.consistency=round(100*r.successes/r.attempts);r.theory=round(r.theory+effort*.22*(1-r.theory/110)); // reflection on actual exercise, not spell theory.
