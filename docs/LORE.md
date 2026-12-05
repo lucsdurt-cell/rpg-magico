@@ -13,3 +13,5 @@ Etapa 9: 18 perfis interpretativos reutilizam IDs da biblioteca, não são atrib
 Etapa 10: 4 referências docentes adicionais (351 registros, 108 personagens); 13 disciplinas e 85 unidades/cadernos originais em data/academy.js. Horários, critérios, notas, janelas docentes e viagem assistida são regras/estimativas do jogo, não informações oficiais. Ver ETAPA_10.md.
 
 Etapa 11: 25 feitiços reaproveitam IDs da biblioteca. 14 têm regras originais de estudo/ensaio, Lumos/Nox têm iluminação limitada. Currículo, complexidades, limiares e recorte de datas são mecânicas originais, não cânone verificado. Segredos não são oferecidos no grimório.
+
+Etapa 13 inicial: cinco caminhos de fundamentos, requisitos, cores, valores e duração são abstrações originais do RPG. Não equivalem a descrição canônica de domínio; Patrono, Animagia e magia mental funcional ainda pendentes.

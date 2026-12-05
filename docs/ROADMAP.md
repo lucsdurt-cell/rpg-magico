@@ -14,7 +14,7 @@
 ## Desenvolvimento mágico
 11. Especializações, conhecimentos, treinamento e grimório (núcleo parcial, mentoria, grafo avançado e maestria real pendentes)
 12. Combate, duelos, equipamentos e varinhas (iniciado: laboratório isolado; confrontos persistentes pendentes)
-13. Patronos, animagia, metamorfomagia e magia mental
+13. Patronos, animagia, metamorfomagia e magia mental (iniciado: fundamentos e metamorfomagia capilar limitada)
 14. Quadribol, vassouras e competições
 15. Criação de feitiços, pesquisas, alquimia e invenções
 ## Simulação de vida

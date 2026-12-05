@@ -22,3 +22,5 @@ Etapa 10: data/academy.js e engine/academy.js, academy v1 dentro de time, não c
 Etapa 11: data/magic.js e engine/magic.js; clock.magic v1 e clock.magicNpcs, use applyTime e transações existentes, preserve conhecimentos acadêmicos como fonte, não duplique ganhos. Ensaio não é execução; Lumos/Nox possuem efeito individual temporário apenas verbal com varinha. Não revelar registros privados de NPCs. Não conceder domínio por interesse ou anotação. Ver docs/ETAPA_11.md. Não iniciar etapa 12.
 
 Etapa 12: laboratório isolado em engine/combat.js e data/combat.js; UI combat-module.js. Nunca grave resultados de ensaio isolado na campanha. Use atributos e proficiências existentes, sem expor fichas privadas. Ver docs/ETAPA_12.md. Não iniciar 13.
+
+Etapa 13 autorizada: siga docs/PROMPT_ETAPA_13.md e ETAPA_13.md; estado especial opcional em magic.special, motor special-magic.js, relógio único. Não conceder poderes pelo narrador, preservar aparência original e talento natural, não iniciar 14.

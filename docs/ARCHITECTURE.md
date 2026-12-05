@@ -24,3 +24,5 @@ Etapa 10: data/academy.js → engine/academy.js (academy v1, matrícula, grade, 
 Etapa 11: data/magic.js → engine/magic.js → time.js, academy.js, society.js, persistence e narrative; magic/magicNpcs no clock, sem schema DB novo. UI em magic-module.js. Contratos em types/magic.ts e time.ts. Ver ETAPA_11.md.
 
 Etapa 12 inicial: engine/combat.js puro, data/combat.js e UI combat-module.js na aba Duelos. Estado efêmero em memória, sem gravação IndexedDB, sem segundo relógio de campanha. Contratos types/combat.ts. Ver ETAPA_12.md.
+
+Etapa 13: magic.special opcional, engine/special-magic.js, data/special-magic.js, types/special-magic.ts, UI especial. Comandos passam por applyTime e transações existentes; efeito derivado pelo relógio. Sem novo banco.

@@ -1,3 +1,6 @@
+# Estado — Alpha 0.13.0
+Etapa 13 iniciada por autorização posterior; etapa 12 parcial com CI 47459984549 aprovado. Cinco fundamentos especiais, treino pelo relógio, talento natural, efeito capilar temporário limitado, reversão e ficha textual, estado opcional em magic.special, oito testes novos pendentes de CI. Patrono, animagia e magia mental funcional ainda pendentes. Prompt integral em docs/PROMPT_ETAPA_13.md, relatório em docs/ETAPA_13.md. Não iniciar 14.
+
 # Estado — Alpha 0.12.0
 Etapa 12 iniciada, parcial: laboratório isolado de duelos, cinco efeitos simulados, duas modalidades com varinha, distância, defesa/esquiva, desarme, escudo, incapacitação, IA de três perfis artificiais, reserva e fadiga simuladas, nove testes adicionados. Nenhuma alteração de campanha. CI do incremento pendente; etapa 11 anterior CI 47458415709 concluída com sucesso. Ver docs/ETAPA_12.md. Não iniciar 13.
 

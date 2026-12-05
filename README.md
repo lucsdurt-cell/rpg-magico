@@ -22,3 +22,5 @@ Alpha 0.10.0: seção Hogwarts com ingresso, matrícula, 13 disciplinas, 85 cade
 Alpha 0.11.0: desenvolvimento mágico parcial nas abas Especializações, Habilidades, Técnicas, Treinamentos e Grimório; fontes acadêmicas reais, quatro ensaios modais, Lumos/Nox limitados, rotinas e registros individuais. Ver docs/ETAPA_11.md.
 
 Alpha 0.12.0: aba Duelos na campanha, laboratório de treino isolado com cinco efeitos mágicos simulados e perfis artificiais; não altera os saves. Combate narrativo, equipamentos dinâmicos e varinhas completas pendentes. Ver docs/ETAPA_12.md.
+
+Alpha 0.13.0: aba Magias especiais, fundamentos de Patrono, Animagia, Metamorfomagia, Legilimência e Oclumência. Somente alteração capilar temporária possui efeito limitado; demais poderes funcionais pendentes. Ver docs/ETAPA_13.md.

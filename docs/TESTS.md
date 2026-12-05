@@ -41,3 +41,5 @@ Dois testes adicionais: sete modelos editáveis e rejeição atômica de lote in
 Etapa 11: regressões nativas, teste real check-magic-browser.mjs, benchmarks 1–100 anos e verificação de contratos TS. Evidências finais em DEVELOPMENT_TESTING.md e DEVELOPMENT_BENCHMARKS.md; não equivalem a todos os cenários de aceitação.
 
 Etapa 12 inicial: nove casos adicionados em tests/combat.test.mjs; resultados do novo CI ainda não confirmados. Cobrem requisitos, modalidades, custos, determinismo, limites, desistência, isolamento, varinha e estado inválido. Ver ETAPA_12.md.
+
+Etapa 13 inicial: oito casos novos em tests/special-magic.test.mjs, CI pendente de confirmação. Cobertura de estado antigo, talentos, teoria, treino, efeito temporário, custo, reversão, fork e idempotência. Sem teste específico de navegador até confirmação.

@@ -1,3 +1,6 @@
+# 0.13.0 Alpha — magias especiais (parcial)
+Fundamentos de cinco áreas, metamorfomagia capilar limitada, aba Magias especiais, estado integrado ao relógio e oito testes adicionados. CI pendente.
+
 # 0.12.0 Alpha — laboratório de duelos
 Motor puro determinístico e aba Duelos, cinco efeitos isolados, ações defensivas, distância, reserva, fadiga e oponente artificial. Sem combate persistente. Nove testes adicionados, CI pendente.
 

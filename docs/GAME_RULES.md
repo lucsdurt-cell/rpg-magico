@@ -22,3 +22,5 @@ Etapa 10: aceitação não matricula nem concede inventário. Viagem assistida o
 Etapa 11: interesse e prioridade não concedem domínio. Conhecimento acadêmico é fonte e pré-requisito, teoria específica separada de ensaio. Modos têm registros independentes e requisitos. Lumos/Nox limitados ao efeito temporário da varinha; sem combate. Rotinas usam tempo e recursos existentes, hipóteses não concedem capacidades. Fórmulas em ETAPA_11.md.
 
 Etapa 12 inicial: pontos de treino simulados não são saúde real; feitiços exigem conhecimento e ensaio, custos positivos, varinha registrada e alcance. Duelo isolado não concede experiência nem efeitos narrativos. Ver ETAPA_12.md.
+
+Etapa 13 inicial: preferências não concedem forma; treino preparatório não equivale a domínio. Metamorfomagia exige talento natural, controle e reserva; alteração capilar temporária não altera identidade original. Ver ETAPA_13.md.
