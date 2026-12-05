@@ -1,3 +1,4 @@
+import {injuryEvidence} from './injuries.js';
 import {subjects,houses,books,gradeBands} from '../data/academy.js';
 import {characters} from '../data/lore/characters.js';
 import {DAY,MAX_TIME,isTime,toMinute,fromMinute,schoolPeriod,ageAtTime} from './calendar.js';
@@ -212,9 +213,9 @@ export function academyWeek(a,society,h,at){
   const subject=candidates[hash(a.seed+n.id+at)%candidates.length],limit=subject.category==='Eletiva'?level-2:level,u=currentUnit(l,subject.id,limit),mode=!theoretical(subject.id)&&(l.knowledge[u.id]?.theory??0)>=70?'practice':'theory';
   const r=applyOperation(n.development,{id:'academy-'+at+'-'+n.development.revision,campaignId:a.campaignId,revision:n.development.revision,type:'training',activity:mode==='theory'?'reading':subject.practice==='reading'?'focus':subject.practice,method:'basic',intensity:'Leve',minutes:50,challenge:1});
   if(!r.ok){attend(l,subject.id,'missed');continue}
-  n.development=r.state;n.development.operations=[];n.development.history=n.development.history.slice(-8);n.development.rankMilestones=n.development.rankMilestones.slice(-8);
+  n.development=r.state;n.development.operations=injuryEvidence(n.development);n.development.history=n.development.history.slice(-8);n.development.rankMilestones=n.development.rankMilestones.slice(-8);
   const k=learn(l,u,n.development,mode,50);attend(l,subject.id,'present');week.npcSessions++;week.lessons++;
-  const recovery=applyOperation(n.development,{id:'academy-rest-'+at+'-'+n.development.revision,campaignId:a.campaignId,revision:n.development.revision,type:'recovery',mode:'rest',minutes:60});if(recovery.ok){n.development=recovery.state;n.development.operations=[];n.development.history=n.development.history.slice(-8)}
+  const recovery=applyOperation(n.development,{id:'academy-rest-'+at+'-'+n.development.revision,campaignId:a.campaignId,revision:n.development.revision,type:'recovery',mode:'rest',minutes:60});if(recovery.ok){n.development=recovery.state;n.development.operations=injuryEvidence(n.development);n.development.history=n.development.history.slice(-8)}
   if(k.sessions%4===0&&k.theory>=70)award(a,at,c.house,n.id,subject.teacher,'Progresso acadêmico observado',2)
  }
 }

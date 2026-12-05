@@ -1,3 +1,4 @@
+import {injuryEvidence} from './injuries.js';
 import {npcDefinitions,originalProfiles,traitNames} from '../data/npc-profiles.js';
 import {actors} from '../data/narrative.js';
 import {definitions,activities} from '../data/development.js';
@@ -78,7 +79,7 @@ function execute(n,s,at,action,minutes=60){
  if(!r.ok){n.failures++;return false}
  n.development=r.state;
  // The weekly cursor and monotonic revision supply idempotence; bound duplicate audit lists.
- n.development.operations=[];n.development.history=n.development.history.slice(-8);n.development.rankMilestones=n.development.rankMilestones.slice(-8);
+ n.development.operations=injuryEvidence(n.development);n.development.history=n.development.history.slice(-8);n.development.rankMilestones=n.development.rankMilestones.slice(-8);
  if(!rest){n.sessions++;n.minutes+=minutes;n.knowledge[action]=(n.knowledge[action]??0)+minutes;if(['reading','research'].includes(action))n.needs.curiosity=clamp(n.needs.curiosity-15);if(action===n.goal.kind){n.goal.progress+=minutes;if(n.goal.progress>=n.goal.target){n.goal.completed++;n.goal.progress-=n.goal.target;if(n.goal.completed%4===0){n.goal.kind=profile.activity==='reading'?'research':profile.activity;n.traits.persistence=clamp(n.traits.persistence+1)}}}if(n.project&&['research','integrated'].includes(action)){n.project.minutes+=minutes;n.project.reviewed=Math.floor(n.project.minutes/360)}}
  n.lastAction=action;n.last=at;return true
 }

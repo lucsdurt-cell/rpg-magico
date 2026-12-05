@@ -24,3 +24,6 @@ export function recoverInjuries(s,minutes,mode){
  s.injuries=s.injuries.filter(x=>x.remaining>0);return healed
 }
 export function injuryView(s){return (s.injuries??[]).map(x=>({kind:x.kind,name:specs[x.kind].name,remaining:x.remaining,total:specs[x.kind].recovery}))}
+
+// NPC simulation retains only active injury evidence when compacting operations.
+export function injuryEvidence(s){return [...new Set((s.injuries??[]).map(x=>x.operation))]}

@@ -1,3 +1,4 @@
+import {injuryEvidence} from './injuries.js';
 import {wandEquipped,recordWandUse} from './inventory.js';
 import {validSpecial} from './special-magic.js';
 import {areas,skills,techniques,spells,modes,getSpell,getArea,getSkill,getTechnique,MAGIC_VERSION} from '../data/magic.js';
@@ -118,7 +119,7 @@ export function advanceNpcMagic(s,society,at){
   if(!m.spells[p.id])magicControl(proxy,{type:'magicDiscover',entity:p.id,id:'npc-discover-'+at+'-'+p.id});
   const r=magicSession(proxy,n.development,{exercise:{kind:'spell',entity:p.id,mode:'theory'},minutes:30,method:'basic'},'npc-magic-'+at+'-'+n.development.revision);
   if(!r.ok)continue;
-  n.development=r.state;n.development.operations=[];n.development.history=n.development.history.slice(-8);s.magicNpcs[n.id]=m
+  n.development=r.state;n.development.operations=injuryEvidence(n.development);n.development.history=n.development.history.slice(-8);s.magicNpcs[n.id]=m
  }
 }
 export function validNpcMagic(s){try{return s.magicNpcs===undefined||Object.keys(s.magicNpcs).length<=150&&Object.entries(s.magicNpcs).every(([id,m])=>s.society?.npcs[id]&&validMagic(m,s.campaignId,s.society.npcs[id].development.characterId,s.now)&&!m.wand)}catch{return false}}

@@ -21,3 +21,5 @@ Expelliarmus, Protego e Finite ganham ensaios independentes sem varinha e não v
 
 ## Prioridade 3 — saúde e recuperação parcial
 Estado opcional development.injuries, sem migração inventada. Sobrecarga física/mágica ao cruzar 95 de fadiga por esforço confirmado, dano de 2% da saúde máxima limitado a não reduzir saúde abaixo de 1, recuperação em 180/240 minutos de repouso, sono x1.5, revisão e tempo ocioso não curam lesão. Penalidade inicial 15% nos atributos relacionados, reduzida proporcionalmente ao tempo restante. Lesão impede treino da categoria e início de treino registrado; se surgir durante rodada registrada, encerra o treino com resultado de interrupção quando ainda ativo. Sem dano real por impacto de adversário artificial, sem ganho automático de domínio. Validação por revisão e evidência de operação, fork e recuperação. UI Treinamentos. Seis testes adicionados, CI pendente. Ferimentos de combate, tratamento, cura mágica, incapacidade grave e mortalidade permanecem pendentes.
+
+Ajuste de compatibilidade: compactação de operações de NPC preserva até duas evidências de lesões ativas; teste adicional. Validação pendente.

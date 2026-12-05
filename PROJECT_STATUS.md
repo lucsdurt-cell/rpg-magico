@@ -1,3 +1,6 @@
+## Ajuste de saúde — NPCs
+Compactação preserva apenas evidências de lesão ativa; sétimo teste adicionado. CI pendente.
+
 ## Prioridade 3 — saúde e recuperação (parcial)
 CI de modalidades/evidências 47464195966 aprovado. Lesão leve física e sobrecarga mágica geradas somente por esforço efetivo que cruza 95 de fadiga, dano limitado e não letal, penalidades temporárias e recuperação por repouso/sono, bloqueio de esforço correspondente, encerramento de treino quando houver lesão nova. UI Treinamentos com saúde, lesões e repouso pelo relógio. Seis testes novos, CI pendente. Sem ferimentos causados por golpes virtuais, cura mágica, combate real, lesões graves ou mortalidade implementados. Próximo: combate individual contextual contra NPCs com evidência própria.
 
