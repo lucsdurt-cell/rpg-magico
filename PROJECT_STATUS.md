@@ -1,3 +1,6 @@
+# Estado — Alpha 0.10.9
+Ateliê de sprites artísticos: nove retratos ilustrados, 3 atlases locais, seleção de base, paletas, seed e variantes. Receita visual v1, Interface 075 e IndexedDB preservados. Camadas de geometria ainda não intercambiáveis. Validação de CI em andamento. Sem iniciar etapa 11.
+
 # Estado — Alpha 0.10.8
 Correção de cache do ateliê e nova revisão raster. Rota creation-108.html, arquivos ESM inéditos e marcador Arte 108. Testes de regressão no CI. Sem migração de dados.
 
