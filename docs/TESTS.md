@@ -47,3 +47,5 @@ Etapa 13 inicial: oito casos novos em tests/special-magic.test.mjs, CI pendente 
 Prioridade 1 etapa 12: seis testes em tests/inventory.test.mjs; CI novo pendente, validação anterior 47463593230 aprovada. Cobertura: migração, equipamento, guarda/localização, uso, fork, adulteração e bloqueio durante treino.
 
 Prioridade 2 etapa 12: três testes adicionados aos conjuntos combat e persistent-duel, para modalidades sem varinha, evidência estruturada e contadores persistentes. CI pendente.
+
+Prioridade 3: seis casos em tests/injuries.test.mjs, CI pendente; CI anterior 47464195966 aprovado. Testes de migração, limiar, penalidade, recuperação, custo, fork, relógio e rejeição de comandos de dano.

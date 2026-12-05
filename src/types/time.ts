@@ -1,5 +1,5 @@
 import type {InventoryState} from './inventory';
-import type {PersistentDuel} from './combat';
+import type {DuelExperience,PersistentDuel} from './combat';
 import type {CampaignId,CharacterId} from './contracts';
 import type {MagicState,MagicExercise} from './magic';
 import type {DevelopmentState} from './development';
@@ -15,7 +15,7 @@ export interface TemporalEvent {id:string;name:string;at:GameTime;priority:numbe
 export type TimeObjective={kind:'total'|'fatigue';value:number}|{kind:'project';projectId:string};
 export interface TimeAdvancePlan {id:string;origin:GameTime;target:GameTime;status:'running'|'paused'|'interrupted'|'done'|'cancelled';reason:string|null;executed:number;skipped:number;initialTotal:number;initialRank:string;objective?:TimeObjective|null}
 export interface AutomationPolicy {autoRoutines:boolean;interruptImportant:boolean;autoRest:boolean}
-export interface CampaignClock {version:1;rulesVersion:1;campaignId:CampaignId;characterId:CharacterId;birth:string;start:GameTime;now:GameTime;revision:number;developmentRevision:number;school:string;routines:RoutineDefinition[];commitments:Commitment[];projects:TemporalProject[];events:TemporalEvent[];history:Record<string,unknown>[];operations:string[];plan:TimeAdvancePlan|null;policies:AutomationPolicy;inventory?:InventoryState;duel?:PersistentDuel;magic?:MagicState;magicNpcs?:Record<string,MagicState>}
+export interface CampaignClock {version:1;rulesVersion:1;campaignId:CampaignId;characterId:CharacterId;birth:string;start:GameTime;now:GameTime;revision:number;developmentRevision:number;school:string;routines:RoutineDefinition[];commitments:Commitment[];projects:TemporalProject[];events:TemporalEvent[];history:Record<string,unknown>[];operations:string[];plan:TimeAdvancePlan|null;policies:AutomationPolicy;inventory?:InventoryState;duel?:PersistentDuel;duelExperience?:DuelExperience;magic?:MagicState;magicNpcs?:Record<string,MagicState>}
 export interface TimeSnapshot {state:CampaignClock;development:DevelopmentState}
 export interface NarrativeTimeContext {now:GameTime;knownEvents:readonly TemporalEvent[];pendingDecision:boolean;campaignId:CampaignId}
 export interface NpcTimeContract {characterId:CharacterId;campaignId:CampaignId;resolution:'detailed'|'intermediate'|'aggregate';lastProcessed:GameTime}

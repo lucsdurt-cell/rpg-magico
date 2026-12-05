@@ -1,3 +1,6 @@
+## Retomada 12 — saúde e recuperação
+Lesões leves por sobrecarga efetiva, penalidades temporárias, recuperação em repouso/sono, painel de saúde e encerramento de treino por sobrecarga. Seis testes novos; CI pendente.
+
 ## Retomada 12 — modalidades e evidências
 Três feitiços de arena com ensaios sem varinha independentes, evidências estruturadas de rodada e contadores persistentes sem XP automática. Três testes novos, CI pendente.
 

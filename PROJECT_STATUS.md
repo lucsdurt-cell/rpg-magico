@@ -1,3 +1,6 @@
+## Prioridade 3 — saúde e recuperação (parcial)
+CI de modalidades/evidências 47464195966 aprovado. Lesão leve física e sobrecarga mágica geradas somente por esforço efetivo que cruza 95 de fadiga, dano limitado e não letal, penalidades temporárias e recuperação por repouso/sono, bloqueio de esforço correspondente, encerramento de treino quando houver lesão nova. UI Treinamentos com saúde, lesões e repouso pelo relógio. Seis testes novos, CI pendente. Sem ferimentos causados por golpes virtuais, cura mágica, combate real, lesões graves ou mortalidade implementados. Próximo: combate individual contextual contra NPCs com evidência própria.
+
 ## Prioridade 2 — modalidades e evidências de treino
 Expelliarmus, Protego e Finite passam a permitir ensaios sem varinha separados (inclusive não verbal) com pré-requisitos existentes, efeitos apenas em laboratório/treino. Custos e dificuldade próprios; desarme não bloqueia modo sem varinha aprendido. Evidências estruturadas de cada rodada e contadores persistentes de tentativas, execução, falha, bloqueio, interrupção e custo; não conferem maestria ou XP automática. Três testes novos; CI pendente. Combate real e demais pendências não concluídos.
 

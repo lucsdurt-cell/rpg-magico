@@ -26,3 +26,5 @@ Etapa 12 inicial: pontos de treino simulados não são saúde real; feitiços ex
 Etapa 13 inicial: preferências não concedem forma; treino preparatório não equivale a domínio. Metamorfomagia exige talento natural, controle e reserva; alteração capilar temporária não altera identidade original. Ver ETAPA_13.md.
 
 Varinha inicial: propriedade não equivale a equipamento ativo; somente varinha equipada permite ensaio com varinha. Guardar exige estar carregada e local registrado; recuperar exige o mesmo local. Familiaridade por minutos registrados é informativa, não concede conhecimento ou bônus.
+
+Lesões por esforço efetivo: limiar de fadiga 95, dano leve não letal, penalidades transitórias e recuperação por repouso/sono. Impactos de treino artificial não causam dano real. Regras originais de jogo, não parâmetros canônicos.
