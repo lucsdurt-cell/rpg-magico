@@ -1,0 +1,8 @@
+/* Compact portrait display only: original raster is unchanged (64x64). */
+.visual-preview.pixel-portrait{width:96px;height:96px;max-width:100%;aspect-ratio:1;image-rendering:pixelated;justify-self:center}
+.visual-thumb.pixel-portrait{width:48px;height:48px;max-width:100%;aspect-ratio:1;image-rendering:pixelated}
+.visual-preview-panel .visual-status{min-height:1.5em}
+.portrait.pixel-portrait,.campaign-shell .campaign-photo.pixel-portrait{width:44px;height:44px;border-radius:7px}
+.module-portrait.pixel-portrait{width:56px;height:56px;border-radius:8px}
+.campaign-avatar.pixel-portrait{width:48px;height:48px;border-radius:8px}
+.wizard .preview.pixel-portrait{width:64px;height:64px}

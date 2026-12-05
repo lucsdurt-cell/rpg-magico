@@ -1,4 +1,4 @@
-import {el,button,portrait} from './elements-109.js';
+import {el,button,portrait} from './elements-110.js';
 import {sections} from '../../data/demo.js';
 const sectionIcons={'Personagem':'♙','Mundo':'⌖','Social':'♧','Desenvolvimento':'✧','Registros':'▤','Sistema':'⚙'};
 export function campaignShell(o){

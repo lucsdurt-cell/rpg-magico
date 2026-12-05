@@ -1,7 +1,7 @@
 import {spriteModels,spriteFor,spritePreset,artRecipe,randomSpriteVisual} from '../../engine/sprite-models-109.js';
-import {el,button,field,select,toggle} from './elements-109.js';
+import {el,button,field,select,toggle} from './elements-110.js';
 import {options,palettes,presetVisual,randomVisual,validVisual,appearanceFields,visualFromAppearance} from '../../engine/portraits.js';
-import {pixelPortrait,drawPortrait} from './portrait-art-109.js';
+import {pixelPortrait,drawPortrait} from './portrait-art-110.js';
 const labels={face:'Formato do rosto',hair:'Estilo de cabelo',hairColor:'Cor do cabelo',skin:'Tom de pele',eyes:'Cor dos olhos',eyeShape:'Formato dos olhos',brow:'Sobrancelhas',nose:'Nariz',mouth:'Boca',glasses:'Óculos',marks:'Marcas',beard:'Barba',outfit:'Vestimenta',house:'Cores da casa',background:'Cenário',ribbon:'Laço'};
 const KEY='rpg-magico-visual-model-v1';
 export function visualEditor(draft,{save,rerender,age}){
@@ -51,9 +51,9 @@ export function visualEditor(draft,{save,rerender,age}){
  }
  const models=el('div',{class:'visual-models'});
  for(const m of spriteModels){const p=spritePreset(m.id,v.seed),b=button([pixelPortrait(p,m.label,'visual-thumb'),el('small',{},m.label)],()=>{v=spritePreset(m.id,seed.value.trim()||v.seed);refresh();alternatives();feedback.textContent='Sprite artístico selecionado.'},{class:'visual-option','aria-pressed':spriteFor(v).id===m.id,'data-sprite-id':m.id});models.append(b);modelButtons.set(m.id,b)}
- root.append(el('header',{class:'visual-heading'},el('p',{class:'eyebrow'},'ATELIÊ VISUAL · SPRITES 109'),el('h2',{},'Criação visual'),el('p',{class:'muted'},'Coleção artística de nove bustos. Selecione uma silhueta e personalize as paletas, sem redesenhar o rosto.')),
+ root.append(el('header',{class:'visual-heading'},el('p',{class:'eyebrow'},'ATELIÊ VISUAL · SPRITES 110'),el('h2',{},'Criação visual'),el('p',{class:'muted'},'Coleção artística de nove bustos. Selecione uma silhueta e personalize as paletas, sem redesenhar o rosto.')),
  el('div',{class:'visual-layout'},
-  el('aside',{class:'visual-panel visual-preview-panel'},el('h3',{},'Prévia do personagem'),canvas,el('small',{class:'muted','data-art-revision':'109'},'Sprites 109 · arte rasterizada'),summary,el('div',{class:'visual-actions'},button('Aleatório',()=>{seed.value='HP-'+Math.floor(Math.random()*1e9);generate()}),button('Gerar variações',alternatives),button('Salvar modelo',()=>{try{localStorage.setItem(KEY,JSON.stringify(v));feedback.textContent='Modelo reutilizável salvo neste navegador.'}catch{feedback.textContent='Não foi possível salvar o modelo.'}}),button('Carregar modelo',()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(!validVisual(x))throw Error();v=artRecipe(x);refresh();alternatives();feedback.textContent='Modelo carregado.'}catch{feedback.textContent='Nenhum modelo válido salvo.'}})),feedback,button('Aplicar ao personagem',apply,{class:'primary visual-apply'})),
+  el('aside',{class:'visual-panel visual-preview-panel'},el('h3',{},'Prévia do personagem'),canvas,el('small',{class:'muted','data-art-revision':'110'},'Sprites 110 · paleta suave'),summary,el('div',{class:'visual-actions'},button('Aleatório',()=>{seed.value='HP-'+Math.floor(Math.random()*1e9);generate()}),button('Gerar variações',alternatives),button('Salvar modelo',()=>{try{localStorage.setItem(KEY,JSON.stringify(v));feedback.textContent='Modelo reutilizável salvo neste navegador.'}catch{feedback.textContent='Não foi possível salvar o modelo.'}}),button('Carregar modelo',()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(!validVisual(x))throw Error();v=artRecipe(x);refresh();alternatives();feedback.textContent='Modelo carregado.'}catch{feedback.textContent='Nenhum modelo válido salvo.'}})),feedback,button('Aplicar ao personagem',apply,{class:'primary visual-apply'})),
   el('div',{class:'visual-controls'},el('section',{class:'visual-panel'},el('h3',{},'Modelo base'),models),
   group('Paletas do personagem',palette('hairColor'),palette('skin'),palette('eyes'),setting('glasses')),
   group('Paleta das vestes e do fundo',setting('house'),setting('background')),

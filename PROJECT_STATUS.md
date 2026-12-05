@@ -1,3 +1,6 @@
+# Estado — Alpha 0.10.10
+Refinamento dos sprites 109: mistura de cores mais suave, proteção dos contornos, sombras e brilhos extremos, tamanhos compactos. Mesma arte-fonte e receitas. Interface 075 preservada. Validação CI pendente.
+
 # Estado — Alpha 0.10.9
 Ateliê de sprites artísticos: nove retratos ilustrados, 3 atlases locais, seleção de base, paletas, seed e variantes. Receita visual v1, Interface 075 e IndexedDB preservados. Camadas de geometria ainda não intercambiáveis. Validação de CI em andamento. Sem iniciar etapa 11.
 
