@@ -1,3 +1,6 @@
+## Retomada 12 — inventário e IA contextual
+Varinha inicial individual, guarda/recuperação, equipamento ativo, familiaridade informativa e IA por utilidade. Seis testes novos; validação pendente.
+
 ## Retomada 12 — treino registrado
 Rodadas persistentes com custo/fadiga real e relógio, save/fork e retomada. Adversário artificial, sem ferimentos ou XP. Seis testes e fluxo Chrome adicionados, CI pendente.
 

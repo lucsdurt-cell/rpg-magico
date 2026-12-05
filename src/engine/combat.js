@@ -1,3 +1,4 @@
+import {wandEquipped} from './inventory.js';
 import {combatSpells,combatSpell,trainingProfiles} from '../data/combat.js';
 import {effective,resources,magicCost,validState} from './development.js';
 const clone=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),round=x=>Math.round(x*10000)/10000;
@@ -13,7 +14,7 @@ export function startSparring(clock,development,profile='beginner'){
  const r=resources(development),p=trainingProfiles[profile],known={};
  for(const s of combatSpells)known[s.id+'|verbal-wand']={spell:s.id,mode:'verbal-wand',practice:p.practice,precision:p.practice,consistency:p.practice,efficiency:p.practice};
  const stats=Object.fromEntries(attrs.map(k=>[k,effective(development,k)]));
- return {version:1,kind:'isolated-sparring',seed:String(clock.campaignId)+'|'+clock.revision+'|'+profile,profile,turn:0,distance:5,status:'active',result:null,player:fighter('Seu personagem',stats,r.available,r.max,clock.magic?.wand===true,repertoire(clock.magic),Math.max(...Object.values(development.fatigue))),opponent:fighter(p.name,Object.fromEntries(attrs.map(k=>[k,p.stats])),p.mana,p.mana,true,known,0),history:[]}
+ return {version:1,kind:'isolated-sparring',seed:String(clock.campaignId)+'|'+clock.revision+'|'+profile,profile,turn:0,distance:5,status:'active',result:null,player:fighter('Seu personagem',stats,r.available,r.max,wandEquipped(clock),repertoire(clock.magic),Math.max(...Object.values(development.fatigue))),opponent:fighter(p.name,Object.fromEntries(attrs.map(k=>[k,p.stats])),p.mana,p.mana,true,known,0),history:[]}
 }
 function validFighter(f){return f&&typeof f.name==='string'&&attrs.every(k=>finite(f.stats[k],0,Number.MAX_SAFE_INTEGER))&&finite(f.maxMana,0,Number.MAX_SAFE_INTEGER)&&finite(f.mana,0,f.maxMana)&&typeof f.wand==='boolean'&&typeof f.ownedWand==='boolean'&&(!f.wand||f.ownedWand)&&finite(f.fatigue,0,100)&&finite(f.stamina,0,100)&&finite(f.shield,0,100)&&Number.isInteger(f.disabled)&&f.disabled>=0&&f.disabled<=2&&Object.entries(f.known).every(([k,v])=>combatSpell(v.spell)&&modeKeys.includes(v.mode)&&k===v.spell+'|'+v.mode&&['practice','precision','consistency','efficiency'].every(x=>finite(v[x],0,100)))}
 export function validSparring(s){try{return s.version===1&&s.kind==='isolated-sparring'&&typeof s.seed==='string'&&Object.hasOwn(trainingProfiles,s.profile)&&Number.isInteger(s.turn)&&s.turn>=0&&s.turn<=40&&Number.isInteger(s.distance)&&s.distance>=1&&s.distance<=12&&['active','ended'].includes(s.status)&&(s.status==='active'?s.result===null&&s.turn<40&&s.player.stamina>0&&s.opponent.stamina>0:['win','loss','draw','surrender'].includes(s.result))&&validFighter(s.player)&&validFighter(s.opponent)&&Array.isArray(s.history)&&s.history.length===s.turn&&s.history.every((h,i)=>h.turn===i+1&&Array.isArray(h.events)&&h.events.every(e=>typeof e==='string'))}catch{return false}}
@@ -42,12 +43,21 @@ export function availableActions(s,side='player'){if(!['player','opponent'].incl
 function ai(s){const a=availableActions(s,'opponent').filter(x=>x.type!=='surrender'),f=s.opponent;
  if(f.disabled)return {type:'wait'};
  if(!f.wand)return a.find(x=>x.type==='retrieve')??{type:'wait'};
- const casts=a.filter(x=>x.type==='cast'&&combatSpell(x.spell).effect!=='shield'&&(combatSpell(x.spell).effect!=='dispel'||s.player.shield>0));
- const shield=a.find(x=>x.spell==='spell.protego');
- if(shield&&rng(s.seed,s.turn+1,'ai-shield')<.23)return shield;
- if(casts.length)return casts[Math.floor(rng(s.seed,s.turn+1,'ai-cast')*casts.length)];
- if(s.distance>5&&a.some(x=>x.type==='advance'))return {type:'advance'};
- return rng(s.seed,s.turn+1,'ai-defence')<.5?{type:'guard'}:{type:'dodge'}
+ // Only observable opponent posture, distance, shield and wand; own resources are private to agent.
+ const low=f.mana/Math.max(.01,f.maxMana)<.25,pressure=f.stamina<35,experience={beginner:.3,intermediate:.7,advanced:1}[s.profile];
+ const score=x=>{
+  const jitter=(1.2-.65*experience)*rng(s.seed,s.turn+1,'utility-'+x.type+'-'+(x.spell??''));
+  if(x.type==='guard')return 1.5+(pressure?2:0)+(low?1.4:0)+jitter;
+  if(x.type==='dodge')return 1.4+(pressure?2:0)+(low?1:0)+jitter;
+  if(x.type==='advance')return (s.distance>6?3.5:.2)+jitter;
+  if(x.type==='retreat')return (pressure&&s.distance<8?3.5:.1)+jitter;
+  if(x.type==='wait')return .1+jitter;
+  if(x.type!=='cast')return -10;
+  const p=combatSpell(x.spell),cost=spellCost(f,p,x.mode);
+  const base=p.effect==='shield'?2+(pressure?2:0):p.effect==='dispel'?(s.player.shield>0?5:-3):p.effect==='disarm'?(s.player.wand?4:1):p.effect==='stun'||p.effect==='bind'?3.2:2.5;
+  return base+(s.player.shield>0&&p.effect!=='dispel'&&p.effect!=='shield'?-1.5:0)-cost*(low?8:2)+jitter
+ };
+ return a.map(x=>({x,score:score(x)})).sort((a,b)=>b.score-a.score)[0]?.x??{type:'wait'}
 }
 function execute(s,side,a,stances,events){const f=s[side],other=side==='player'?'opponent':'player',t=s[other],say=x=>events.push(f.name+': '+x),tag=side+'-'+a.type;
  if(f.disabled>0){f.disabled--;say('não consegue agir nesta rodada.');return}

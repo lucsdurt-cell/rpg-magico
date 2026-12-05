@@ -24,3 +24,5 @@ Etapa 11: interesse e prioridade não concedem domínio. Conhecimento acadêmico
 Etapa 12 inicial: pontos de treino simulados não são saúde real; feitiços exigem conhecimento e ensaio, custos positivos, varinha registrada e alcance. Duelo isolado não concede experiência nem efeitos narrativos. Ver ETAPA_12.md.
 
 Etapa 13 inicial: preferências não concedem forma; treino preparatório não equivale a domínio. Metamorfomagia exige talento natural, controle e reserva; alteração capilar temporária não altera identidade original. Ver ETAPA_13.md.
+
+Varinha inicial: propriedade não equivale a equipamento ativo; somente varinha equipada permite ensaio com varinha. Guardar exige estar carregada e local registrado; recuperar exige o mesmo local. Familiaridade por minutos registrados é informativa, não concede conhecimento ou bônus.

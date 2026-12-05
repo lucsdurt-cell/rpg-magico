@@ -1,3 +1,4 @@
+import {inventoryModule} from './inventory-module.js';
 import {specialMagicModule} from './special-magic-module.js';
 import {currentHair} from '../../engine/special-magic.js';
 import {combatModule} from './combat-module.js?v=131';
@@ -34,6 +35,7 @@ const table=(headers,rows)=>el('div',{class:'module-table-wrap'},el('table',{cla
 const header=(title,description,body)=>el('section',{class:'module-screen','data-module':title},el('header',{class:'module-heading'},el('p',{class:'eyebrow'},'Campanha · '+title),el('h1',{},title),info(description)),body);
 const labels={character:'Personagem',location:'Local',institution:'Instituição',event:'História',spell:'Feitiço',potion:'Poção',creature:'Criatura',discipline:'Disciplina',house:'Casa',knowledge:'Conhecimento',artifact:'Artefato',book:'Livro'};
 export function campaignModule(name,o){
+ if(['Inventário','Equipamentos'].includes(name))return inventoryModule(name,o);
  if(name==='Magias especiais')return specialMagicModule(o);
  if(name==='Duelos')return combatModule(o);
  if(['Especializações','Habilidades','Técnicas','Grimório','Treinamentos'].includes(name))return magicModule(name,o);

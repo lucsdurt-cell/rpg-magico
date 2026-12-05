@@ -26,3 +26,5 @@ Etapa 11: data/magic.js → engine/magic.js → time.js, academy.js, society.js,
 Etapa 12 inicial: engine/combat.js puro, data/combat.js e UI combat-module.js na aba Duelos. Estado efêmero em memória, sem gravação IndexedDB, sem segundo relógio de campanha. Contratos types/combat.ts. Ver ETAPA_12.md.
 
 Etapa 13: magic.special opcional, engine/special-magic.js, data/special-magic.js, types/special-magic.ts, UI especial. Comandos passam por applyTime e transações existentes; efeito derivado pelo relógio. Sem novo banco.
+
+Inventário etapa 12: estado opcional inventory v1 no relógio, engine/inventory.js e UI inventory-module.js; migração usa somente varinha inicial, magic.wand permanece flag histórica. Fork remapeia proprietário/possuidor. IA por utilidade no motor de treino.

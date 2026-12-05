@@ -1,3 +1,6 @@
+## Prioridade 1 — inventário, varinha inicial e IA (etapa 12)
+CI anterior 47463593230 aprovado. Instância individual da varinha inicial, posse/propriedade/equipamento, guarda e recuperação no local registrado, histórico, familiaridade informativa, integração com ensaios e duelos, IA de utilidade contextual. Seis testes novos; CI pendente. Sem compra, troca a terceiros, danos, lealdade dinâmica ou NPC real. Etapa 13 preservada. Próximo: ampliar modalidades e efeitos, condições reais e combate contextual.
+
 ## Retomada da etapa 12 — treino persistente (versão do projeto 0.13.0)
 Prompt integral 500 requisitos recebido; escopo exclusivo etapa 12 nesta retomada, código etapa 13 preservado sem ampliação. Treino artificial registrado: rodadas no relógio, custo/fadiga reais, bloqueio de ações concorrentes, retomada, memória de encerramento e fork. Seis testes novos e extensão Chrome, CI pendente. Não equivale a combate narrativo nem NPC real. Próximo: inventário/varinhas, combate real contextual, ferimentos, IA e demais blocos do prompt.
 

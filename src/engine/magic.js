@@ -1,3 +1,4 @@
+import {wandEquipped,recordWandUse} from './inventory.js';
 import {validSpecial} from './special-magic.js';
 import {areas,skills,techniques,spells,modes,getSpell,getArea,getSkill,getTechnique,MAGIC_VERSION} from '../data/magic.js';
 import {applyOperation,effective,resources} from './development.js';
@@ -44,7 +45,7 @@ export function magicControl(s,cmd){const m=s.magic;if(!m)throw Error('Desenvolv
 }
 export function validMagicExercise(x){return x&&['skill','technique','spell'].includes(x.kind)&&typeof x.entity==='string'&& (x.kind==='skill'?!!getSkill(x.entity)&&x.mode==='practice':x.kind==='technique'?!!getTechnique(x.entity)&&x.mode==='practice':getSpell(x.entity)?.coverage==='study-and-rehearsal'&&['theory','practice'].includes(x.mode)&&getSpell(x.entity).modes.includes(x.modality??'verbal-wand'))}
 export function magicReason(s,d,x,minutes=30){if(!s.magic||!validMagicExercise(x))return 'Exercício inválido';if(!int(minutes,5,120))return 'Sessão deve ter entre 5 e 120 minutos';
- if(x.kind==='skill'){if(['precision','flow','intensity'].includes(x.entity)&&(!s.magic.wand||ageAtTime(s.birth,s.now)<17&&!schoolYear(s)))return 'Exercício mágico exige varinha registrada e local permitido';return null}
+ if(x.kind==='skill'){if(['precision','flow','intensity'].includes(x.entity)&&(!wandEquipped(s)||ageAtTime(s.birth,s.now)<17&&!schoolYear(s)))return 'Exercício mágico exige varinha registrada e local permitido';return null}
  if(x.kind==='technique'){const t=getTechnique(x.entity);if((s.magic.skills[t.skill]?.practice??0)<20)return 'Desenvolva a habilidade relacionada até 20';if(t.unit&&academyTheory(s,t.unit)<70)return 'Fundamento acadêmico ainda incompleto';return null}
  const p=getSpell(x.entity),r=s.magic.spells[x.entity];if(!r)return 'Identifique primeiro a magia';if(academyTheory(s,p.unit)<70)return 'Compreenda a unidade curricular até 70%';
  if(p.requires&&(s.magic.spells[p.requires]?.theory??0)<70)return 'Estude o feitiço anterior';
@@ -56,7 +57,7 @@ export function magicReason(s,d,x,minutes=30){if(!s.magic||!validMagicExercise(x
  if(modality.startsWith('silent')&&(s.magic.techniques['silent-form']?.practice??0)<20)return 'Fundamento de formulação mental exige 20 de prática';
  if(modality.endsWith('wandless')&&(s.magic.techniques.channel?.practice??0)<20)return 'Fundamento de canalização exige 20 de prática';
  if(modality==='silent-wandless'&&(!ready('silent-wand',25)||!ready('verbal-wandless',25)))return 'Desenvolva separadamente os ensaios não verbal e sem varinha até 25 e três êxitos';
- if(!modality.endsWith('wandless')&&!s.magic.wand)return 'É necessária uma varinha adquirida ou personalizada na criação; aquisição dinâmica ainda não implementada';
+ if(!modality.endsWith('wandless')&&!wandEquipped(s))return 'É necessária uma varinha equipada e acessível';
  if(ageAtTime(s.birth,s.now)<17&&(!s.academy||!schoolYear(s)||!teacherFor(p.area,s.now,s.chronicle)||s.chronicle?.facts?.['school.active']===false))return 'Menores precisam de contexto escolar e orientação disponíveis';
  if(resources(d).available<=0)return 'Reserva esgotada';
  return null
@@ -78,6 +79,7 @@ export function magicSession(s,d,cmd,operationId,at=s.now){
   r.consistency=round(100*r.successes/r.attempts);r.theory=round(r.theory+effort*.22*(1-r.theory/110)); // reflection on actual exercise, not spell theory.
   const label=magicLabel(r);if(label!==old)event(m,operationId,end,'milestone',(getSpell(x.entity)?.name??getSkill(x.entity)?.name??getTechnique(x.entity)?.name)+': '+label);
  }
+ if(x.kind==='spell'&&x.mode==='practice'&&!modality.endsWith('wandless')||x.kind==='skill'&&['precision','flow','intensity'].includes(x.entity))recordWandUse(s,minutes,end);
  m.sessions++;return result
 }
 export function consolidateMagic(m,minutes){if(!m)return;const records=[...Object.values(m.skills),...Object.values(m.techniques),...Object.values(m.spells).flatMap(r=>Object.values(r.modes))];for(const r of records)r.consolidated=round(r.consolidated+Math.max(0,r.practice-r.consolidated)*Math.min(.6,minutes/480))}

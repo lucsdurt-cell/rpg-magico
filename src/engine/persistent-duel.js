@@ -1,3 +1,4 @@
+import {wandEquipped,recordWandUse} from './inventory.js';
 import {startSparring,validSparring,resolveRound} from './combat.js';
 import {resources,applyDuelExertion,effective} from './development.js';
 import {isTime} from './calendar.js';
@@ -7,7 +8,7 @@ const close=(a,b)=>Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(a),Math.abs(b));
 export const activeDuel=s=>s.duel?.arena.status==='active';
 export function validPersistentDuel(s,d){try{
  const x=s.duel;if(x===undefined)return true;
- if(x.version!==1||!id(x.id)||x.campaignId!==s.campaignId||x.characterId!==s.characterId||!isTime(x.started)||!isTime(x.last)||x.started<s.start||x.last<x.started||x.last>s.now||!validSparring(x.arena)||x.last-x.started!==x.arena.turn-(x.arena.result==='surrender'?1:0)||x.arena.player.ownedWand!==!!s.magic?.wand)return false;
+ if(x.version!==1||!id(x.id)||x.campaignId!==s.campaignId||x.characterId!==s.characterId||!isTime(x.started)||!isTime(x.last)||x.started<s.start||x.last<x.started||x.last>s.now||!validSparring(x.arena)||x.last-x.started!==x.arena.turn-(x.arena.result==='surrender'?1:0)||activeDuel(s)&&x.arena.player.ownedWand!==wandEquipped(s))return false;
  if(!activeDuel(s))return true;
  const r=resources(d),p=x.arena.player;
  return x.last===s.now&&close(p.mana,r.available)&&close(p.maxMana,r.max)&&close(p.fatigue,Math.max(...Object.values(d.fatigue)))&&!(s.plan&&['running','paused','interrupted'].includes(s.plan.status))&&!s.story?.pending;
@@ -32,6 +33,6 @@ export function persistentRound(s,d,cmd){
  const actual=resources(dev.state);
  after.player.mana=actual.available;after.player.maxMana=actual.max;after.player.fatigue=Math.max(...Object.values(dev.state.fatigue));
  for(const k of Object.keys(after.player.stats))after.player.stats[k]=effective(dev.state,k);
- s.duel.arena=after;s.now++;s.duel.last=s.now;
+ s.duel.arena=after;s.now++;s.duel.last=s.now;if(spent>0&&a.type==='cast'&&!(a.mode??'verbal-wand').endsWith('wandless'))recordWandUse(s,1,s.now);
  return dev.state
 }
