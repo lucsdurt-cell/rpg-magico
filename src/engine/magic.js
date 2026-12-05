@@ -9,9 +9,9 @@ const text=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const owns=(o,k)=>Object.hasOwn(o,k);
 const blank=()=>({theory:0,practice:0,precision:0,consistency:0,efficiency:0,attempts:0,successes:0,minutes:0,last:null,contexts:[],consolidated:0});
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)/4294967296};
-export function initMagic(cid,ch,now,wand=false){return {version:MAGIC_VERSION,campaignId:cid,characterId:ch,created:now,wand:!!wand,priority:null,interests:[],skills:{},techniques:{},spells:{},notes:[],favorites:[],queue:[],history:[],sessions:0}}
+export function initMagic(cid,ch,now,wand=false){return {version:MAGIC_VERSION,campaignId:cid,characterId:ch,created:now,wand:!!wand,priority:null,interests:[],skills:{},techniques:{},spells:{},notes:[],favorites:[],queue:[],history:[],sessions:0,light:null,executions:[]}}
 const validRecord=(r,now)=>r&&['theory','practice','precision','consistency','efficiency','consolidated'].every(k=>pct(r[k]))&&int(r.attempts)&&int(r.successes,0,r.attempts)&&int(r.minutes)&&(!r.attempts?r.practice===0&&r.successes===0:true)&&(r.last===null||isTime(r.last)&&r.last<=now)&&Array.isArray(r.contexts)&&r.contexts.length<=2&&new Set(r.contexts).size===r.contexts.length&&r.contexts.every(x=>['guided','rehearsal'].includes(x));
-export function validMagic(m,cid,ch,now){try{return m.version===1&&m.campaignId===cid&&m.characterId===ch&&isTime(m.created)&&m.created<=now&&typeof m.wand==='boolean'&&(m.priority===null||!!getArea(m.priority))&&Array.isArray(m.interests)&&new Set(m.interests).size===m.interests.length&&m.interests.every(getArea)&&Object.entries(m.skills).every(([id,r])=>getSkill(id)&&validRecord(r,now))&&Object.entries(m.techniques).every(([id,r])=>getTechnique(id)&&validRecord(r,now))&&Object.entries(m.spells).every(([id,r])=>getSpell(id)?.coverage==='study-and-rehearsal'&&isTime(r.discovered)&&r.discovered>=m.created&&r.discovered<=now&&r.source===getSpell(id).unit&&pct(r.theory)&&Object.entries(r.modes).every(([k,v])=>k==='verbal-wand'&&validRecord(v,now)))&&['queue','favorites'].every(k=>Array.isArray(m[k])&&new Set(m[k]).size===m[k].length&&m[k].every(id=>owns(m.spells,id)))&&Array.isArray(m.notes)&&m.notes.length<=200&&m.notes.every(n=>text(n.id,120)&&text(n.text,2000)&&['note','hypothesis'].includes(n.kind)&&isTime(n.at)&&n.at<=now)&&new Set(m.notes.map(n=>n.id)).size===m.notes.length&&int(m.sessions)&&Array.isArray(m.history)&&m.history.length<=100&&m.history.every(h=>text(h.id,120)&&text(h.label,240)&&isTime(h.at)&&h.at<=now&&['discovery','milestone','practice'].includes(h.kind))}catch{return false}}
+export function validMagic(m,cid,ch,now){try{return m.version===1&&m.campaignId===cid&&m.characterId===ch&&isTime(m.created)&&m.created<=now&&typeof m.wand==='boolean'&&(m.priority===null||!!getArea(m.priority))&&Array.isArray(m.interests)&&new Set(m.interests).size===m.interests.length&&m.interests.every(getArea)&&Object.entries(m.skills).every(([id,r])=>getSkill(id)&&validRecord(r,now))&&Object.entries(m.techniques).every(([id,r])=>getTechnique(id)&&validRecord(r,now))&&Object.entries(m.spells).every(([id,r])=>getSpell(id)?.coverage==='study-and-rehearsal'&&isTime(r.discovered)&&r.discovered>=m.created&&r.discovered<=now&&r.source===getSpell(id).unit&&pct(r.theory)&&Object.entries(r.modes).every(([k,v])=>k==='verbal-wand'&&validRecord(v,now)))&&['queue','favorites'].every(k=>Array.isArray(m[k])&&new Set(m[k]).size===m[k].length&&m[k].every(id=>owns(m.spells,id)))&&Array.isArray(m.notes)&&m.notes.length<=200&&m.notes.every(n=>text(n.id,120)&&text(n.text,2000)&&['note','hypothesis'].includes(n.kind)&&isTime(n.at)&&n.at<=now)&&new Set(m.notes.map(n=>n.id)).size===m.notes.length&&int(m.sessions)&&(m.light==null||m.wand&&isTime(m.light.since)&&isTime(m.light.until)&&m.light.since<=now&&m.light.until===m.light.since+15&&!!m.spells['spell.lumos'])&&(m.executions===undefined||Array.isArray(m.executions)&&m.executions.length<=100&&m.executions.every(e=>text(e.id,120)&&['spell.lumos','spell.nox'].includes(e.spell)&&!!m.spells[e.spell]&&isTime(e.at)&&e.at<=now&&typeof e.success==='boolean'&&Number.isFinite(e.cost)&&e.cost>0))&&Array.isArray(m.history)&&m.history.length<=100&&m.history.every(h=>text(h.id,120)&&text(h.label,240)&&isTime(h.at)&&h.at<=now&&['discovery','milestone','practice'].includes(h.kind))}catch{return false}}
 const schoolYear=s=>s.academy?currentSchoolYear(s.academy,s.now):null;
 const academyTheory=(s,id)=>s.academy?.player?.knowledge[id]?.theory??0;
 function event(m,id,at,kind,label){m.history.push({id,at,kind,label});if(m.history.length>100)m.history.shift()}
@@ -70,3 +70,42 @@ export function magicSession(s,d,cmd,operationId,at=s.now){
  m.sessions++;return result
 }
 export function consolidateMagic(m,minutes){if(!m)return;const records=[...Object.values(m.skills),...Object.values(m.techniques),...Object.values(m.spells).flatMap(r=>Object.values(r.modes))];for(const r of records)r.consolidated=round(r.consolidated+Math.max(0,r.practice-r.consolidated)*Math.min(.6,minutes/480))}
+
+export function activeLight(m,now){return !!m?.light&&m.light.since<=now&&m.light.until>now}
+export function castReason(s,d,id){
+ if(!['spell.lumos','spell.nox'].includes(id))return 'Efeito no mundo ainda não implementado';
+ const reason=magicReason(s,d,{kind:'spell',entity:id,mode:'practice',modality:'verbal-wand'},5);if(reason)return reason;
+ const r=s.magic.spells[id].modes['verbal-wand'];if(!r||r.successes<3||r.practice<10)return 'Exige três ensaios bem-sucedidos e proficiência de pelo menos 10';
+ if(id==='spell.nox'&&!activeLight(s.magic,s.now))return 'Não há iluminação ativa para apagar';
+ if(id==='spell.lumos'&&activeLight(s.magic,s.now))return 'A varinha já está iluminada';
+ return null
+}
+export function castLight(s,d,cmd,operationId){
+ const id=cmd.entity,reason=castReason(s,d,id);if(reason)return {ok:false,reason};
+ const m=s.magic,r=m.spells[id].modes['verbal-wand'],before=r.successes;
+ const result=magicSession(s,d,{exercise:{kind:'spell',entity:id,mode:'practice',modality:'verbal-wand'},minutes:5,method:'basic'},operationId);
+ if(!result.ok)return result;
+ const success=r.successes>before,at=s.now+5;
+ if(success)m.light=id==='spell.lumos'?{since:at,until:at+15}:null;
+ m.executions??=[];m.executions.push({id:operationId,spell:id,at,success,cost:result.report.cost});if(m.executions.length>100)m.executions.shift();
+ event(m,operationId,at,'practice',getSpell(id).name+': '+(success?(id==='spell.lumos'?'luz temporária produzida na varinha.':'iluminação encerrada.'):'tentativa sem efeito.'));
+ return result
+}
+// Private NPC theory records, one extra bounded study session per four weeks.
+// No access to player records, no invented wand or practice.
+export function advanceNpcMagic(s,society,at){
+ if(!s.academy||!s.magicNpcs||fromMinute(at).year<1991||fromMinute(at).year>1998)return;
+ for(const n of Object.values(society.npcs)){
+  const learner=s.academy.students[n.id];if(!learner||n.level!=='weekly'||n.last!==at||Math.floor(at/10080)%4!==0)continue;
+  const candidates=spells.filter(p=>p.coverage==='study-and-rehearsal'&&(learner.knowledge[p.unit]?.theory??0)>=70&&!p.requires);
+  if(!candidates.length)continue;
+  const existing=s.magicNpcs[n.id],p=candidates.filter(p=>(existing?.spells[p.id]?.theory??0)<90)[0];if(!p)continue;
+  const m=existing??initMagic(s.campaignId,n.development.characterId,at,false);
+  const proxy={...s,now:at,magic:m,academy:{...s.academy,player:learner}};
+  if(!m.spells[p.id])magicControl(proxy,{type:'magicDiscover',entity:p.id,id:'npc-discover-'+at+'-'+p.id});
+  const r=magicSession(proxy,n.development,{exercise:{kind:'spell',entity:p.id,mode:'theory'},minutes:30,method:'basic'},'npc-magic-'+at+'-'+n.development.revision);
+  if(!r.ok)continue;
+  n.development=r.state;n.development.operations=[];n.development.history=n.development.history.slice(-8);s.magicNpcs[n.id]=m
+ }
+}
+export function validNpcMagic(s){try{return s.magicNpcs===undefined||Object.keys(s.magicNpcs).length<=150&&Object.entries(s.magicNpcs).every(([id,m])=>s.society?.npcs[id]&&validMagic(m,s.campaignId,s.society.npcs[id].development.characterId,s.now)&&!m.wand)}catch{return false}}

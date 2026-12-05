@@ -27,6 +27,7 @@ jobs:
       - run: npm run build
       - run: node scripts/benchmark-npcs.mjs
       - run: node scripts/benchmark-academy.mjs
+      - run: node scripts/benchmark-magic.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -38,3 +39,4 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright-core@1.51.1
       - run: node scripts/check-academy-browser.mjs
       - run: node scripts/check-visual-browser.mjs
+      - run: node scripts/check-magic-browser.mjs
