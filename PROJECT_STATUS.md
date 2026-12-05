@@ -1,3 +1,6 @@
+# Estado — Alpha 0.10.7
+Ateliê III: direção artística original JRPG, bustos frontais, anatomia diferenciada e raster 128px. Receitas visuais v1 preservadas. Interface 075. Validação em andamento.
+
 # Estado — Alpha 0.10.6
 Revisão artística dos retratos procedurais, mantendo a etapa 10.5 e a Interface 075. Base em três quartos, camadas detalhadas e resolução 192x192. Mesma receita e compatibilidade. Sem iniciar etapa 11.
 

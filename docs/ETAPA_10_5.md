@@ -10,3 +10,5 @@ Implementação intermediária autorizada pelo usuário, sem iniciar a etapa 11.
 Teste real no Chrome aprovado na execução 47450405268: 7 modelos, 6 variantes, alterações de Canvas, rascunho após recarga, campanha IndexedDB, ficha, cabeçalho, largura 390px, nenhum erro JavaScript. Logs: https://github.com/lucsdurt-cell/rpg-magico/actions/runs/47450405268
 
 Alpha 0.10.6: redesenho do busto em três quartos, anatomia, iluminação quente, formas capilares, olhos, boca, cenários e uniformes; resolução 192x192, cache 64. Receitas v1 preservadas, nenhum dado antigo reescrito. Amostra artística de quatro modelos registrada no teste de navegador; revisão de qualidade ainda necessária.
+
+Alpha 0.10.7 — Ateliê III: direção original independente da referência inicial; busto frontal, medalhão, silhuetas por modelo, maxilares, olhos, acessórios, oito máscaras capilares e calvície, quatro vestimentas realmente distintas e sombreamento por paletas. Canvas 128px, cache 96, quantização RGB, sem novas dependências ou migração de receitas. Validação visual e CI em andamento.
