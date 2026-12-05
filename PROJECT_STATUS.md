@@ -1,3 +1,6 @@
+## Revisão 135 — publicação e cache
+CI e publicação do commit fc25388 confirmados. Corrigidos rótulo desatualizado da tela inicial (0.11.0), rotas internas e cache de módulos ES por mapa de importação versionado nas sete páginas ativas. Versão continua 0.13.0 Alpha, etapas 12/13 parciais. Sem alteração de banco ou saves. CI/publicação deste ajuste pendentes.
+
 ## Ajuste de saúde — NPCs
 Compactação preserva apenas evidências de lesão ativa; sétimo teste adicionado. CI pendente.
 
