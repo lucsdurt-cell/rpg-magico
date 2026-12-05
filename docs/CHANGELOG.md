@@ -1,3 +1,6 @@
+## Retomada 12 — treino registrado
+Rodadas persistentes com custo/fadiga real e relógio, save/fork e retomada. Adversário artificial, sem ferimentos ou XP. Seis testes e fluxo Chrome adicionados, CI pendente.
+
 # 0.13.0 Alpha — magias especiais (parcial)
 Fundamentos de cinco áreas, metamorfomagia capilar limitada, aba Magias especiais, estado integrado ao relógio e oito testes adicionados. CI pendente.
 

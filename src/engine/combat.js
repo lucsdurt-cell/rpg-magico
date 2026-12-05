@@ -57,7 +57,7 @@ function execute(s,side,a,stances,events){const f=s[side],other=side==='player'?
  if(a.type==='guard'||a.type==='dodge'){stances[side]=a.type;f.fatigue=clamp(f.fatigue+.5,0,100);say(a.type==='guard'?'adotou postura defensiva.':'preparou uma esquiva.');return}
  if(a.type==='wait'){say('aguardou.');return}
  const p=combatSpell(a.spell),mode=a.mode??'verbal-wand',k=f.known[p.id+'|'+mode],cost=spellCost(f,p,mode);
- f.mana=Math.max(0,Math.min(f.maxMana,round(f.mana-cost)));f.fatigue=clamp(f.fatigue+2+p.difficulty,0,100);
+ f.mana=Math.max(0,f.mana-cost);f.fatigue=clamp(f.fatigue+2+p.difficulty,0,100);
  const hit=clamp(.30+.28*k.practice/100+.14*k.precision/100+.10*k.consistency/100+.16*sat(f.stats.Controle)-.035*p.difficulty-.002*f.fatigue-(mode==='silent-wand'?.04:0)-(p.range?.12*s.distance/p.range:0)-(p.range&&stances[other]==='dodge'?.20*sat(t.stats.Agilidade)+.10:0),.08,.94);
  if(rng(s.seed,s.turn,tag+'-hit')>=hit){say(p.name+' falhou ou não atingiu o alvo.');return}
  if(p.effect==='shield'){f.shield=round(20+30*sat(f.stats.Controle)+.25*k.practice);say('ergueu um escudo temporário.');return}

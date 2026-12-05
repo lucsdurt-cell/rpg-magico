@@ -1,6 +1,6 @@
 import {specialMagicModule} from './special-magic-module.js';
 import {currentHair} from '../../engine/special-magic.js';
-import {combatModule} from './combat-module.js';
+import {combatModule} from './combat-module.js?v=131';
 import {magicModule} from './magic-module.js?v=112';
 import {pixelPortrait} from './portrait-art-110.js';
 import {campaignVisual} from '../../engine/portraits.js';

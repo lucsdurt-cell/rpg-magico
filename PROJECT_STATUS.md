@@ -1,3 +1,6 @@
+## Retomada da etapa 12 — treino persistente (versão do projeto 0.13.0)
+Prompt integral 500 requisitos recebido; escopo exclusivo etapa 12 nesta retomada, código etapa 13 preservado sem ampliação. Treino artificial registrado: rodadas no relógio, custo/fadiga reais, bloqueio de ações concorrentes, retomada, memória de encerramento e fork. Seis testes novos e extensão Chrome, CI pendente. Não equivale a combate narrativo nem NPC real. Próximo: inventário/varinhas, combate real contextual, ferimentos, IA e demais blocos do prompt.
+
 # Estado — Alpha 0.13.0
 Etapa 13 iniciada por autorização posterior; etapa 12 parcial com CI 47459984549 aprovado. Cinco fundamentos especiais, treino pelo relógio, talento natural, efeito capilar temporário limitado, reversão e ficha textual, estado opcional em magic.special, oito testes novos pendentes de CI. Patrono, animagia e magia mental funcional ainda pendentes. Prompt integral em docs/PROMPT_ETAPA_13.md, relatório em docs/ETAPA_13.md. Não iniciar 14.
 
